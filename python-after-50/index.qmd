@@ -21,6 +21,34 @@ No expensive software. No assumed programming experience. No advanced mathematic
 
 I'm Craig Bower. Before working in artificial intelligence research, I served in signals intelligence in the Royal Corps of Signals, taught mathematics for ten years and completed a PhD working on the Large Hadron Collider at CERN.
 
+::: {.project-grid .journey-gallery}
+
+::: {.project-card}
+![Royal Corps of Signals](images/Army_photo.png)
+
+**Military service**
+
+Signals intelligence in the Royal Corps of Signals.
+:::
+
+::: {.project-card}
+![Graduation](images/Graduation_photo.png)
+
+**Education**
+
+From mathematics teaching to doctoral research.
+:::
+
+::: {.project-card}
+![CERN](images/CERN_photo.png)
+
+**Scientific research**
+
+Working on the Large Hadron Collider at CERN.
+:::
+
+:::
+
 At 50, I failed a coding task. It made me realise something: with artificial intelligence changing how we write computer programs, perhaps we need to change how we learn programming too.
 
 I want to help adults learn to use Python and AI with confidence, drawing on the experience they already have. We will use ChatGPT and Claude as learning partners, but understanding, testing and explaining our own code will always be the goal.
