@@ -1,0 +1,120 @@
+---
+title: "Episode 1 · Your first Python program"
+subtitle: "Python After 50 — Stage 1"
+toc: true
+---
+
+[← Back to the course](index.qmd)
+
+**Time:** about 15–25 minutes · **Prerequisites:** none
+
+## What you will learn
+
+By the end of this lesson you will have opened a notebook, written your first Python instruction, run it and changed the message it displays.
+
+You do not need to install Python or buy software. A browser, internet connection and a Google account for Colab are enough.
+
+## 1. Set up your notebook
+
+Google Colab is an online notebook where you can type Python instructions and see their results. Think of it as a notebook with an extra ability: it can run your instructions.
+
+1. Open [Google Colab](https://colab.research.google.com/) in your browser.
+2. Sign in with your Google account if prompted.
+3. Open the **File** menu and select **New notebook in Drive** (or the equivalent new notebook option).
+4. Click the name at the top, usually `Untitled0.ipynb`, and rename it `Python After 50 - Episode 1`.
+5. Find the rectangular **code cell** with a triangular run button to its left. This is where you type your instructions.
+
+Alternatively, open the supplied [Episode 1 notebook in Colab](https://colab.research.google.com/github/CraigBower/craig-bower-research-portfolio/blob/main/python-after-50/notebooks/episode-01.ipynb) or download the [original notebook from GitHub](https://github.com/CraigBower/craig-bower-research-portfolio/blob/main/python-after-50/notebooks/episode-01.ipynb) and select **File → Upload notebook** in Colab. Save a copy to your own Drive to keep your changes.
+
+## 2. Your first line of Python
+
+Type this exactly into the code cell.
+
+```python
+print("Hello World!")
+```
+
+Before pressing anything, predict what the program will display. Then click the triangular run button on the left. Colab may take a little time to connect the first time.
+
+You should see the following output beneath the code cell:
+
+```text
+Hello World!
+```
+
+The supplied notebook contains this exact example and its saved output.
+
+## 3. What just happened?
+
+| Part | What it means |
+|---|---|
+| `print` | A built-in Python function that displays something |
+| `(` and `)` | Parentheses containing what you want the function to use |
+| `"Hello World!"` | A piece of text, called a string, surrounded by quotation marks |
+
+Notice that Python does not display the quotation marks. They tell Python where the text begins and ends. The exclamation mark is inside the quotes, so it is part of the message.
+
+This is the difference between **code** (the instructions) and **output** (the result).
+
+## 4. Change the message
+
+In a new code cell, type and run:
+
+```python
+print("I am learning Python")
+```
+
+Expected output:
+
+```text
+I am learning Python
+```
+
+Only the text inside the quotation marks has changed. The instruction itself is the same.
+
+## 5. A common mistake
+
+What happens if you forget the closing quotation mark?
+
+```python
+print("Hello World!)
+```
+
+Python reports a syntax error. This means it cannot understand the instruction as written. Read the error message, check the quotation marks and correct the line. Errors are a normal part of learning to program.
+
+## 6. Your turn — without AI first
+
+Write a program that prints a short message about something you enjoy, such as gardening, walking, travelling or learning new skills. Predict the output before running it.
+
+<details>
+<summary>Show one possible answer</summary>
+
+```python
+print("I enjoy walking")
+```
+
+Output:
+
+```text
+I enjoy walking
+```
+
+Your message can be different.
+
+</details>
+
+## 7. Use AI to learn, not to skip learning
+
+Try this prompt in either ChatGPT or Claude after completing the exercise. Do not share personal information or passwords.
+
+> I am learning Python from scratch. I have just written my first print statement in Google Colab. Explain what print, the parentheses and the quotation marks do in plain English. Give me one small exercise, but do not reveal the answer until I have attempted it.
+
+Compare the explanation with what you have observed by running your own code. If the AI suggests changing something, predict the effect and test it in Colab. AI can make mistakes.
+
+## 8. What have we achieved?
+
+You have written, executed and explained a Python instruction. You have also changed the program yourself and learned how to recognise one common error.
+
+Next time we will look at variables: how Python remembers information so we can use it again.
+
+[← Course home](index.qmd)

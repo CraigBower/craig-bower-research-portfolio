@@ -24,6 +24,16 @@ A recurring question across my work is: <strong>how can an intelligent system le
 </div>
 :::
 
+## Learn Python
+
+::: {.project-card}
+### [Python After 50](python-after-50/index.qmd)
+
+A free, beginner-friendly course for adults learning Python and artificial intelligence. Start with your first line of code and build up to data analysis, PyTorch and advanced programming, with AI as a learning partner.
+
+[Explore the course →](python-after-50/index.qmd)
+:::
+
 ## Selected research
 
 ::: {.project-grid}

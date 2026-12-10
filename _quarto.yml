@@ -17,6 +17,8 @@ website:
         text: Projects
       - href: writing.qmd
         text: Writing
+      - href: python-after-50/index.qmd
+        text: Python After 50
       - href: about.qmd
         text: About
     right:

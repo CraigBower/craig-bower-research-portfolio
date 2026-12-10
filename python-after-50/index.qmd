@@ -1,0 +1,67 @@
+---
+title: "Python After 50"
+subtitle: "From your first line of code to artificial intelligence"
+page-layout: full
+toc: false
+---
+
+::: {.hero}
+<div class="status" style="font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#2f7d4f;">Free course · No prior experience needed</div>
+
+## Learning something new has no age limit.
+
+Whether you are changing career, approaching retirement, returning to study or simply curious about technology, this course is for you. We will learn Python from scratch and gradually build towards data analysis, artificial intelligence and more advanced programming.
+
+No expensive software. No assumed programming experience. No advanced mathematics required to get started.
+
+[Start Episode 1 →](episode-01.qmd){.btn .btn-primary .btn-lg}
+:::
+
+## Why I started this course
+
+I'm Craig Bower. Before working in artificial intelligence research, I served in signals intelligence in the Royal Corps of Signals, taught mathematics for ten years and completed a PhD working on the Large Hadron Collider at CERN.
+
+At 50, I failed a coding task. It made me realise something: with artificial intelligence changing how we write computer programs, perhaps we need to change how we learn programming too.
+
+I want to help adults learn to use Python and AI with confidence, drawing on the experience they already have. We will use ChatGPT and Claude as learning partners, but understanding, testing and explaining our own code will always be the goal.
+
+## Start learning
+
+::: {.project-grid}
+::: {.project-card}
+### [Episode 1 · Your first Python program](episode-01.qmd)
+
+Set up a free Google Colab notebook, write a line of Python and run it. Includes a notebook, independent exercise, worked answers and prompts for learning with AI.
+
+**Available · Complete beginner**
+:::
+
+::: {.project-card}
+### Episode 2 · Variables and values
+
+Give information a name, store a value and work with numbers and text. We will use everyday examples such as shopping and household expenses.
+
+<div class="status">Planned next lesson.</div>
+:::
+:::
+
+## Course roadmap
+
+The course is planned as six progressive stages, with one new lesson each week. This is a roadmap rather than a fixed release guarantee.
+
+| Stage | Topics |
+|---|---|
+| 1 · Getting started | Colab, variables, numbers, text, decisions, lists and loops |
+| 2 · Thinking like a programmer | Functions, dictionaries, breaking problems down, handling errors and working with files |
+| 3 · Writing better programs | Classes, objects, modules, testing, debugging and Git |
+| 4 · Working with data | NumPy, pandas, charts, statistics and practical data projects |
+| 5 · Artificial intelligence | Machine learning, gradient descent, PyTorch, neural networks and training |
+| 6 · Advanced Python | Performance, multithreading, multiprocessing, asynchronous programming and a practical final project |
+
+## How we will learn
+
+Every episode has a worked example, a small exercise to try independently, an explanation of common mistakes, and an optional AI tutor prompt. Use Google Colab in your browser and take the course at your own pace. Examples will include everyday tasks such as household budgeting, travel planning, energy use and organising information.
+
+**Predict → Write → Run → Explain.** Before asking AI to fix or extend your program, try to predict what it will do. Then test the answer yourself.
+
+The lessons are free to read and download. Videos will complement selected lessons when available; they are not required to complete the course.
