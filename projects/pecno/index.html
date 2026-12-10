@@ -163,6 +163,10 @@ window.Quarto = {
 <span class="menu-text">Writing</span></a>
   </li>  
   <li class="nav-item">
+    <a class="nav-link" href="../../python-after-50/index.html"> 
+<span class="menu-text">Python After 50</span></a>
+  </li>  
+  <li class="nav-item">
     <a class="nav-link" href="../../about.html"> 
 <span class="menu-text">About</span></a>
   </li>  
@@ -757,7 +761,7 @@ Vovk, Vladimir, Alexander Gammerman, and Glenn Shafer. 2005. <em>Algorithmic Lea
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/CraigBower\.github\.io\/craig-bower-research-portfolio\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }

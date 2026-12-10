@@ -113,6 +113,10 @@ ul.task-list li input[type="checkbox"] {
 <span class="menu-text">Writing</span></a>
   </li>  
   <li class="nav-item">
+    <a class="nav-link" href="./python-after-50/index.html"> 
+<span class="menu-text">Python After 50</span></a>
+  </li>  
+  <li class="nav-item">
     <a class="nav-link" href="./about.html"> 
 <span class="menu-text">About</span></a>
   </li>  
@@ -144,7 +148,11 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#selected-research" id="toc-selected-research" class="nav-link active" data-scroll-target="#selected-research">Selected research</a></li>
+  <li><a href="#learn-python" id="toc-learn-python" class="nav-link active" data-scroll-target="#learn-python">Learn Python</a>
+  <ul class="collapse">
+  <li><a href="#python-after-50" id="toc-python-after-50" class="nav-link" data-scroll-target="#python-after-50">Python After 50</a></li>
+  </ul></li>
+  <li><a href="#selected-research" id="toc-selected-research" class="nav-link" data-scroll-target="#selected-research">Selected research</a></li>
   <li><a href="#research-direction" id="toc-research-direction" class="nav-link" data-scroll-target="#research-direction">Research direction</a></li>
   <li><a href="#latest-writing" id="toc-latest-writing" class="nav-link" data-scroll-target="#latest-writing">Latest writing</a></li>
   </ul>
@@ -169,6 +177,14 @@ I research how machine learning, mathematical modelling and uncertainty can be c
 <p>A recurring question across my work is: <strong>how can an intelligent system learn reliably when observations are sparse, uncertainty matters and acquiring new information is costly?</strong></p>
 </div>
 </div>
+<section id="learn-python" class="level2">
+<h2 class="anchored" data-anchor-id="learn-python">Learn Python</h2>
+<section id="python-after-50" class="level3 project-card">
+<h3 class="anchored" data-anchor-id="python-after-50"><a href="./python-after-50/index.html">Python After 50</a></h3>
+<p>A free, beginner-friendly course for adults learning Python and artificial intelligence. Start with your first line of code and build up to data analysis, PyTorch and advanced programming, with AI as a learning partner.</p>
+<p><a href="./python-after-50/index.html">Explore the course →</a></p>
+</section>
+</section>
 <section id="selected-research" class="level2">
 <h2 class="anchored" data-anchor-id="selected-research">Selected research</h2>
 <div class="project-grid">
@@ -313,7 +329,7 @@ Portfolio case study in preparation.
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/CraigBower\.github\.io\/craig-bower-research-portfolio\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
