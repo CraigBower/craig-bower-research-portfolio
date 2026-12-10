@@ -25,7 +25,8 @@ const arg = (k, d) => {
 const FPS = Number(arg("fps", 30));
 const OUT = path.resolve(HERE, arg("out", "renders/python-after-50.mp4"));
 const SNAP = arg("snap", null);
-const AVATAR = path.join(HERE, "assets", "craig-avatar.mp4");
+const AVATAR = ["craig-avatar-navy.mp4", "craig-avatar.mp4"].map((f) => path.join(HERE, "assets", f))
+  .find((f) => fs.existsSync(f)) ?? path.join(HERE, "assets", "craig-avatar.mp4");
 const MUSIC = path.join(HERE, "assets", "music.mp3");
 const hasAvatar = fs.existsSync(AVATAR);
 const ff = (args) => execFileSync("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", ...args], { stdio: "inherit" });

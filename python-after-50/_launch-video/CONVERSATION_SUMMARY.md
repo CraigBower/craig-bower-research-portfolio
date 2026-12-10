@@ -76,6 +76,10 @@ into HeyGen. It did not work on HeyGen's free plan.
   scale; split card y 40–610 at 0.78), titles over his chest in full layout, visuals below
   in split layout. Code cell + Predict→Write→Run→Explain moved to the method scene.
 - HeyGen watermark kept visible on the card (not removed: free-plan terms).
+- Craig found the white background too stark: `key.py` (numpy + scipy) replaces white connected
+  to the frame edge with navy #11305A (soft 4 px edge, colour taken from inside the outline to
+  avoid a fringe) and redraws the HeyGen watermark as a light mark so it stays visible →
+  `assets/craig-avatar-navy.mp4` (git-ignored). build.py/render.mjs use it when present.
 - Website screenshot supplied by Craig; cropped hero (headline + Start Episode 1) used in CTA.
 - Final video: `renders/python-after-50.mp4`, 1080×1920, 30 fps, ~70 s, voice normalised to
   −16 LUFS, no music.

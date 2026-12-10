@@ -20,29 +20,33 @@ previewed with `npx hyperframes preview`. You don't need that tool, though:
 | `build.py` | Script, scene logic, captions and layout; writes `index.html` and `timing.json`. **Edit this, not `index.html`.** |
 | `render.mjs` | Deterministic renderer: `node render.mjs` writes `renders/python-after-50.mp4` |
 | `transcribe.py` | Word timings of the real avatar clip, written to `assets/transcript.json` |
+| `key.py` | Replaces HeyGen's white background with navy, keeping the watermark visible |
 | `assets/` | Career photos, GSAP and the optional media below |
 
 ## Steps
 
 1. **HeyGen:** follow `HEYGEN_AVATAR_BRIEF.md`. Save the export as `assets/craig-avatar.mp4`.
-2. **Timings:** `pip install faster-whisper`, then `python3 transcribe.py`.
+2. **Navy background (optional):** `pip install numpy scipy`, then `python3 key.py`
+   turns HeyGen's white background navy (`assets/craig-avatar-navy.mp4`); the build
+   uses it automatically.
+3. **Timings:** `pip install faster-whisper`, then `python3 transcribe.py`.
    (Or `npx hyperframes transcribe assets/craig-avatar.mp4 --model small.en` and copy the
    result to `assets/transcript.json`.) `build.py` aligns these words to the script,
    so every title, photo and caption then lands on the word Craig actually says.
    Caption spelling always comes from the script.
-3. **Framing:** the layout is measured on the current HeyGen export (eyes at y 660 of
+4. **Framing:** the layout is measured on the current HeyGen export (eyes at y 660 of
    1080×1920, white background, watermark bottom right). For a new export with
    different framing, change `FACE_Y`, `FULL`, `SPLIT` and `WATERMARK` at the top of `build.py`.
-4. **Music (optional, recommended):** put an instrumental track at `assets/music.mp3`.
+5. **Music (optional, recommended):** put an instrumental track at `assets/music.mp3`.
    Use something you have the rights to: the YouTube Audio Library and Pixabay Music
    are free, or sign in to HeyGen for free to use its catalogue. It is mixed at 0.14
    under the voice, with a 2 s fade in and a 4 s fade out, and the whole mix is
    normalised to −16 LUFS.
-5. **Website screenshot (optional):** take a phone screenshot of the course homepage
+6. **Website screenshot (optional):** take a phone screenshot of the course homepage
    and save it as `assets/site-home.png`. Until then the CTA shows the homepage's
    real headline text.
-6. **Promo image (optional):** `assets/promo.png` appears in the course reveal.
-7. `python3 build.py`, then `node render.mjs`. A 30 fps render takes about 8–10
+7. **Promo image (optional):** `assets/promo.png` appears in the course reveal.
+8. `python3 build.py`, then `node render.mjs`. A 30 fps render takes about 8–10
    minutes. `node render.mjs --snap 5,20,60` writes quick stills to `renders/`.
 
 `SCENES` in `build.py` must contain exactly what Craig says in the clip, split into the

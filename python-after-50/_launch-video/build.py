@@ -160,6 +160,10 @@ def snap_to_speech(words: list[Word], media: Path) -> list[Word]:
     return words
 
 
+# The navy-keyed export (key.py) is used when present; the original otherwise.
+AVATAR_FILE = next((p for p in (ASSETS / "craig-avatar-navy.mp4", ASSETS / "craig-avatar.mp4")
+                    if p.exists()), ASSETS / "craig-avatar.mp4")
+CARD_BG = "#11305A" if AVATAR_FILE.name.endswith("-navy.mp4") else "#FFFFFF"
 TRANSCRIPT = ASSETS / "transcript.json"
 WORDS = (snap_to_speech(transcript_words(TRANSCRIPT), ASSETS / "craig-avatar.mp4")
          if TRANSCRIPT.exists() else synthetic_words())
@@ -442,15 +446,15 @@ def url_lines() -> str:
 
 
 def markup() -> str:
-    avatar = ASSETS / "craig-avatar.mp4"
+    avatar = AVATAR_FILE
     if avatar.exists():
         craig = (f'<video id="craig" class="clip" data-start="0" data-duration="{DURATION:.2f}" '
                  f'data-track-index="0" data-has-audio="true" playsinline '
-                 f'src="assets/craig-avatar.mp4"></video>')
+                 f'src="assets/{AVATAR_FILE.name}"></video>')
         wx, wy, ww, wh = WATERMARK
         craig_wm = (f'<div id="wm-box" style="left:{WM_AT[0]}px;top:{WM_AT[1]}px;width:{ww}px;height:{wh}px">'
                     f'<video id="craig-wm" class="clip" data-start="0" data-duration="{DURATION:.2f}" '
-                    f'data-track-index="1" muted playsinline src="assets/craig-avatar.mp4" '
+                    f'data-track-index="1" muted playsinline src="assets/{AVATAR_FILE.name}" '
                     f'style="left:{-wx}px;top:{-wy}px"></video></div>')
     else:
         craig = ('<div id="craig-placeholder"><div class="ph-face" '
@@ -573,7 +577,7 @@ body { font-family: Inter, Montserrat, "Helvetica Neue", Arial, sans-serif; colo
 #glow-a { width: 760px; height: 760px; left: -260px; top: 980px; background: rgba(22,140,145,.55); }
 #glow-b { width: 640px; height: 640px; right: -240px; top: 160px; background: rgba(212,163,67,.22); }
 
-#craig-window { position: absolute; inset: 0; overflow: hidden; background: #FFFFFF; }
+#craig-window { position: absolute; inset: 0; overflow: hidden; background: CARD_BG; }
 #wm-box { position: absolute; overflow: hidden; border-radius: 6px; }
 #craig-wm { position: absolute; width: 1080px; height: 1920px; object-fit: cover; }
 #craig-move, #craig-zoom { position: absolute; inset: 0; }
@@ -701,7 +705,7 @@ body { font-family: Inter, Montserrat, "Helvetica Neue", Arial, sans-serif; colo
 def css() -> str:
     face_top = FACE_Y - 200
     stage_top = TOP_WINDOW + 20
-    return (CSS.replace("FACE_TOP", f"{face_top:.0f}px")
+    return (CSS.replace("FACE_TOP", f"{face_top:.0f}px").replace("CARD_BG", CARD_BG)
                .replace("LABEL_TOP", f"{face_top - 140:.0f}px")
                .replace("STAGE_TOP", f"{stage_top}px")
                .replace("STAGE_H", f"{1090 - stage_top}px"))
