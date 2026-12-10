@@ -83,3 +83,23 @@ into HeyGen. It did not work on HeyGen's free plan.
 - Website screenshot supplied by Craig; cropped hero (headline + Start Episode 1) used in CTA.
 - Final video: `renders/python-after-50.mp4`, 1080×1920, 30 fps, ~70 s, voice normalised to
   −16 LUFS, no music.
+
+## Update: music, section context, screenshots, circle avatar
+Craig asked for background music, context at the start of each section, several
+overlapping screenshots, a circular avatar that moves aside for visuals, and a more
+English voice.
+- **Voice:** this cannot be fixed afterwards. Replacing the audio breaks the lip sync,
+  and HeyGen voices the avatar from the voice chosen in HeyGen. Fix: in HeyGen choose
+  an English (UK) male voice, re-export the same script and upload it. The pipeline
+  then re-runs: `transcribe.py` → `key.py` → `build.py` → `music.py` → `render.mjs`.
+- **Circle avatar:** `#craig-mover` (600 px circle, gold border) tweens between the
+  centre (hook, "why", the "no age limit" punch) and the top right (x 760–1010,
+  y 175–425) whenever visuals are on screen. The HeyGen watermark stays visible at the
+  circle's lower right.
+- **Section headers:** "NN / 08" plus a title and subtitle for each section (`SECTIONS`).
+- **Screenshots:** four site screenshots in `assets/screens/` stack as overlapping cards
+  in the CTA. The earlier card dims and each card pans slowly. The URL appears below them.
+- **Music:** `music.py` writes original procedural music timed to `timing.json` cues
+  (lift at the course reveal 20.0 s, peak at "Learning" 50.0 s, end 63.3 s). It measures
+  −21 LUFS before mixing.
+- Duration ~69.9 s (last word 63.4 s + 6.5 s end card).

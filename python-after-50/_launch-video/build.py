@@ -48,13 +48,8 @@ URL = "https://craigbower.github.io/craig-bower-research-portfolio/python-after-
 # Craig's card. The avatar export is drawn at 1080x1920 (object-fit: cover) and
 # shown through a rounded window. Measured on the HeyGen export (720x1280 x 1.5):
 # top of head y=425, eyes y=660, shirt ends y=1518, watermark x 756-983 / y 1697-1830.
-FACE_Y = 660            # eye line in the 1080x1920 frame
-CARD_X = 40             # side margin of the card
-FULL = {"bottom": 1080, "face_at": 440, "scale": 0.9}    # card y 40..1080
-SPLIT = {"bottom": 610, "face_at": 265, "scale": 0.78}   # card y 40..610
-TOP_WINDOW = SPLIT["bottom"]
-WATERMARK = (756, 1697, 228, 134)          # x, y, w, h of HeyGen's mark in the frame
-WM_AT = (CARD_X + 1000 - 228 - 14, SPLIT["bottom"] - 134 - 10)   # kept visible on the card
+FACE_Y = 660            # eye line in the 1080x1920 avatar frame (measured on the export)
+WATERMARK = (756, 1697, 228, 134)          # x, y, w, h of HeyGen's mark in that frame
 
 
 # ------------------------------------------------------------------- timing
@@ -278,49 +273,65 @@ def fade_out(sel: str, t: float, d: float = 0.35) -> None:
     tw("to", sel, {"opacity": 0, "duration": d, "ease": "power2.in"}, t=t)
 
 
-# Layouts: "full" = a tall card (Craig head to chest, titles over his chest);
-# "split" = a short card (head and shoulders), visuals on the stage below it.
-def inset(bottom: int) -> str:
-    return f"inset(40px {CARD_X}px {H - bottom}px {CARD_X}px round 28px)"
+# Layouts. Craig sits in a gold-ringed circle:
+#   "centre": large, in the middle, when he is the focus (titles below him);
+#   "aside":  small, top right, while a section's visuals use the space.
+CIRCLE_D = 600
+CENTRE = (540, 500)                 # circle centre in the centre layout
+ASIDE = (885, 300, 250)             # centre x, centre y, diameter in the aside layout
+VS = 0.72                           # avatar scale inside the circle
+EYES_AT = 0.42                      # eye line as a fraction of the circle diameter
+STAGE_TOP, STAGE_BOTTOM = 470, 1090
 
 
-def move_y(lay: dict, scale: float = 1.0) -> float:
-    return round(lay["face_at"] - FACE_Y, 1)   # scale is applied about the eye line
+def layout(name: str, t: float, d: float = 0.75, punch: float = 1.0) -> None:
+    if name == "centre":
+        x, y, s = 0, 0, punch
+    else:
+        x, y, s = ASIDE[0] - CENTRE[0], ASIDE[1] - CENTRE[1], ASIDE[2] / CIRCLE_D
+    tw("to", "#craig-mover", {"x": x, "y": y, "scale": round(s, 4), "duration": d,
+                              "ease": "power3.inOut"}, t=t)
 
 
-def layout(name: str, t: float, d: float = 0.7, punch: float = 1.0) -> None:
-    lay = FULL if name == "full" else SPLIT
-    tw("to", "#craig-window", {"clipPath": inset(lay["bottom"]), "duration": d,
-                               "ease": "power2.inOut"}, t=t)
-    tw("to", "#craig-move", {"y": move_y(lay), "scale": round(lay["scale"] * punch, 3), "duration": d,
-                             "ease": "power2.inOut"}, t=t)
+SECTIONS = {   # (title, subtitle): context shown as each section starts
+    "journey": ("My journey", "From the Army to CERN"),
+    "why": ("Why this course?", "AI is changing how we code"),
+    "course": ("Introducing", "A free course for adult beginners"),
+    "learn": ("What you'll learn", "Six stages, from first steps to AI"),
+    "method": ("How you'll learn", "AI as a tutor, not a shortcut"),
+    "chapter": ("Who it's for", "Whatever your reason"),
+    "cta": ("Start today", "Free lessons, notebooks and exercises"),
+}
+SCREENS = ["01-roadmap.png", "02-how-we-learn.png", "03-home.png", "04-course.png"]
 
 
 def build_timeline() -> None:
     b = dict(zip([k for k, _ in SCENES], BOUNDS))
-    JS.append(f'tl.set("#craig-window", {{clipPath: "{inset(FULL["bottom"])}"}}, 0);')
-    JS.append(f'tl.set("#craig-move", {{y: {move_y(FULL)}, scale: {FULL["scale"]}, '
-              f'transformOrigin: "50% {FACE_Y}px"}}, 0);')
+    JS.append('tl.set("#craig-mover", {x: 0, y: 0, scale: 1, transformOrigin: "50% 50%"}, 0);')
     tw("fromTo", "#glow-a", {"x": -120, "y": 0}, {"x": 140, "y": 260, "duration": DURATION,
                                                   "ease": "none"}, t=0)
     tw("fromTo", "#glow-b", {"x": 80, "y": 0}, {"x": -160, "y": -220, "duration": DURATION,
                                                 "ease": "none"}, t=0)
-    tw("fromTo", "#craig-zoom", {"scale": 1.0}, {"scale": 1.04, "duration": b["hook"][1],
-                                                 "ease": "none", "transformOrigin": f"50% {FACE_Y}px"}, t=0)
+    tw("fromTo", "#craig-zoom", {"scale": 1.0}, {"scale": 1.06, "duration": b["hook"][1],
+                                                 "ease": "none"}, t=0)
 
-    # 1 HOOK --------------------------------------------------------------
-    rise("#h1", at("hook", "PhD"))
-    rise("#h2", at("hook", "AI"))
-    t3 = at("hook", "failed")
-    tw("to", "#h1, #h2", {"opacity": 0.45, "duration": 0.4}, t=t3 - 0.1)
-    rise("#h3", t3, d=0.6)
+    def head(scene: str) -> None:            # section header in, then out with the scene
+        s_, e_ = b[scene]
+        rise(f"#hd-{scene}", s_ + 0.15, d=0.5, y=18)
+        fade_out(f"#hd-{scene}", e_ - 0.35)
+
+    # 1 HOOK (centre) --------------------------------------------------------
+    tw("fromTo", "#hook-id", {"opacity": 0}, {"opacity": 1, "duration": 0.4}, t=0.05)
+    rise("#h1", at("hook", "PhD"), d=0.45, y=14)
+    rise("#h2", at("hook", "AI"), d=0.45, y=14)
+    rise("#h3", at("hook", "failed"), d=0.55)
     tw("fromTo", "#h3-rule", {"scaleX": 0}, {"scaleX": 1, "duration": 0.7,
                                              "ease": "power2.out"}, t=at("hook", "task") + 0.1)
     fade_out("#hook-lines", b["hook"][1] - 0.4)
 
-    # 2 JOURNEY -----------------------------------------------------------
-    layout("split", b["journey"][0] - 0.2)
-    rise("#j-kicker", b["journey"][0] + 0.1)
+    # 2 JOURNEY (aside) ------------------------------------------------------
+    layout("aside", b["journey"][0] - 0.35)
+    head("journey")
     marks = [at("journey", "Royal") - 0.1, at("journey", "10"), at("journey", "doctoral")]
     ends = [marks[1], marks[2], b["journey"][1]]
     for i, (s_, e) in enumerate(zip(marks, ends), 1):
@@ -329,25 +340,26 @@ def build_timeline() -> None:
         tw("fromTo", f"#j{i} .photo img", {"scale": 1.0}, {"scale": 1.07, "duration": e - s_ + 1,
                                                           "ease": "none"}, t=s_ - 0.15)
         rise(f"#j{i} .ptext", s_, y=18, d=0.45)
-        tw("to", f"#jdot{i}", {"backgroundColor": "#D4A343", "scale": 1.25,
-                               "duration": 0.4}, t=s_)
+        tw("to", f"#jdot{i}", {"backgroundColor": "#D4A343", "scale": 1.25, "duration": 0.4}, t=s_)
         if i < 3:
             tw("to", f"#j{i}", {"opacity": 0, "duration": 0.45, "ease": "power1.inOut"}, t=e - 0.2)
     tw("fromTo", "#j-progress", {"scaleX": 0}, {"scaleX": 1, "duration": b["journey"][1] - marks[0],
                                                 "ease": "none"}, t=marks[0])
     fade_out("#journey-stage", b["journey"][1] - 0.35)
 
-    # 3 WHY ---------------------------------------------------------------
-    layout("full", b["why"][0] - 0.2)
+    # 3 WHY (centre) ---------------------------------------------------------
+    layout("centre", b["why"][0] - 0.35)
+    rise("#why-head", b["why"][0] + 0.1, d=0.45, y=12)
     rise("#w1", at("why", "AI"))
-    tw("to", "#w1", {"opacity": 0.45, "duration": 0.4}, t=at("why", "Understanding") - 0.1)
+    tw("to", "#w1", {"opacity": 0.5, "duration": 0.4}, t=at("why", "Understanding") - 0.1)
     rise("#w2", at("why", "Understanding"), d=0.6)
     tw("fromTo", "#w2-rule", {"scaleX": 0}, {"scaleX": 1, "duration": 0.7, "ease": "power2.out"},
        t=at("why", "differs"))
     fade_out("#why-lines", b["why"][1] - 0.4)
 
-    # 4 COURSE ------------------------------------------------------------
-    layout("split", b["course"][0] - 0.2)
+    # 4 COURSE (aside) -------------------------------------------------------
+    layout("aside", b["course"][0] - 0.35)
+    head("course")
     tc = at("course", "Python")
     tw("fromTo", "#brand-word span", {"opacity": 0, "y": 40},
        {"opacity": 1, "y": 0, "duration": 0.6, "ease": "power3.out", "stagger": 0.1}, t=tc)
@@ -357,15 +369,16 @@ def build_timeline() -> None:
     rise("#chip-exp", at("course", "programming"))
     fade_out("#course-stage", b["course"][1] - 0.3)
 
-    # 5 LEARN -------------------------------------------------------------
-    t_list = at("learn", "Learn")
-    t_end = at("learn", "multithreading")
+    # 5 LEARN ----------------------------------------------------------------
+    head("learn")
+    t_list, t_end = at("learn", "Learn"), at("learn", "multithreading")
     step = (t_end - t_list) / 5.0
     for i in range(6):
         rise(f"#st{i+1}", t_list + 0.1 + i * step, d=0.4, y=16)
     fade_out("#learn-stage", b["learn"][1] - 0.35)
 
-    # 6 METHOD ------------------------------------------------------------
+    # 6 METHOD ---------------------------------------------------------------
+    head("method")
     rise("#ai-names", at("method", "ChatGPT") - 0.1)
     rise("#ai-yes", at("method", "partners") - 0.1)
     rise("#ai-no", at("method", "substitutes") - 0.1)
@@ -376,33 +389,41 @@ def build_timeline() -> None:
     tw("fromTo", "#cell-code", {"clipPath": "inset(0% 100% 0% 0%)"},
        {"clipPath": "inset(0% 0% 0% 0%)", "duration": 0.6, "ease": "steps(20)"}, t=t_w)
     rise("#cell-out", at("method", "test"), y=10, d=0.4)
-    lights = [t_w - 0.35, t_w, at("method", "test"), at("method", "build")]
-    for i, t_ in enumerate(lights, 1):
+    for i, t_ in enumerate([t_w - 0.35, t_w, at("method", "test"), at("method", "build")], 1):
         tw("to", f"#mp{i}", {"backgroundColor": "#D4A343", "color": "#0B2341",
                              "borderColor": "#D4A343", "duration": 0.3}, t=t_)
     fade_out("#method-stage", b["method"][1] - 0.35)
 
-    # 7 CHAPTER -----------------------------------------------------------
+    # 7 CHAPTER (aside, then centre for the closing line) --------------------
+    s7, e7 = b["chapter"]
+    rise("#hd-chapter", s7 + 0.15, d=0.5, y=18)
     for i, key in enumerate(["Career", "retirement", "hobbies", "curiosity"]):
         rise(f"#r{i+1}", at("chapter", key) - 0.1, d=0.4, y=14)
     rise("#r-exp", at("chapter", "experience") - 0.15)
     t_lim = at("chapter", "Learning")
-    fade_out("#chapter-stage", t_lim - 0.45)
-    layout("full", t_lim - 0.45, d=0.7, punch=1.08)
+    fade_out("#chapter-stage, #hd-chapter", t_lim - 0.5)
+    layout("centre", t_lim - 0.5, d=0.75, punch=1.06)
     rise("#age-line .line", t_lim, d=0.6)
     tw("fromTo", "#age-rule", {"scaleX": 0}, {"scaleX": 1, "duration": 0.8, "ease": "power2.out"},
        t=at("chapter", "limit"))
-    fade_out("#age-line", b["chapter"][1] - 0.3)
+    fade_out("#age-line", e7 - 0.3)
 
-    # 8 CTA ---------------------------------------------------------------
-    layout("split", b["cta"][0] - 0.2)
-    rise("#site", b["cta"][0] + 0.1)
-    if (ASSETS / "site-home.png").exists():
-        tw("fromTo", "#site-shot img", {"scale": 1.0}, {"scale": 1.04, "duration": 6, "ease": "none"},
-           t=b["cta"][0] + 0.5)
-    rise("#cta-url", at("cta", "Visit") - 0.1)
-    rise("#cta-share", at("cta", "share") - 0.1)
-    t_end = at("cta", "Welcome") - 0.2
+    # 8 CTA (aside): the real website, page after page ------------------------
+    layout("aside", b["cta"][0] - 0.35)
+    head("cta")
+    s8 = b["cta"][0]
+    t_visit, t_welcome = at("cta", "Visit"), at("cta", "Welcome")
+    shots = [s8 + 0.25, at("cta", "practical") + 0.2, at("cta", "notebooks"), t_visit]
+    for i, t_ in enumerate(shots):
+        tw("fromTo", f"#shot{i}", {"opacity": 0, "x": 60, "y": 30, "scale": 0.96},
+           {"opacity": 1, "x": i * 14, "y": i * 16, "scale": 1, "duration": 0.6,
+            "ease": "power3.out"}, t=t_)
+        tw("fromTo", f"#shot{i} img", {"y": 0}, {"y": -40, "duration": 3.5, "ease": "none"},
+           t=t_ + 0.3)
+        if i:
+            tw("to", f"#shot{i-1}", {"opacity": 0.45, "scale": 0.97, "duration": 0.5}, t=t_)
+    rise("#cta-url", t_visit + 0.2)
+    t_end = t_welcome - 0.2
     tw("fromTo", "#endcard", {"opacity": 0}, {"opacity": 1, "duration": 0.7, "ease": "power2.out"},
        t=t_end)
     tw("fromTo", "#end-word span", {"opacity": 0, "y": 40},
@@ -416,7 +437,7 @@ def build_timeline() -> None:
                                               "repeat": 3, "ease": "sine.inOut"}, t=t_end + 2.4)
     tw("to", "#fade-black", {"opacity": 1, "duration": 0.9, "ease": "power1.in"}, t=DURATION - 1.0)
 
-    # Captions --------------------------------------------------------------
+    # Captions -----------------------------------------------------------------
     for i, g in enumerate(caption_groups()):
         sel = f"#cap{i}"
         tw("set", sel, {"visibility": "visible"}, t=g["start"])
@@ -445,64 +466,82 @@ def url_lines() -> str:
     return "".join(f"<span>{p}</span>" for p in parts)
 
 
-def markup() -> str:
-    avatar = AVATAR_FILE
-    if avatar.exists():
-        craig = (f'<video id="craig" class="clip" data-start="0" data-duration="{DURATION:.2f}" '
-                 f'data-track-index="0" data-has-audio="true" playsinline '
-                 f'src="assets/{AVATAR_FILE.name}"></video>')
+def header(scene: str) -> str:
+    n = [k for k, _ in SCENES].index(scene) + 1
+    title, sub = SECTIONS[scene]
+    return (f'<div class="sechead" id="hd-{scene}"><div class="sec-n">{n:02d} / {len(SCENES):02d}</div>'
+            f'<div class="sec-t">{esc(title)}</div><div class="sec-s">{esc(sub)}</div></div>')
+
+
+def avatar_markup() -> str:
+    d = CIRCLE_D
+    vw, vh = 1080 * VS, 1920 * VS
+    left, top = d / 2 - 540 * VS, d * EYES_AT - FACE_Y * VS
+    if AVATAR_FILE.exists():
         wx, wy, ww, wh = WATERMARK
-        craig_wm = (f'<div id="wm-box" style="left:{WM_AT[0]}px;top:{WM_AT[1]}px;width:{ww}px;height:{wh}px">'
-                    f'<video id="craig-wm" class="clip" data-start="0" data-duration="{DURATION:.2f}" '
-                    f'data-track-index="1" muted playsinline src="assets/{AVATAR_FILE.name}" '
-                    f'style="left:{-wx}px;top:{-wy}px"></video></div>')
+        inner = (f'<video id="craig" class="clip" data-start="0" data-duration="{DURATION:.2f}" '
+                 f'data-track-index="0" data-has-audio="true" playsinline '
+                 f'src="assets/{AVATAR_FILE.name}" style="left:{left:.1f}px;top:{top:.1f}px;'
+                 f'width:{vw:.1f}px;height:{vh:.1f}px"></video>')
+        wm = (f'<div id="wm-box" style="width:{ww * VS:.0f}px;height:{wh * VS:.0f}px">'
+              f'<video id="craig-wm" class="clip" data-start="0" data-duration="{DURATION:.2f}" '
+              f'data-track-index="1" muted playsinline src="assets/{AVATAR_FILE.name}" '
+              f'style="left:{-wx * VS:.1f}px;top:{-wy * VS:.1f}px;width:{vw:.1f}px;height:{vh:.1f}px">'
+              f'</video></div>')
     else:
-        craig = ('<div id="craig-placeholder"><div class="ph-face" '
-                 'style="background-image:url(assets/craig-still.jpg)"></div>'
-                 '<div class="ph-label">AVATAR PLACEHOLDER<br><small>Replace with the HeyGen '
-                 'export:<br>assets/craig-avatar.mp4</small></div></div>')
-        craig_wm = ""
+        inner = '<div id="craig-placeholder" style="background-image:url(assets/craig-still.jpg)"></div>'
+        wm = ""
+    return (f'<div id="craig-mover"><div id="craig-circle"><div id="craig-zoom">{inner}</div></div>'
+            f'{wm}</div>')
+
+
+def screen_cards() -> str:
+    from PIL import Image  # only to read sizes
+    out = []
+    for i, name in enumerate(SCREENS):
+        p = ASSETS / "screens" / name
+        if not p.exists():
+            continue
+        w, h = Image.open(p).size
+        ch = min(400, round(720 * h / w))
+        out.append(f'<div class="shot" id="shot{i}" style="height:{ch}px;z-index:{i + 1}">'
+                   f'<img src="assets/screens/{name}" alt="Python After 50 website"></div>')
+    return "".join(out)
+
+
+def markup() -> str:
     music = ""
     if (ASSETS / "music.mp3").exists():
         music = (f'<audio id="music" class="clip" data-start="0" data-duration="{DURATION:.2f}" '
                  f'data-track-index="5" data-volume="0.14" data-fade-in="2" data-fade-out="4" '
                  f'src="assets/music.mp3"></audio>')
-    site_img = ('<img src="assets/site-home.png" alt="Python After 50 course homepage">'
-                if (ASSETS / "site-home.png").exists() else
-                '<div class="site-text"><div class="st-status">Free course · No prior experience '
-                'needed</div><div class="st-head">Learning something new has no age limit.</div>'
-                '<div class="st-btn">Start Episode 1 →</div>'
-                '<div class="st-note">Add a phone screenshot as assets/site-home.png</div></div>')
-    promo = ('<img id="promo" src="assets/promo.png" alt="">'
-             if (ASSETS / "promo.png").exists() else "")
-
     caps = "".join(f'<div class="cap" id="cap{i}"><span>{esc(g["text"])}</span></div>'
                    for i, g in enumerate(caption_groups()))
 
     s1 = clip("s-hook", "hook", """
       <div id="hook-lines" class="lines">
-        <div class="line" id="h1">A PhD.</div>
-        <div class="line" id="h2">An AI researcher.</div>
+        <div id="hook-id" class="label">Dr Craig Bower &nbsp;·&nbsp; Python After 50</div>
+        <div class="chiprow"><span class="tag" id="h1">A PhD.</span><span class="tag" id="h2">An AI researcher.</span></div>
         <div class="line gold" id="h3">A failed coding task.<i id="h3-rule" class="rule"></i></div>
       </div>""")
-    s2 = clip("s-journey", "journey", """
+    s2 = clip("s-journey", "journey", header("journey") + """
       <div id="journey-stage" class="stage">
-        <div id="j-kicker" class="kicker">My journey</div>
         <div class="jcard" id="j1"><div class="photo"><img src="assets/army.png" alt="Craig in the Royal Corps of Signals"></div>
-          <div class="ptext"><b>Royal Corps of Signals</b><span>Signals Intelligence</span></div></div>
+          <div class="ptext"><b>Royal Corps of Signals</b><span>Signals intelligence</span></div></div>
         <div class="jcard" id="j2"><div class="photo"><img src="assets/graduation.png" alt="Craig at graduation"></div>
-          <div class="ptext"><b>Mathematician and Educator</b><span>Ten years teaching mathematics</span></div></div>
+          <div class="ptext"><b>Mathematician and educator</b><span>Ten years teaching maths</span></div></div>
         <div class="jcard" id="j3"><div class="photo"><img src="assets/cern.png" alt="Craig at CERN"></div>
-          <div class="ptext"><b>Doctoral Research</b><span>CERN · Large Hadron Collider</span></div></div>
+          <div class="ptext"><b>Doctoral research</b><span>CERN · Large Hadron Collider</span></div></div>
         <div class="jtrack"><i id="j-progress"></i><b id="jdot1"></b><b id="jdot2"></b><b id="jdot3"></b></div>
       </div>""")
-    s3 = clip("s-why", "why", """
+    s3 = clip("s-why", "why", f"""
       <div id="why-lines" class="lines">
+        <div id="why-head" class="label">03 / {len(SCENES):02d} &nbsp;·&nbsp; Why this course?</div>
         <div class="line" id="w1">AI writes code.</div>
         <div class="line gold" id="w2">Understanding it is <em>your</em> skill.<i id="w2-rule" class="rule"></i></div>
       </div>""")
-    s4 = clip("s-course", "course", f"""
-      <div id="course-stage" class="stage">{promo}
+    s4 = clip("s-course", "course", header("course") + """
+      <div id="course-stage" class="stage">
         <div id="brand-word" class="brand"><span>PYTHON</span> <span>AFTER</span> <span class="gold">50</span></div>
         <i id="brand-rule" class="rule wide"></i>
         <div class="chips"><div class="chip teal" id="chip-free">Completely free.</div>
@@ -513,11 +552,9 @@ def markup() -> str:
               "Artificial intelligence and PyTorch", "Advanced and parallel programming"]
     rows = "".join(f'<div class="srow" id="st{i+1}"><b>{i+1:02d}</b><span>{s}</span></div>'
                    for i, s in enumerate(stages))
-    s5 = clip("s-learn", "learn", f"""
-      <div id="learn-stage" class="stage">
-        <div class="stages">{rows}</div>
-      </div>""")
-    s6 = clip("s-method", "method", """
+    s5 = clip("s-learn", "learn", header("learn") + f"""
+      <div id="learn-stage" class="stage"><div class="stages">{rows}</div></div>""")
+    s6 = clip("s-method", "method", header("method") + """
       <div id="method-stage" class="stage">
         <div id="ai-block">
           <div id="ai-names" class="kicker">ChatGPT &nbsp;·&nbsp; Claude</div>
@@ -530,7 +567,7 @@ def markup() -> str:
         <div id="mrow" class="mrow"><b id="mp1">PREDICT</b><i>→</i><b id="mp2">WRITE</b><i>→</i>
           <b id="mp3">RUN</b><i>→</i><b id="mp4">EXPLAIN</b></div>
       </div>""")
-    s7 = clip("s-chapter", "chapter", """
+    s7 = clip("s-chapter", "chapter", header("chapter") + """
       <div id="chapter-stage" class="stage">
         <div class="reasons">
           <div id="r1">Career change</div><div id="r2">Retirement</div>
@@ -539,11 +576,10 @@ def markup() -> str:
         <div id="r-exp" class="kicker gold">Your experience matters.</div>
       </div>
       <div id="age-line" class="lines solo"><div class="line gold">Learning has no age limit.<i id="age-rule" class="rule"></i></div></div>""")
-    s8 = clip("s-cta", "cta", f"""
+    s8 = clip("s-cta", "cta", header("cta") + f"""
       <div id="cta-stage" class="stage">
-        <div id="site" class="site"><div id="site-shot">{site_img}</div></div>
+        <div class="shots">{screen_cards()}</div>
         <div id="cta-url" class="cta-url">{url_lines()}</div>
-        <div id="cta-share" class="kicker">Share it with someone who might enjoy it</div>
       </div>
       <div id="endcard">
         <div id="end-word" class="brand big"><span>PYTHON</span> <span>AFTER</span> <span class="gold">50</span></div>
@@ -556,9 +592,8 @@ def markup() -> str:
 
     return f"""
     <div id="bg"><i id="glow-a"></i><i id="glow-b"></i></div>
-    <div id="craig-window"><div id="craig-move"><div id="craig-zoom">{craig}</div></div></div>
-    {craig_wm}
     {s1}{s2}{s3}{s4}{s5}{s6}{s7}{s8}
+    {avatar_markup()}
     <div id="captions" class="clip" data-start="0" data-duration="{DURATION:.2f}" data-track-index="3"
          data-track-kind="captions">{caps}</div>
     <div id="fade-black"></div>
@@ -577,25 +612,29 @@ body { font-family: Inter, Montserrat, "Helvetica Neue", Arial, sans-serif; colo
 #glow-a { width: 760px; height: 760px; left: -260px; top: 980px; background: rgba(22,140,145,.55); }
 #glow-b { width: 640px; height: 640px; right: -240px; top: 160px; background: rgba(212,163,67,.22); }
 
-#craig-window { position: absolute; inset: 0; overflow: hidden; background: CARD_BG; }
-#wm-box { position: absolute; overflow: hidden; border-radius: 6px; }
-#craig-wm { position: absolute; width: 1080px; height: 1920px; object-fit: cover; }
-#craig-move, #craig-zoom { position: absolute; inset: 0; }
-#craig { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
-#craig-placeholder { position: absolute; inset: 0;
-  background: linear-gradient(180deg, #10305a 0%, #0B2341 70%); }
-#craig-placeholder .ph-face { position: absolute; left: 340px; top: FACE_TOP; width: 400px; height: 400px;
-  border-radius: 50%; background-size: cover; background-position: 50% 35%;
-  box-shadow: 0 0 0 6px rgba(212,163,67,.6), 0 30px 80px rgba(0,0,0,.5); }
-#craig-placeholder .ph-label { position: absolute; left: 0; right: 0; top: LABEL_TOP; text-align: center;
-  font: 700 30px/1.3 Inter, sans-serif; letter-spacing: .12em; color: rgba(245,247,250,.55); }
-#craig-placeholder .ph-label small { font-weight: 400; letter-spacing: .02em; font-size: 24px; }
+#craig-mover { position: absolute; left: 240px; top: 200px; width: 600px; height: 600px; z-index: 5; }
+#craig-circle { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; background: CARD_BG;
+  border: 6px solid #D4A343; box-shadow: 0 24px 70px rgba(0,0,0,.5); }
+#craig-zoom { position: absolute; inset: 0; transform-origin: 50% 42%; }
+#craig, #craig-wm { position: absolute; object-fit: cover; }
+#wm-box { position: absolute; right: -6px; bottom: 26px; overflow: hidden; border-radius: 8px; background: CARD_BG; }
+#craig-placeholder { position: absolute; inset: 0; background-size: cover; background-position: 50% 35%; }
 
+/* section headers (aside layout): top left, beside Craig's circle */
+.sechead { opacity: 0; position: absolute; left: 120px; top: 290px; width: 600px; }
+.sec-n { font-size: 24px; font-weight: 800; letter-spacing: .16em; color: var(--gold); }
+.sec-t { font-size: 56px; font-weight: 900; line-height: 1.05; letter-spacing: -.01em; margin-top: 6px; }
+.sec-s { font-size: 29px; font-weight: 500; color: rgba(245,247,250,.78); margin-top: 8px; }
+.label { opacity: 0; font-size: 26px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 18px; }
+.chiprow { display: flex; gap: 14px; margin-bottom: 16px; }
+.tag { opacity: 0; display: inline-block; font-size: 40px; font-weight: 800; padding: 10px 22px;
+  border-radius: 10px; background: rgba(22,140,145,.9); }
 
 .scene { position: absolute; inset: 0; }
-.stage { position: absolute; left: 120px; width: 660px; top: STAGE_TOP; height: STAGE_H; }
-.lines { position: absolute; left: 110px; width: 700px; top: 690px; }
-.lines.solo { top: 930px; }
+.stage { position: absolute; left: 120px; width: 660px; top: 470px; height: 620px; }
+.lines { position: absolute; left: 120px; width: 700px; top: 836px; }
+.lines.solo { top: 880px; }
 .line { opacity: 0; position: relative; display: table; margin-bottom: 18px; padding: 14px 26px 16px;
   font-weight: 800; font-size: 54px; line-height: 1.12; letter-spacing: -.01em;
   background: rgba(11,35,65,.78); border-left: 6px solid var(--teal); border-radius: 6px; }
@@ -610,14 +649,14 @@ body { font-family: Inter, Montserrat, "Helvetica Neue", Arial, sans-serif; colo
 .gold { color: var(--gold); }
 
 /* journey */
-.jcard { opacity: 0; position: absolute; left: 0; top: 70px; width: 660px; height: 380px; display: flex; gap: 30px; align-items: center; }
-.photo { flex: 0 0 auto; height: 380px; overflow: hidden; border-radius: 14px;
+.jcard { opacity: 0; position: absolute; left: 0; top: 0; width: 660px; height: 440px; display: flex; gap: 30px; align-items: center; }
+.photo { flex: 0 0 auto; height: 440px; overflow: hidden; border-radius: 14px;
   box-shadow: 0 18px 50px rgba(0,0,0,.45), 0 0 0 3px rgba(245,247,250,.12); }
-.photo img { display: block; height: 380px; width: auto; transform-origin: 50% 40%; }
+.photo img { display: block; height: 440px; width: auto; transform-origin: 50% 40%; }
 .ptext { opacity: 0; display: flex; flex-direction: column; gap: 12px; }
 .ptext b { font-size: 40px; line-height: 1.12; font-weight: 800; color: var(--white); }
 .ptext span { font-size: 30px; line-height: 1.25; color: var(--gold); font-weight: 600; }
-.jtrack { position: absolute; left: 0; top: 478px; width: 660px; height: 4px; background: rgba(245,247,250,.15); border-radius: 2px; }
+.jtrack { position: absolute; left: 0; top: 480px; width: 660px; height: 4px; background: rgba(245,247,250,.15); border-radius: 2px; }
 #j-progress { position: absolute; inset: 0; background: var(--teal); transform-origin: 0 50%; }
 .jtrack b { position: absolute; top: -7px; width: 18px; height: 18px; border-radius: 50%; background: rgba(245,247,250,.35); }
 #jdot1 { left: 0; } #jdot2 { left: 321px; } #jdot3 { left: 642px; }
@@ -629,7 +668,6 @@ body { font-family: Inter, Montserrat, "Helvetica Neue", Arial, sans-serif; colo
 .chip { opacity: 0; font-size: 38px; font-weight: 700; padding: 14px 26px; border-radius: 999px;
   border: 3px solid rgba(245,247,250,.35); }
 .chip.teal { background: var(--teal); border-color: var(--teal); }
-#promo { position: absolute; right: 0; top: 0; height: 160px; border-radius: 12px; }
 
 /* learn */
 .cell { opacity: 0; position: absolute; left: 0; top: 10px; width: 660px; border-radius: 14px; overflow: hidden;
@@ -643,43 +681,38 @@ body { font-family: Inter, Montserrat, "Helvetica Neue", Arial, sans-serif; colo
   padding: 8px 26px 28px; border-top: 2px dashed rgba(11,35,65,.2); margin: 0 26px; padding-left: 0; }
 .cell-out small { display: block; font-family: Inter, sans-serif; font-size: 22px; font-weight: 700; letter-spacing: .1em;
   text-transform: uppercase; color: var(--teal); margin: 14px 0 6px; }
-.stages { position: absolute; left: 0; top: 30px; width: 660px; }
-.srow { opacity: 0; display: flex; align-items: center; gap: 22px; height: 70px; border-bottom: 2px solid rgba(245,247,250,.12); }
+.stages { position: absolute; left: 0; top: 0; width: 660px; }
+.srow { opacity: 0; display: flex; align-items: center; gap: 22px; height: 78px; border-bottom: 2px solid rgba(245,247,250,.12); }
 .srow b { font-size: 34px; font-weight: 900; color: var(--gold); width: 58px; }
 .srow span { font-size: 33px; font-weight: 600; }
 
 /* method */
-#ai-block { position: absolute; left: 0; top: 60px; width: 660px; }
+#ai-block { position: absolute; left: 0; top: 10px; width: 660px; }
 .pill { opacity: 0; font-size: 40px; font-weight: 700; padding: 18px 28px; border-radius: 14px; margin-bottom: 20px; }
 .pill.yes { background: rgba(22,140,145,.9); }
 .pill.no { background: rgba(245,247,250,.08); border: 3px solid rgba(245,247,250,.3); color: rgba(245,247,250,.9); }
-.mrow { opacity: 0; position: absolute; left: 0; top: 330px; width: 660px; display: flex; align-items: center;
+.mrow { opacity: 0; position: absolute; left: 0; top: 340px; width: 660px; display: flex; align-items: center;
   justify-content: space-between; }
 .mrow b { font-size: 25px; font-weight: 900; letter-spacing: .08em; padding: 12px 12px; border-radius: 10px;
   border: 3px solid var(--teal); background: rgba(22,140,145,.18); color: var(--white); }
 .mrow i { font-style: normal; font-size: 26px; color: var(--gold); }
 
 /* chapter */
-.reasons { position: absolute; left: 0; top: 20px; width: 660px; }
+.reasons { position: absolute; left: 0; top: 0; width: 660px; }
 .reasons div { opacity: 0; font-size: 42px; font-weight: 700; padding: 10px 0 10px 28px; margin-bottom: 8px;
   border-left: 6px solid var(--teal); }
-#r-exp { position: absolute; top: 330px; left: 0; width: 660px; }
+#r-exp { position: absolute; top: 320px; left: 0; width: 660px; }
 
 /* cta */
-.site { opacity: 0; position: absolute; left: 0; top: 10px; width: 660px; height: 320px; border-radius: 16px; overflow: hidden;
-  background: #F5F7FA; box-shadow: 0 18px 50px rgba(0,0,0,.45); }
-#site-shot img { width: 660px; display: block; transform-origin: 30% 60%; }
-.site-text { padding: 28px 30px; color: #0B2341; }
-.st-status { font-size: 20px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; color: #2f7d4f; }
-.st-head { font-size: 40px; font-weight: 800; line-height: 1.12; margin: 12px 0 16px; }
-.st-btn { display: inline-block; font-size: 26px; font-weight: 700; background: #0B2341; color: #F5F7FA; padding: 10px 20px; border-radius: 8px; }
-.st-note { font-size: 16px; color: rgba(11,35,65,.45); margin-top: 12px; }
+.shots { position: absolute; left: -10px; top: 0; width: 760px; height: 440px; }
+.shot { opacity: 0; position: absolute; left: 0; top: 0; width: 720px; overflow: hidden; border-radius: 14px;
+  background: #fff; box-shadow: 0 22px 60px rgba(0,0,0,.55), 0 0 0 2px rgba(245,247,250,.18); }
+.shot img { display: block; width: 720px; }
 .cta-url, .end-url { opacity: 0; font-weight: 700; color: var(--white); }
-.cta-url { position: absolute; left: 0; top: 345px; font-size: 30px; line-height: 1.3; }
+.cta-url { position: absolute; left: 0; top: 462px; font-size: 28px; line-height: 1.25; }
 .cta-url span, .end-url span { display: block; }
-#cta-share { position: absolute; left: 0; top: 500px; font-size: 26px; color: var(--gold); text-transform: none; letter-spacing: .02em; }
 
-#endcard { opacity: 0; position: absolute; inset: 0; background:
+#endcard { opacity: 0; position: absolute; inset: 0; z-index: 10; background:
   radial-gradient(90% 60% at 50% 30%, #12335c 0%, #0B2341 60%, #071629 100%); }
 #endcard > * { position: absolute; left: 120px; width: 660px; }
 .brand.big { top: 300px; font-size: 128px; margin: 0; }
@@ -692,23 +725,18 @@ body { font-family: Inter, Montserrat, "Helvetica Neue", Arial, sans-serif; colo
 .end-bio { opacity: 0; top: 1100px; font-size: 30px; color: rgba(245,247,250,.8); }
 
 /* captions: bottom edge at y 1248, inside x 120-780 */
-#captions { position: absolute; inset: 0; pointer-events: none; }
+#captions { position: absolute; inset: 0; pointer-events: none; z-index: 20; }
 .cap { position: absolute; left: 120px; width: 660px; top: 1090px; height: 158px; display: flex;
   align-items: flex-end; justify-content: center; text-align: center; opacity: 0; visibility: hidden; }
 .cap span { display: inline-block; font-weight: 700; font-size: 48px; line-height: 1.18; color: #fff;
   padding: 8px 18px 10px; border-radius: 10px; background: rgba(7,22,41,.42);
   text-shadow: 0 2px 4px rgba(0,0,0,.85), 0 0 18px rgba(0,0,0,.45); }
-#fade-black { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; }
+#fade-black { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; z-index: 30; }
 """
 
 
 def css() -> str:
-    face_top = FACE_Y - 200
-    stage_top = TOP_WINDOW + 20
-    return (CSS.replace("FACE_TOP", f"{face_top:.0f}px").replace("CARD_BG", CARD_BG)
-               .replace("LABEL_TOP", f"{face_top - 140:.0f}px")
-               .replace("STAGE_TOP", f"{stage_top}px")
-               .replace("STAGE_H", f"{1090 - stage_top}px"))
+    return CSS.replace("CARD_BG", CARD_BG)
 
 
 def main() -> None:
@@ -742,6 +770,7 @@ def main() -> None:
         "source": TIMING_SOURCE, "duration": DURATION, "last_word": LAST_WORD,
         "scenes": {k: b for (k, _), b in zip(SCENES, BOUNDS)},
         "captions": caption_groups(),
+        "music_cues": {"lift": BOUNDS[3][0], "peak": at("chapter", "Learning"), "end": LAST_WORD},
     }, indent=1))
     print(f"{TIMING_SOURCE} timing · duration {DURATION:.1f}s · last word {LAST_WORD:.1f}s · "
           f"{len(WORDS)} words · {len(caption_groups())} caption groups")

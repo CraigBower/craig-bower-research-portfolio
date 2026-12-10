@@ -21,6 +21,7 @@ previewed with `npx hyperframes preview`. You don't need that tool, though:
 | `render.mjs` | Deterministic renderer: `node render.mjs` writes `renders/python-after-50.mp4` |
 | `transcribe.py` | Word timings of the real avatar clip, written to `assets/transcript.json` |
 | `key.py` | Replaces HeyGen's white background with navy, keeping the watermark visible |
+| `music.py` | Writes original background music (`assets/music.mp3`) timed to the scenes |
 | `assets/` | Career photos, GSAP and the optional media below |
 
 ## Steps
@@ -34,18 +35,21 @@ previewed with `npx hyperframes preview`. You don't need that tool, though:
    result to `assets/transcript.json`.) `build.py` aligns these words to the script,
    so every title, photo and caption then lands on the word Craig actually says.
    Caption spelling always comes from the script.
-4. **Framing:** the layout is measured on the current HeyGen export (eyes at y 660 of
-   1080×1920, white background, watermark bottom right). For a new export with
-   different framing, change `FACE_Y`, `FULL`, `SPLIT` and `WATERMARK` at the top of `build.py`.
-5. **Music (optional, recommended):** put an instrumental track at `assets/music.mp3`.
-   Use something you have the rights to: the YouTube Audio Library and Pixabay Music
-   are free, or sign in to HeyGen for free to use its catalogue. It is mixed at 0.14
-   under the voice, with a 2 s fade in and a 4 s fade out, and the whole mix is
-   normalised to −16 LUFS.
-6. **Website screenshot (optional):** take a phone screenshot of the course homepage
-   and save it as `assets/site-home.png`. Until then the CTA shows the homepage's
-   real headline text.
-7. **Promo image (optional):** `assets/promo.png` appears in the course reveal.
+4. **Framing:** Craig sits in a circle. It is centred when nothing else is on screen
+   and moves to the top right when titles, photos or screenshots appear. The crop
+   inside the circle is measured on the current HeyGen export (eyes at 42 % of the
+   frame height). For a new export with different framing, change `EYES_AT`, `VS` and
+   `WATERMARK` at the top of `build.py`.
+5. **Music:** `python3 build.py` once (it writes `timing.json`), then `python3 music.py`.
+   The music is original. It is generated in code (piano, pad and strings in D major,
+   72 bpm), so there are no licensing questions. It builds at the course reveal and
+   peaks at "Learning has no age limit". It is mixed at 0.14 under the voice, with a
+   2 s fade in and a 4 s fade out, and the whole mix is normalised to −16 LUFS. To use
+   a track of your own instead, save it as `assets/music.mp3`.
+6. **Website screenshots:** `assets/screens/*.png` are shown one after another as
+   overlapping cards in the closing scene. Add, remove or reorder them in `SCREENS`.
+7. **Section headers:** every scene after the hook opens with "NN / 08", a title and a
+   subtitle, set in `SECTIONS` in `build.py`.
 8. `python3 build.py`, then `node render.mjs`. A 30 fps render takes about 8–10
    minutes. `node render.mjs --snap 5,20,60` writes quick stills to `renders/`.
 

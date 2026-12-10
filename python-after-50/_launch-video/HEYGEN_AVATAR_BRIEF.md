@@ -14,7 +14,7 @@ captions and branded transitions are the parts that fail on the free plan.
 | --- | --- |
 | Aspect ratio | Portrait 9:16 |
 | Avatar | Craig (your own avatar), the same look in every scene |
-| Voice | Craig's own voice if the plan allows it; otherwise one mature British English male voice, the same in every scene |
+| Voice | Craig's own voice if the plan allows it; otherwise filter the voice list by **English (UK)** and pick a mature male voice. Not a US voice: the accent cannot be changed after export without breaking the lip sync |
 | Background | Solid colour **#0B2341** (navy). No image, no video, no music |
 | Avatar framing | Head and shoulders, centred. Top of the head about 10% down from the top of the frame, eyes about 28–30% down, with the body filling the lower half |
 | Captions / subtitles | **Off** (the composition burns in its own captions) |
