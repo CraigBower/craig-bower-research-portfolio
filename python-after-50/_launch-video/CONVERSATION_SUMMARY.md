@@ -45,8 +45,9 @@ into HeyGen. It did not work on HeyGen's free plan.
 ## Decisions and caveats raised
 - End card says "New free lessons **planned** every week": the site calls the schedule
   "a roadmap rather than a fixed release guarantee".
-- Narration says "failed a coding **interview**"; the course page says "failed a coding
-  **task**". Craig should make them match.
+- Narration changed (at Craig's request) from "failed a coding interview" to "failed a coding
+  task", matching the course page. Scene 3 therefore opens "That experience made me think."
+  (was "That interview made me think."); the hook title reads "A failed coding task."
 - The narration's topic order differs from the roadmap order; on-screen rows follow the site.
 - The career photos are low resolution (231–322 px wide) and are shown at ~1.2–1.3× upscale.
 - No stock photos of older adults and no invented UI. Scene 7 is typographic.

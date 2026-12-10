@@ -26,11 +26,11 @@ them. Paste only the spoken words, without the scene labels.
 
 ## Script (exactly as spoken)
 
-1. I'm 50 years old. I have a PhD in mathematics, I work in artificial intelligence research, and recently, I failed a coding interview.
+1. I'm 50 years old. I have a PhD in mathematics, I work in artificial intelligence research, and recently, I failed a coding task.
 
 2. My journey has taken me from signals intelligence in the Royal Signals, through ten years of teaching mathematics, to doctoral research at CERN and the Large Hadron Collider.
 
-3. That interview made me think. Artificial intelligence is changing how we write computer programs, but knowing how to use AI and understanding what it produces are two very different things.
+3. That experience made me think. Artificial intelligence is changing how we write computer programs, but knowing how to use AI and understanding what it produces are two very different things.
 
 4. So I've created Python After 50. A completely free course for people who want to learn programming from scratch, regardless of their background or previous experience.
 

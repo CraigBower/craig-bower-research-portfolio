@@ -28,11 +28,11 @@ W, H, FPS = 1080, 1920, 30
 # ---------------------------------------------------------------- narration
 SCENES = [
     ("hook", "I'm 50 years old. I have a PhD in mathematics, I work in artificial "
-             "intelligence research, and recently, I failed a coding interview."),
+             "intelligence research, and recently, I failed a coding task."),
     ("journey", "My journey has taken me from signals intelligence in the Royal "
                 "Signals, through ten years of teaching mathematics, to doctoral "
                 "research at CERN and the Large Hadron Collider."),
-    ("why", "That interview made me think. Artificial intelligence is changing how "
+    ("why", "That experience made me think. Artificial intelligence is changing how "
             "we write computer programs, but knowing how to use AI and understanding "
             "what it produces are two very different things."),
     ("course", "So I've created Python After 50. A completely free course for people "
@@ -289,7 +289,7 @@ def build_timeline() -> None:
     tw("to", "#h1, #h2", {"opacity": 0.45, "duration": 0.4}, t=t3 - 0.1)
     rise("#h3", t3, d=0.7)
     tw("fromTo", "#h3-rule", {"scaleX": 0}, {"scaleX": 1, "duration": 0.8,
-                                             "ease": "power2.out"}, t=at("hook", "interview") + 0.2)
+                                             "ease": "power2.out"}, t=at("hook", "task") + 0.2)
     fade_out("#hook-lines", b["hook"][1] - 0.4)
 
     # 2 JOURNEY -----------------------------------------------------------
@@ -458,7 +458,7 @@ def markup() -> str:
       <div id="hook-lines" class="lines">
         <div class="line" id="h1">A PhD.</div>
         <div class="line" id="h2">An AI researcher.</div>
-        <div class="line gold" id="h3">A failed coding interview.<i id="h3-rule" class="rule"></i></div>
+        <div class="line gold" id="h3">A failed coding task.<i id="h3-rule" class="rule"></i></div>
       </div>""")
     s2 = clip("s-journey", "journey", """
       <div id="journey-stage" class="stage">
