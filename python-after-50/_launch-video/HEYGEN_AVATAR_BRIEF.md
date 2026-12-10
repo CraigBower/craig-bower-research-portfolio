@@ -24,7 +24,14 @@ captions and branded transitions are the parts that fail on the free plan.
 Put each paragraph below in its **own scene**, so the avatar pauses naturally between
 them. Paste only the spoken words, without the scene labels.
 
-## Script (exactly as spoken)
+## Script
+
+> **Note (current clip):** the export in `assets/craig-avatar.mp4` (63 s) uses a condensed
+> version of this script; the exact spoken text is in `SCENES` in `build.py`. If you
+> re-record, either paste that condensed text or paste the longer one below and then
+> update `SCENES` to match.
+
+### Longer version
 
 1. I'm 50 years old. I have a PhD in mathematics, I work in artificial intelligence research, and recently, I failed a coding task.
 

@@ -38,7 +38,7 @@ into HeyGen. It did not work on HeyGen's free plan.
   **split** (Craig in the top ~610 px; a navy stage panel rises for the visuals).
 - Scenes: hook (full) → journey photos (split) → why (full) → course reveal (split) →
   roadmap + `print("Hello World!")` (split) → Predict→Write→Run→Explain (split) →
-  next chapter (split, then full punch-in on "Learning doesn't have an age limit.") →
+  next chapter (split, then full punch-in on "Learning has no age limit.") →
   CTA + URL (split) → end card (URL visible ≥ 6 s).
 - Safe zone: text within y 288–1248, x 120–780 below y 840. Captions bottom-aligned at y 1248.
 
@@ -61,4 +61,21 @@ into HeyGen. It did not work on HeyGen's free plan.
 ## Next steps for Craig
 1. Make the avatar clip in HeyGen per `HEYGEN_AVATAR_BRIEF.md` → `assets/craig-avatar.mp4`.
 2. `python3 transcribe.py` → `python3 build.py` → `node render.mjs`.
-3. Adjust `FACE_CY` if the face sits elsewhere; add music and the site screenshot.
+3. Add music (`assets/music.mp3`) if wanted and re-render.
+
+## Update: real HeyGen clip received
+- Craig found the step-by-step instructions too complicated; agreed split: Craig only makes
+  the HeyGen clip and uploads it; Claude does everything else.
+- Clip received: 720×1280, 25 fps, 63.8 s, **white background** (not navy), HeyGen watermark
+  bottom right, and a **condensed ~115-word script** covering all 8 scenes (not the long
+  script). `SCENES` in `build.py` now holds the words actually spoken.
+- Transcribed with faster-whisper `small.en` (needed huggingface.co + HF CDN hosts added to
+  the `hyperflux` environment). `transcribe.py` now decodes audio with ffmpeg (PyAV
+  incompatibility). `build.py` corrects recogniser timings using ffmpeg silence detection.
+- Layout redesigned: Craig in a rounded white card on navy (full card y 40–1080 at 0.9
+  scale; split card y 40–610 at 0.78), titles over his chest in full layout, visuals below
+  in split layout. Code cell + Predict→Write→Run→Explain moved to the method scene.
+- HeyGen watermark kept visible on the card (not removed: free-plan terms).
+- Website screenshot supplied by Craig; cropped hero (headline + Start Episode 1) used in CTA.
+- Final video: `renders/python-after-50.mp4`, 1080×1920, 30 fps, ~70 s, voice normalised to
+  −16 LUFS, no music.

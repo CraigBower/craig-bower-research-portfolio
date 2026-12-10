@@ -51,20 +51,29 @@ await page.evaluate(() => document.fonts.ready);
 
 const duration = await page.evaluate(() => Number(document.getElementById("root").dataset.duration));
 await page.evaluate((hasAvatar) => {
-  const v = document.getElementById("craig");
-  if (hasAvatar && v) {               // headless Chromium has no H.264: swap in decoded frames
-    const img = document.createElement("img");
-    img.id = "craig-frame";
-    img.style.cssText = "position:absolute;left:0;top:0;width:1080px;height:1920px;";
-    v.replaceWith(img);
+  // Headless Chromium has no H.264: every <video> of the avatar is swapped for an
+  // <img> with the same box, fed the pre-decoded frame for each time step.
+  if (hasAvatar) {
+    for (const v of document.querySelectorAll('video[src*="craig-avatar"]')) {
+      const cs = getComputedStyle(v);
+      const img = document.createElement("img");
+      img.className = "craig-frame";
+      img.style.cssText = `position:${cs.position};left:${cs.left};top:${cs.top};` +
+        `width:${cs.width};height:${cs.height};object-fit:${cs.objectFit};`;
+      v.after(img);
+      v.style.visibility = "hidden";
+    }
   }
   const clips = [...document.querySelectorAll(".clip")].map((el) => ({
     el, s: Number(el.dataset.start || 0), d: Number(el.dataset.duration || 1e9) }));
   window.__seek = async (t, src) => {
     for (const c of clips) c.el.style.display = t >= c.s && t < c.s + c.d ? "" : "none";
     window.__timelines.main.seek(t, false);
-    const img = document.getElementById("craig-frame");
-    if (img && src) { img.src = src; await img.decode().catch(() => {}); }
+    if (src) {
+      const imgs = [...document.querySelectorAll("img.craig-frame")];
+      for (const img of imgs) img.src = src;
+      await Promise.all(imgs.map((img) => img.decode().catch(() => {})));
+    }
   };
 }, hasAvatar);
 

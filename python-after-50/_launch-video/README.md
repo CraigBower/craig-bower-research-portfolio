@@ -30,8 +30,9 @@ previewed with `npx hyperframes preview`. You don't need that tool, though:
    result to `assets/transcript.json`.) `build.py` aligns these words to the script,
    so every title, photo and caption then lands on the word Craig actually says.
    Caption spelling always comes from the script.
-3. **Framing:** open a frame of the clip. If Craig's eyes are not about 30% down the
-   frame, change `FACE_CY` at the top of `build.py`.
+3. **Framing:** the layout is measured on the current HeyGen export (eyes at y 660 of
+   1080×1920, white background, watermark bottom right). For a new export with
+   different framing, change `FACE_Y`, `FULL`, `SPLIT` and `WATERMARK` at the top of `build.py`.
 4. **Music (optional, recommended):** put an instrumental track at `assets/music.mp3`.
    Use something you have the rights to: the YouTube Audio Library and Pixabay Music
    are free, or sign in to HeyGen for free to use its catalogue. It is mixed at 0.14
@@ -44,8 +45,12 @@ previewed with `npx hyperframes preview`. You don't need that tool, though:
 7. `python3 build.py`, then `node render.mjs`. A 30 fps render takes about 8–10
    minutes. `node render.mjs --snap 5,20,60` writes quick stills to `renders/`.
 
-Without `assets/craig-avatar.mp4` the build shows a labelled placeholder where Craig
-will be, and the timing comes from a speech model at about 145 words per minute.
+`SCENES` in `build.py` must contain exactly what Craig says in the clip, split into the
+eight scenes; captions are spelled from it. Without `assets/craig-avatar.mp4` the build
+shows a labelled placeholder and estimates timing at about 145 words per minute.
+
+The HeyGen free-plan watermark is kept visible on Craig's card. Removing it requires a
+paid HeyGen plan, not editing.
 
 ## Deliberate choices
 
