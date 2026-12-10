@@ -1,0 +1,63 @@
+# Conversation summary: Python After 50 launch video
+
+_Context file for a future conversation (December 2026)._
+
+## Goal
+A 9:16 promotional video (~110–120 s) introducing **Python After 50**, a free course by
+Dr Craig Bower (https://craigbower.github.io/craig-bower-research-portfolio/python-after-50/),
+presented by Craig's personal HeyGen avatar. ChatGPT wrote a long production brief to paste
+into HeyGen. It did not work on HeyGen's free plan.
+
+## Diagnosis
+- The ChatGPT text is a production brief, not something HeyGen executes. The free AI Studio
+  turns a **script** into an avatar clip. Most of the brief (licensed music, uploaded-photo
+  sequences, split-screen motion graphics, branded end card, caption styling, 1080p) is
+  either not in the free plan or not something any prompt-to-video tool does reliably.
+  [Likely]: exact free-plan limits (length cap, watermark, 720p) were not verified in-session.
+- Fix: split the job. HeyGen makes **only** the talking-head clip on a navy (#0B2341)
+  background. Everything else is a locally rendered HyperFrames composition.
+
+## What was built (repo: `python-after-50/_launch-video/`, branch `claude/wizardly-babbage-r5x4di`)
+- `build.py` (Python): narration script; word timings (synthetic ~145 wpm, or aligned from
+  `assets/transcript.json` using difflib); scene bounds anchored to spoken words; caption
+  grouping (balanced DP split, ≤36 chars, never ends on a function word or splits
+  "Python After 50"); generates `index.html` (HyperFrames format: one paused GSAP timeline,
+  `class="clip"` timing) and `timing.json`.
+- `render.mjs` (Node + Playwright + ffmpeg): frame-stepping renderer; swaps the avatar
+  `<video>` for pre-decoded frames (headless Chromium lacks H.264); mixes avatar voice and
+  optional music (0.14, fades), loudnorm −16 LUFS.
+- `transcribe.py`: faster-whisper word timestamps → `assets/transcript.json` (untested
+  in-session: model download not possible there).
+- `HEYGEN_AVATAR_BRIEF.md`: the short, free-plan HeyGen instructions + exact script.
+- `README.md`: workflow steps.
+- Preview render with a labelled avatar placeholder: `renders/python-after-50-preview.mp4`
+  (git-ignored; 1080×1920, 30 fps, ~116.5 s, silent).
+
+## Layout
+- Two states: **full** (Craig fills the frame, kinetic titles over the chest band) and
+  **split** (Craig in the top ~610 px; a navy stage panel rises for the visuals).
+- Scenes: hook (full) → journey photos (split) → why (full) → course reveal (split) →
+  roadmap + `print("Hello World!")` (split) → Predict→Write→Run→Explain (split) →
+  next chapter (split, then full punch-in on "Learning doesn't have an age limit.") →
+  CTA + URL (split) → end card (URL visible ≥ 6 s).
+- Safe zone: text within y 288–1248, x 120–780 below y 840. Captions bottom-aligned at y 1248.
+
+## Decisions and caveats raised
+- End card says "New free lessons **planned** every week": the site calls the schedule
+  "a roadmap rather than a fixed release guarantee".
+- Narration says "failed a coding **interview**"; the course page says "failed a coding
+  **task**". Craig should make them match.
+- The narration's topic order differs from the roadmap order; on-screen rows follow the site.
+- The career photos are low resolution (231–322 px wide) and are shown at ~1.2–1.3× upscale.
+- No stock photos of older adults and no invented UI. Scene 7 is typographic.
+- The HyperFrames CLI launcher was blocked by this session's permission check, so the
+  composition was hand-authored and rendered with the custom renderer. Lint/`check` from
+  the official CLI has not been run on it.
+- github.io was blocked from this session, so there is no real website screenshot yet:
+  drop one at `assets/site-home.png`.
+- Music: none included (no licensed source available here). Add `assets/music.mp3`.
+
+## Next steps for Craig
+1. Make the avatar clip in HeyGen per `HEYGEN_AVATAR_BRIEF.md` → `assets/craig-avatar.mp4`.
+2. `python3 transcribe.py` → `python3 build.py` → `node render.mjs`.
+3. Adjust `FACE_CY` if the face sits elsewhere; add music and the site screenshot.

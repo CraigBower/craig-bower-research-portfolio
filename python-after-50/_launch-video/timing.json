@@ -1,0 +1,306 @@
+{
+ "source": "synthetic",
+ "duration": 116.54,
+ "last_word": 110.04,
+ "scenes": {
+  "hook": [
+   0.0,
+   12.28
+  ],
+  "journey": [
+   12.28,
+   25.22
+  ],
+  "why": [
+   25.22,
+   39.79
+  ],
+  "course": [
+   39.79,
+   52.26
+  ],
+  "learn": [
+   52.26,
+   65.62
+  ],
+  "method": [
+   65.62,
+   77.91
+  ],
+  "chapter": [
+   77.91,
+   93.86
+  ],
+  "cta": [
+   93.86,
+   116.54
+  ]
+ },
+ "captions": [
+  {
+   "text": "I'm 50 years old.",
+   "start": 0.29,
+   "end": 2.04
+  },
+  {
+   "text": "I have a PhD in mathematics,",
+   "start": 2.22,
+   "end": 4.8
+  },
+  {
+   "text": "I work in artificial",
+   "start": 4.8,
+   "end": 6.54
+  },
+  {
+   "text": "intelligence research,",
+   "start": 6.54,
+   "end": 8.1
+  },
+  {
+   "text": "and recently,",
+   "start": 8.1,
+   "end": 9.3
+  },
+  {
+   "text": "I failed a coding interview.",
+   "start": 9.3,
+   "end": 11.89
+  },
+  {
+   "text": "My journey has taken me from signals",
+   "start": 12.52,
+   "end": 15.16
+  },
+  {
+   "text": "intelligence in the Royal Signals,",
+   "start": 15.16,
+   "end": 17.62
+  },
+  {
+   "text": "through ten years",
+   "start": 17.62,
+   "end": 18.52
+  },
+  {
+   "text": "of teaching mathematics,",
+   "start": 18.52,
+   "end": 20.38
+  },
+  {
+   "text": "to doctoral research at CERN",
+   "start": 20.38,
+   "end": 22.42
+  },
+  {
+   "text": "and the Large Hadron Collider.",
+   "start": 22.42,
+   "end": 24.83
+  },
+  {
+   "text": "That interview made me think.",
+   "start": 25.46,
+   "end": 27.69
+  },
+  {
+   "text": "Artificial intelligence is changing",
+   "start": 27.87,
+   "end": 30.33
+  },
+  {
+   "text": "how we write computer programs,",
+   "start": 30.33,
+   "end": 32.61
+  },
+  {
+   "text": "but knowing how to use AI",
+   "start": 32.61,
+   "end": 34.59
+  },
+  {
+   "text": "and understanding what it produces",
+   "start": 34.59,
+   "end": 36.99
+  },
+  {
+   "text": "are two very different things.",
+   "start": 36.99,
+   "end": 39.4
+  },
+  {
+   "text": "So I've created Python After 50.",
+   "start": 40.03,
+   "end": 42.92
+  },
+  {
+   "text": "A completely free course",
+   "start": 43.1,
+   "end": 44.84
+  },
+  {
+   "text": "for people who want to learn",
+   "start": 44.84,
+   "end": 46.82
+  },
+  {
+   "text": "programming from scratch,",
+   "start": 46.82,
+   "end": 48.32
+  },
+  {
+   "text": "regardless of their background",
+   "start": 48.32,
+   "end": 50.06
+  },
+  {
+   "text": "or previous experience.",
+   "start": 50.06,
+   "end": 51.87
+  },
+  {
+   "text": "We'll begin with your very first",
+   "start": 52.5,
+   "end": 54.66
+  },
+  {
+   "text": "line of Python and gradually",
+   "start": 54.66,
+   "end": 56.7
+  },
+  {
+   "text": "progress through problem-solving,",
+   "start": 56.7,
+   "end": 58.56
+  },
+  {
+   "text": "data analysis,",
+   "start": 58.56,
+   "end": 60.12
+  },
+  {
+   "text": "functions,",
+   "start": 60.12,
+   "end": 60.84
+  },
+  {
+   "text": "classes,",
+   "start": 60.84,
+   "end": 61.56
+  },
+  {
+   "text": "machine learning,",
+   "start": 61.56,
+   "end": 62.76
+  },
+  {
+   "text": "PyTorch and even multithreading.",
+   "start": 62.76,
+   "end": 65.23
+  },
+  {
+   "text": "We'll use tools like ChatGPT",
+   "start": 65.86,
+   "end": 67.36
+  },
+  {
+   "text": "and Claude as learning partners,",
+   "start": 67.36,
+   "end": 69.46
+  },
+  {
+   "text": "not as substitutes for thinking.",
+   "start": 69.46,
+   "end": 72.05
+  },
+  {
+   "text": "You'll learn to write code,",
+   "start": 72.23,
+   "end": 73.97
+  },
+  {
+   "text": "understand it,",
+   "start": 73.97,
+   "end": 75.17
+  },
+  {
+   "text": "test it and build things yourself.",
+   "start": 75.17,
+   "end": 77.52
+  },
+  {
+   "text": "Whether you're changing career,",
+   "start": 78.15,
+   "end": 80.13
+  },
+  {
+   "text": "approaching retirement,",
+   "start": 80.13,
+   "end": 81.87
+  },
+  {
+   "text": "exploring a new hobby or simply",
+   "start": 81.87,
+   "end": 84.39
+  },
+  {
+   "text": "curious about technology,",
+   "start": 84.39,
+   "end": 86.43
+  },
+  {
+   "text": "your experience gives you",
+   "start": 86.43,
+   "end": 88.17
+  },
+  {
+   "text": "something valuable to build on.",
+   "start": 88.17,
+   "end": 90.76
+  },
+  {
+   "text": "Learning doesn't have an age limit.",
+   "start": 90.94,
+   "end": 93.47
+  },
+  {
+   "text": "New lessons are planned every week,",
+   "start": 94.1,
+   "end": 96.86
+  },
+  {
+   "text": "with practical exercises",
+   "start": 96.86,
+   "end": 98.66
+  },
+  {
+   "text": "and downloadable notebooks.",
+   "start": 98.66,
+   "end": 100.83
+  },
+  {
+   "text": "Visit the website,",
+   "start": 101.01,
+   "end": 102.51
+  },
+  {
+   "text": "try your first lesson and share",
+   "start": 102.51,
+   "end": 104.49
+  },
+  {
+   "text": "the course with someone",
+   "start": 104.49,
+   "end": 105.87
+  },
+  {
+   "text": "who might enjoy it.",
+   "start": 105.87,
+   "end": 107.62
+  },
+  {
+   "text": "Welcome to Python After 50.",
+   "start": 107.8,
+   "end": 110.39
+  }
+ ]
+}
