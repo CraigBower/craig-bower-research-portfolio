@@ -156,13 +156,77 @@ def snap_to_speech(words: list[Word], media: Path) -> list[Word]:
 
 
 # The navy-keyed export (key.py) is used when present; the original otherwise.
-AVATAR_FILE = next((p for p in (ASSETS / "craig-avatar-navy.mp4", ASSETS / "craig-avatar.mp4")
+BASE_AVATAR = next((p for p in (ASSETS / "craig-avatar-navy.mp4", ASSETS / "craig-avatar.mp4")
                     if p.exists()), ASSETS / "craig-avatar.mp4")
-CARD_BG = "#11305A" if AVATAR_FILE.name.endswith("-navy.mp4") else "#FFFFFF"
+CARD_BG = "#11305A" if BASE_AVATAR.name.endswith("-navy.mp4") else "#FFFFFF"
 TRANSCRIPT = ASSETS / "transcript.json"
 WORDS = (snap_to_speech(transcript_words(TRANSCRIPT), ASSETS / "craig-avatar.mp4")
          if TRANSCRIPT.exists() else synthetic_words())
 TIMING_SOURCE = "transcript" if TRANSCRIPT.exists() else "synthetic"
+
+# Section cards. Each section after the hook opens on a full-screen title card.
+# The narration has no room for one (sections follow each other ~0.3 s apart), so
+# the avatar clip is paused for GAP seconds in the silence between sections: its
+# last frame is held (hidden under the card) and silence is inserted in its audio.
+GAP = 1.4
+
+
+def media_fps(media: Path, default: float = 25.0) -> float:
+    try:
+        r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
+                            "stream=r_frame_rate", "-of", "csv=p=0", str(media)],
+                           capture_output=True, text=True).stdout.strip()
+        a, b = r.split("/")
+        return float(a) / float(b)
+    except (FileNotFoundError, ValueError, ZeroDivisionError):
+        return default
+
+
+def section_cuts(words: list[Word], fps: float) -> list[float]:
+    """Source times (frame-aligned) of the pause before each section after the hook:
+    the middle of the silence between one section's last word and the next one's first."""
+    cuts = []
+    for k in range(1, len(SCENES)):
+        prev_end = max(w.end for w in words if w.scene == k - 1)
+        nxt = min(w.start for w in words if w.scene == k)
+        cuts.append(round(round((prev_end + max(prev_end, nxt)) / 2 * fps) / fps, 3))
+    return cuts
+
+
+CUTS = section_cuts(WORDS, media_fps(BASE_AVATAR))
+for _w in WORDS:                         # move every word to output (paced) time
+    _n = sum(1 for c in CUTS if c <= _w.start)
+    _w.start, _w.end = round(_w.start + _n * GAP, 3), round(_w.end + _n * GAP, 3)
+CARDS = [round(c + i * GAP, 3) for i, c in enumerate(CUTS)]   # card i opens section i+1
+
+
+def paced_clip(src: Path) -> Path:
+    """The avatar clip with a GAP-second hold at every cut (cached by a stamp file)."""
+    out, stamp = ASSETS / "craig-avatar-paced.mp4", ASSETS / "craig-avatar-paced.json"
+    key = {"src": src.name, "mtime": src.stat().st_mtime, "cuts": CUTS, "gap": GAP}
+    if out.exists() and stamp.exists() and json.loads(stamp.read_text()) == key:
+        return out
+    edges = [0.0] + CUTS + [None]
+    fc, pads = [], []
+    for i, (a, b) in enumerate(zip(edges, edges[1:])):
+        end = f":end={b}" if b is not None else ""
+        hold = i < len(CUTS)
+        fc.append(f"[0:v]trim=start={a}{end},setpts=PTS-STARTPTS"
+                  + (f",tpad=stop_mode=clone:stop_duration={GAP}" if hold else "") + f"[v{i}]")
+        fc.append(f"[0:a]atrim=start={a}{end},asetpts=PTS-STARTPTS"
+                  + (f",apad=pad_dur={GAP}" if hold else "") + f"[a{i}]")
+        pads.append(f"[v{i}][a{i}]")
+    fc.append("".join(pads) + f"concat=n={len(pads)}:v=1:a=1[v][a]")
+    print("pacing the avatar clip (one-off, ~1 min) ...")
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(src), "-filter_complex", ";".join(fc),
+                    "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-crf", "16", "-preset", "medium",
+                    "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart",
+                    str(out)], check=True)
+    stamp.write_text(json.dumps(key))
+    return out
+
+
+AVATAR_FILE = paced_clip(BASE_AVATAR) if BASE_AVATAR.exists() else BASE_AVATAR
 
 
 def at(scene: str, needle: str, nth: int = 1, edge: str = "start") -> float:
@@ -177,7 +241,7 @@ def at(scene: str, needle: str, nth: int = 1, edge: str = "start") -> float:
 def scene_bounds() -> list[tuple[float, float]]:
     starts = [min(w.start for w in WORDS if w.scene == i) for i in range(len(SCENES))]
     starts[0] = 0.0
-    starts = [starts[0]] + [s - 0.3 for s in starts[1:]]
+    starts = [starts[0]] + CARDS        # each section begins with its title card
     last = max(w.end for w in WORDS)
     ends = starts[1:] + [last + END_HOLD]
     return [(round(s, 3), round(e, 3)) for s, e in zip(starts, ends)]
@@ -240,7 +304,7 @@ def _split(ph: list[Word], max_chars: int) -> list[list[Word]]:
         k += 1
 
 
-def caption_groups(max_chars: int = 36) -> list[dict]:
+def caption_groups(max_chars: int = 34) -> list[dict]:
     groups = []
     for ph in _phrases():
         for ch in _split(ph, max_chars):
@@ -277,11 +341,10 @@ def fade_out(sel: str, t: float, d: float = 0.35) -> None:
 #   "centre": large, in the middle, when he is the focus (titles below him);
 #   "aside":  small, top right, while a section's visuals use the space.
 CIRCLE_D = 600
-CENTRE = (540, 500)                 # circle centre in the centre layout
+CENTRE = (540, 470)                 # circle centre in the centre layout
 ASIDE = (885, 300, 250)             # centre x, centre y, diameter in the aside layout
 VS = 0.72                           # avatar scale inside the circle
 EYES_AT = 0.42                      # eye line as a fraction of the circle diameter
-STAGE_TOP, STAGE_BOTTOM = 470, 1090
 
 
 def layout(name: str, t: float, d: float = 0.75, punch: float = 1.0) -> None:
@@ -315,10 +378,30 @@ def build_timeline() -> None:
     tw("fromTo", "#craig-zoom", {"scale": 1.0}, {"scale": 1.06, "duration": b["hook"][1],
                                                  "ease": "none"}, t=0)
 
-    def head(scene: str) -> None:            # section header in, then out with the scene
-        s_, e_ = b[scene]
-        rise(f"#hd-{scene}", s_ + 0.15, d=0.5, y=18)
-        fade_out(f"#hd-{scene}", e_ - 0.35)
+    def opens(scene: str) -> float:          # when the title card has cleared
+        return b[scene][0] + GAP - 0.1
+
+    def card(scene: str) -> None:            # full-screen title card, then the scene
+        s_ = b[scene][0]
+        tw("fromTo", f"#tc-{scene}", {"opacity": 0}, {"opacity": 1, "duration": 0.3,
+                                                     "ease": "power1.out"}, t=s_)
+        rise(f"#tc-{scene} .tc-n", s_ + 0.08, d=0.45, y=30)
+        rise(f"#tc-{scene} .tc-t", s_ + 0.18, d=0.5, y=30)
+        tw("fromTo", f"#tc-{scene} .tc-rule", {"scaleX": 0}, {"scaleX": 1, "duration": 0.5,
+                                                             "ease": "power2.out"}, t=s_ + 0.35)
+        rise(f"#tc-{scene} .tc-s", s_ + 0.4, d=0.45, y=20)
+        tw("to", f"#tc-{scene}", {"opacity": 0, "duration": 0.4, "ease": "power1.in"},
+           t=s_ + GAP - 0.3)
+
+    def head(scene: str) -> None:            # small header once the card has gone
+        rise(f"#hd-{scene}", opens(scene) - 0.1, d=0.5, y=18)
+        fade_out(f"#hd-{scene}", b[scene][1] - 0.35)
+
+    for scene in SECTIONS:
+        card(scene)
+
+    def move(name: str, scene: str, **kw) -> None:   # while the card hides the circle
+        layout(name, b[scene][0] + 0.3, d=0.7, **kw)
 
     # 1 HOOK (centre) --------------------------------------------------------
     tw("fromTo", "#hook-id", {"opacity": 0}, {"opacity": 1, "duration": 0.4}, t=0.05)
@@ -330,7 +413,7 @@ def build_timeline() -> None:
     fade_out("#hook-lines", b["hook"][1] - 0.4)
 
     # 2 JOURNEY (aside) ------------------------------------------------------
-    layout("aside", b["journey"][0] - 0.35)
+    move("aside", "journey")
     head("journey")
     marks = [at("journey", "Royal") - 0.1, at("journey", "10"), at("journey", "doctoral")]
     ends = [marks[1], marks[2], b["journey"][1]]
@@ -348,8 +431,7 @@ def build_timeline() -> None:
     fade_out("#journey-stage", b["journey"][1] - 0.35)
 
     # 3 WHY (centre) ---------------------------------------------------------
-    layout("centre", b["why"][0] - 0.35)
-    rise("#why-head", b["why"][0] + 0.1, d=0.45, y=12)
+    move("centre", "why")
     rise("#w1", at("why", "AI"))
     tw("to", "#w1", {"opacity": 0.5, "duration": 0.4}, t=at("why", "Understanding") - 0.1)
     rise("#w2", at("why", "Understanding"), d=0.6)
@@ -358,7 +440,7 @@ def build_timeline() -> None:
     fade_out("#why-lines", b["why"][1] - 0.4)
 
     # 4 COURSE (aside) -------------------------------------------------------
-    layout("aside", b["course"][0] - 0.35)
+    move("aside", "course")
     head("course")
     tc = at("course", "Python")
     tw("fromTo", "#brand-word span", {"opacity": 0, "y": 40},
@@ -396,7 +478,7 @@ def build_timeline() -> None:
 
     # 7 CHAPTER (aside, then centre for the closing line) --------------------
     s7, e7 = b["chapter"]
-    rise("#hd-chapter", s7 + 0.15, d=0.5, y=18)
+    rise("#hd-chapter", opens("chapter") - 0.1, d=0.5, y=18)
     for i, key in enumerate(["Career", "retirement", "hobbies", "curiosity"]):
         rise(f"#r{i+1}", at("chapter", key) - 0.1, d=0.4, y=14)
     rise("#r-exp", at("chapter", "experience") - 0.15)
@@ -409,11 +491,11 @@ def build_timeline() -> None:
     fade_out("#age-line", e7 - 0.3)
 
     # 8 CTA (aside): the real website, page after page ------------------------
-    layout("aside", b["cta"][0] - 0.35)
+    move("aside", "cta")
     head("cta")
     s8 = b["cta"][0]
     t_visit, t_welcome = at("cta", "Visit"), at("cta", "Welcome")
-    shots = [s8 + 0.25, at("cta", "practical") + 0.2, at("cta", "notebooks"), t_visit]
+    shots = [opens("cta"), at("cta", "practical") + 0.2, at("cta", "notebooks"), t_visit]
     for i, t_ in enumerate(shots):
         tw("fromTo", f"#shot{i}", {"opacity": 0, "x": 60, "y": 30, "scale": 0.96},
            {"opacity": 1, "x": i * 14, "y": i * 16, "scale": 1, "duration": 0.6,
@@ -466,11 +548,21 @@ def url_lines() -> str:
     return "".join(f"<span>{p}</span>" for p in parts)
 
 
-def header(scene: str) -> str:
+def title_card(scene: str) -> str:
     n = [k for k, _ in SCENES].index(scene) + 1
     title, sub = SECTIONS[scene]
-    return (f'<div class="sechead" id="hd-{scene}"><div class="sec-n">{n:02d} / {len(SCENES):02d}</div>'
-            f'<div class="sec-t">{esc(title)}</div><div class="sec-s">{esc(sub)}</div></div>')
+    return (f'<div class="tcard" id="tc-{scene}"><div class="tc-n">{n:02d}<small> / {len(SCENES):02d}</small></div>'
+            f'<div class="tc-t">{esc(title)}</div><i class="tc-rule"></i>'
+            f'<div class="tc-s">{esc(sub)}</div></div>')
+
+
+def header(scene: str) -> str:
+    """Title card plus the small header that stays up while the section plays."""
+    n = [k for k, _ in SCENES].index(scene) + 1
+    title, _ = SECTIONS[scene]
+    return (title_card(scene) +
+            f'<div class="sechead" id="hd-{scene}"><div class="sec-n">{n:02d} / {len(SCENES):02d}</div>'
+            f'<div class="sec-t">{esc(title)}</div></div>')
 
 
 def avatar_markup() -> str:
@@ -503,7 +595,7 @@ def screen_cards() -> str:
         if not p.exists():
             continue
         w, h = Image.open(p).size
-        ch = min(400, round(720 * h / w))
+        ch = min(440, round(790 * h / w))
         out.append(f'<div class="shot" id="shot{i}" style="height:{ch}px;z-index:{i + 1}">'
                    f'<img src="assets/screens/{name}" alt="Python After 50 website"></div>')
     return "".join(out)
@@ -534,9 +626,8 @@ def markup() -> str:
           <div class="ptext"><b>Doctoral research</b><span>CERN · Large Hadron Collider</span></div></div>
         <div class="jtrack"><i id="j-progress"></i><b id="jdot1"></b><b id="jdot2"></b><b id="jdot3"></b></div>
       </div>""")
-    s3 = clip("s-why", "why", f"""
+    s3 = clip("s-why", "why", title_card("why") + """
       <div id="why-lines" class="lines">
-        <div id="why-head" class="label">03 / {len(SCENES):02d} &nbsp;·&nbsp; Why this course?</div>
         <div class="line" id="w1">AI writes code.</div>
         <div class="line gold" id="w2">Understanding it is <em>your</em> skill.<i id="w2-rule" class="rule"></i></div>
       </div>""")
@@ -612,7 +703,7 @@ body { font-family: Inter, Montserrat, "Helvetica Neue", Arial, sans-serif; colo
 #glow-a { width: 760px; height: 760px; left: -260px; top: 980px; background: rgba(22,140,145,.55); }
 #glow-b { width: 640px; height: 640px; right: -240px; top: 160px; background: rgba(212,163,67,.22); }
 
-#craig-mover { position: absolute; left: 240px; top: 200px; width: 600px; height: 600px; z-index: 5; }
+#craig-mover { position: absolute; left: 240px; top: 170px; width: 600px; height: 600px; z-index: 5; }
 #craig-circle { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; background: CARD_BG;
   border: 6px solid #D4A343; box-shadow: 0 24px 70px rgba(0,0,0,.5); }
 #craig-zoom { position: absolute; inset: 0; transform-origin: 50% 42%; }
@@ -620,115 +711,125 @@ body { font-family: Inter, Montserrat, "Helvetica Neue", Arial, sans-serif; colo
 #wm-box { position: absolute; right: -6px; bottom: 26px; overflow: hidden; border-radius: 8px; background: CARD_BG; }
 #craig-placeholder { position: absolute; inset: 0; background-size: cover; background-position: 50% 35%; }
 
+/* title cards: full screen, above everything but the final fade */
+.tcard { opacity: 0; position: absolute; inset: 0; z-index: 25; padding: 0 120px; display: flex;
+  flex-direction: column; justify-content: center; padding-bottom: 260px;
+  background: radial-gradient(110% 70% at 30% 40%, #14406f 0%, #0B2341 58%, #071629 100%); }
+.tc-n { opacity: 0; font-size: 190px; font-weight: 900; line-height: .9; letter-spacing: -.03em; color: var(--gold); }
+.tc-n small { font-size: 64px; letter-spacing: 0; color: rgba(245,247,250,.45); font-weight: 800; }
+.tc-t { opacity: 0; font-size: 112px; font-weight: 900; line-height: 1.0; letter-spacing: -.02em; margin-top: 28px; }
+.tc-rule { display: block; width: 220px; height: 10px; border-radius: 5px; background: var(--gold);
+  margin: 40px 0 34px; transform-origin: 0 50%; }
+.tc-s { opacity: 0; font-size: 52px; font-weight: 600; line-height: 1.2; color: rgba(245,247,250,.85); }
+
 /* section headers (aside layout): top left, beside Craig's circle */
-.sechead { opacity: 0; position: absolute; left: 120px; top: 290px; width: 600px; }
-.sec-n { font-size: 24px; font-weight: 800; letter-spacing: .16em; color: var(--gold); }
-.sec-t { font-size: 56px; font-weight: 900; line-height: 1.05; letter-spacing: -.01em; margin-top: 6px; }
-.sec-s { font-size: 29px; font-weight: 500; color: rgba(245,247,250,.78); margin-top: 8px; }
-.label { opacity: 0; font-size: 26px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
+.sechead { opacity: 0; position: absolute; left: 120px; top: 286px; width: 620px; }
+.sec-n { font-size: 30px; font-weight: 800; letter-spacing: .16em; color: var(--gold); }
+.sec-t { font-size: 60px; font-weight: 900; line-height: 1.05; letter-spacing: -.01em; margin-top: 6px; white-space: nowrap; }
+.label { opacity: 0; font-size: 32px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
   color: var(--gold); margin-bottom: 18px; }
 .chiprow { display: flex; gap: 14px; margin-bottom: 16px; }
-.tag { opacity: 0; display: inline-block; font-size: 40px; font-weight: 800; padding: 10px 22px;
+.tag { opacity: 0; display: inline-block; font-size: 48px; font-weight: 800; padding: 10px 24px;
   border-radius: 10px; background: rgba(22,140,145,.9); }
 
 .scene { position: absolute; inset: 0; }
-.stage { position: absolute; left: 120px; width: 660px; top: 470px; height: 620px; }
-.lines { position: absolute; left: 120px; width: 700px; top: 836px; }
-.lines.solo { top: 880px; }
+.stage { position: absolute; left: 120px; width: 780px; top: 440px; height: 630px; }
+.lines { position: absolute; left: 120px; width: 800px; top: 800px; }
+.lines.solo { top: 840px; }
 .line { opacity: 0; position: relative; display: table; margin-bottom: 18px; padding: 14px 26px 16px;
-  font-weight: 800; font-size: 54px; line-height: 1.12; letter-spacing: -.01em;
+  font-weight: 800; font-size: 62px; line-height: 1.12; letter-spacing: -.01em;
   background: rgba(11,35,65,.78); border-left: 6px solid var(--teal); border-radius: 6px; }
 .line.gold { border-left-color: var(--gold); }
 .line em { font-style: normal; color: var(--gold); }
 .rule { position: absolute; left: 26px; right: 26px; bottom: 6px; height: 5px; background: var(--gold);
   transform-origin: 0 50%; border-radius: 3px; }
 .rule.wide { position: relative; display: block; left: 0; right: 0; width: 100%; margin: 18px 0 30px; }
-.kicker { opacity: 0; font-size: 34px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+.kicker { opacity: 0; font-size: 42px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
   color: var(--teal); margin-bottom: 22px; }
-.kicker.gold { color: var(--gold); letter-spacing: .02em; text-transform: none; font-size: 36px; margin-top: 26px; }
+.kicker.gold { color: var(--gold); letter-spacing: .02em; text-transform: none; font-size: 50px; margin-top: 26px; }
 .gold { color: var(--gold); }
 
 /* journey */
-.jcard { opacity: 0; position: absolute; left: 0; top: 0; width: 660px; height: 440px; display: flex; gap: 30px; align-items: center; }
-.photo { flex: 0 0 auto; height: 440px; overflow: hidden; border-radius: 14px;
+.jcard { opacity: 0; position: absolute; left: 0; top: 0; width: 780px; height: 500px; display: flex; gap: 32px; align-items: center; }
+.photo { flex: 0 0 auto; height: 500px; overflow: hidden; border-radius: 14px;
   box-shadow: 0 18px 50px rgba(0,0,0,.45), 0 0 0 3px rgba(245,247,250,.12); }
-.photo img { display: block; height: 440px; width: auto; transform-origin: 50% 40%; }
+.photo img { display: block; height: 500px; width: auto; transform-origin: 50% 40%; }
 .ptext { opacity: 0; display: flex; flex-direction: column; gap: 12px; }
-.ptext b { font-size: 40px; line-height: 1.12; font-weight: 800; color: var(--white); }
-.ptext span { font-size: 30px; line-height: 1.25; color: var(--gold); font-weight: 600; }
-.jtrack { position: absolute; left: 0; top: 480px; width: 660px; height: 4px; background: rgba(245,247,250,.15); border-radius: 2px; }
+.ptext b { font-size: 50px; line-height: 1.1; font-weight: 800; color: var(--white); }
+.ptext span { font-size: 38px; line-height: 1.25; color: var(--gold); font-weight: 600; }
+.jtrack { position: absolute; left: 0; top: 560px; width: 780px; height: 4px; background: rgba(245,247,250,.15); border-radius: 2px; }
 #j-progress { position: absolute; inset: 0; background: var(--teal); transform-origin: 0 50%; }
 .jtrack b { position: absolute; top: -7px; width: 18px; height: 18px; border-radius: 50%; background: rgba(245,247,250,.35); }
-#jdot1 { left: 0; } #jdot2 { left: 321px; } #jdot3 { left: 642px; }
+#jdot1 { left: 0; } #jdot2 { left: 381px; } #jdot3 { left: 762px; }
 
 /* course */
-.brand { font-weight: 900; font-size: 104px; line-height: 1; letter-spacing: -.02em; margin-top: 40px; }
+.brand { font-weight: 900; font-size: 128px; line-height: 1; letter-spacing: -.02em; margin-top: 40px; }
 .brand span { display: inline-block; opacity: 0; }
 .chips { display: flex; flex-direction: column; gap: 18px; align-items: flex-start; }
-.chip { opacity: 0; font-size: 38px; font-weight: 700; padding: 14px 26px; border-radius: 999px;
+.chip { opacity: 0; font-size: 46px; font-weight: 700; padding: 14px 26px; border-radius: 999px;
   border: 3px solid rgba(245,247,250,.35); }
 .chip.teal { background: var(--teal); border-color: var(--teal); }
 
 /* learn */
-.cell { opacity: 0; position: absolute; left: 0; top: 10px; width: 660px; border-radius: 14px; overflow: hidden;
+.cell { opacity: 0; position: absolute; left: 0; top: 10px; width: 780px; border-radius: 14px; overflow: hidden;
   background: #F5F7FA; color: #0B2341; box-shadow: 0 18px 50px rgba(0,0,0,.45); }
-.cell-tag { font-size: 26px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+.cell-tag { font-size: 32px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
   padding: 16px 26px; background: var(--teal); color: #F5F7FA; }
-.cell pre { font-family: "JetBrains Mono", "IBM Plex Mono", "DejaVu Sans Mono", monospace; font-size: 46px;
+.cell pre { font-family: "JetBrains Mono", "IBM Plex Mono", "DejaVu Sans Mono", monospace; font-size: 54px;
   padding: 30px 26px 22px; font-weight: 600; }
 .fn { color: #1b5f9e; } .str { color: #a3341f; }
-.cell-out { opacity: 0; font-family: "JetBrains Mono", "IBM Plex Mono", "DejaVu Sans Mono", monospace; font-size: 44px;
+.cell-out { opacity: 0; font-family: "JetBrains Mono", "IBM Plex Mono", "DejaVu Sans Mono", monospace; font-size: 52px;
   padding: 8px 26px 28px; border-top: 2px dashed rgba(11,35,65,.2); margin: 0 26px; padding-left: 0; }
-.cell-out small { display: block; font-family: Inter, sans-serif; font-size: 22px; font-weight: 700; letter-spacing: .1em;
+.cell-out small { display: block; font-family: Inter, sans-serif; font-size: 28px; font-weight: 700; letter-spacing: .1em;
   text-transform: uppercase; color: var(--teal); margin: 14px 0 6px; }
-.stages { position: absolute; left: 0; top: 0; width: 660px; }
-.srow { opacity: 0; display: flex; align-items: center; gap: 22px; height: 78px; border-bottom: 2px solid rgba(245,247,250,.12); }
-.srow b { font-size: 34px; font-weight: 900; color: var(--gold); width: 58px; }
-.srow span { font-size: 33px; font-weight: 600; }
+.stages { position: absolute; left: 0; top: 0; width: 800px; }
+.srow { opacity: 0; display: flex; align-items: center; gap: 22px; height: 100px; border-bottom: 2px solid rgba(245,247,250,.12); }
+.srow b { font-size: 46px; font-weight: 900; color: var(--gold); width: 76px; flex: 0 0 auto; }
+.srow span { font-size: 39px; font-weight: 600; white-space: nowrap; letter-spacing: -.01em; }
 
 /* method */
-#ai-block { position: absolute; left: 0; top: 10px; width: 660px; }
-.pill { opacity: 0; font-size: 40px; font-weight: 700; padding: 18px 28px; border-radius: 14px; margin-bottom: 20px; }
+#ai-block { position: absolute; left: 0; top: 10px; width: 780px; }
+.pill { opacity: 0; font-size: 50px; font-weight: 700; padding: 18px 28px; border-radius: 14px; margin-bottom: 20px; }
 .pill.yes { background: rgba(22,140,145,.9); }
 .pill.no { background: rgba(245,247,250,.08); border: 3px solid rgba(245,247,250,.3); color: rgba(245,247,250,.9); }
-.mrow { opacity: 0; position: absolute; left: 0; top: 340px; width: 660px; display: flex; align-items: center;
+.mrow { opacity: 0; position: absolute; left: 0; top: 420px; width: 780px; display: flex; align-items: center;
   justify-content: space-between; }
-.mrow b { font-size: 25px; font-weight: 900; letter-spacing: .08em; padding: 12px 12px; border-radius: 10px;
+.mrow b { font-size: 32px; font-weight: 900; letter-spacing: .06em; padding: 14px 14px; border-radius: 10px;
   border: 3px solid var(--teal); background: rgba(22,140,145,.18); color: var(--white); }
-.mrow i { font-style: normal; font-size: 26px; color: var(--gold); }
+.mrow i { font-style: normal; font-size: 32px; color: var(--gold); }
 
 /* chapter */
-.reasons { position: absolute; left: 0; top: 0; width: 660px; }
-.reasons div { opacity: 0; font-size: 42px; font-weight: 700; padding: 10px 0 10px 28px; margin-bottom: 8px;
+.reasons { position: absolute; left: 0; top: 0; width: 780px; }
+.reasons div { opacity: 0; font-size: 58px; font-weight: 800; padding: 10px 0 10px 30px; margin-bottom: 14px;
   border-left: 6px solid var(--teal); }
-#r-exp { position: absolute; top: 320px; left: 0; width: 660px; }
+#r-exp { position: absolute; top: 410px; left: 0; width: 780px; }
 
 /* cta */
-.shots { position: absolute; left: -10px; top: 0; width: 760px; height: 440px; }
-.shot { opacity: 0; position: absolute; left: 0; top: 0; width: 720px; overflow: hidden; border-radius: 14px;
+.shots { position: absolute; left: -10px; top: 0; width: 840px; height: 470px; }
+.shot { opacity: 0; position: absolute; left: 0; top: 0; width: 790px; overflow: hidden; border-radius: 14px;
   background: #fff; box-shadow: 0 22px 60px rgba(0,0,0,.55), 0 0 0 2px rgba(245,247,250,.18); }
-.shot img { display: block; width: 720px; }
+.shot img { display: block; width: 790px; }
 .cta-url, .end-url { opacity: 0; font-weight: 700; color: var(--white); }
-.cta-url { position: absolute; left: 0; top: 462px; font-size: 28px; line-height: 1.25; }
+.cta-url { position: absolute; left: 0; top: 520px; font-size: 36px; line-height: 1.25; color: var(--gold); }
 .cta-url span, .end-url span { display: block; }
 
 #endcard { opacity: 0; position: absolute; inset: 0; z-index: 10; background:
   radial-gradient(90% 60% at 50% 30%, #12335c 0%, #0B2341 60%, #071629 100%); }
-#endcard > * { position: absolute; left: 120px; width: 660px; }
-.brand.big { top: 300px; font-size: 128px; margin: 0; }
-.end-tag { opacity: 0; top: 590px; font-size: 31px; font-weight: 800; letter-spacing: .04em; color: var(--gold); }
-.end-free { opacity: 0; top: 650px; font-size: 34px; font-weight: 600; }
-.end-start { opacity: 0; top: 724px; display: inline-block; width: auto !important; font-size: 36px; font-weight: 900;
+#endcard > * { position: absolute; left: 120px; width: 780px; }
+.brand.big { top: 290px; font-size: 150px; margin: 0; }
+.end-tag { opacity: 0; top: 620px; font-size: 40px; font-weight: 800; letter-spacing: .04em; color: var(--gold); }
+.end-free { opacity: 0; top: 685px; font-size: 42px; font-weight: 600; }
+.end-start { opacity: 0; top: 770px; display: inline-block; width: auto !important; font-size: 44px; font-weight: 900;
   letter-spacing: .1em; background: var(--teal); padding: 18px 34px; border-radius: 12px; transform-origin: 0 50%; }
-.end-url { top: 850px; font-size: 33px; line-height: 1.3; padding: 20px 22px; background: rgba(245,247,250,.07);
-  border: 2px solid rgba(212,163,67,.55); border-radius: 14px; width: 660px; }
-.end-bio { opacity: 0; top: 1100px; font-size: 30px; color: rgba(245,247,250,.8); }
+.end-url { top: 905px; font-size: 40px; line-height: 1.3; padding: 20px 24px; background: rgba(245,247,250,.07);
+  border: 2px solid rgba(212,163,67,.55); border-radius: 14px; width: 780px; }
+.end-bio { opacity: 0; top: 1170px; font-size: 36px; color: rgba(245,247,250,.8); }
 
 /* captions: bottom edge at y 1248, inside x 120-780 */
 #captions { position: absolute; inset: 0; pointer-events: none; z-index: 20; }
-.cap { position: absolute; left: 120px; width: 660px; top: 1090px; height: 158px; display: flex;
+.cap { position: absolute; left: 100px; width: 720px; top: 1070px; height: 178px; display: flex;
   align-items: flex-end; justify-content: center; text-align: center; opacity: 0; visibility: hidden; }
-.cap span { display: inline-block; font-weight: 700; font-size: 48px; line-height: 1.18; color: #fff;
+.cap span { display: inline-block; font-weight: 800; font-size: 54px; line-height: 1.18; color: #fff;
   padding: 8px 18px 10px; border-radius: 10px; background: rgba(7,22,41,.42);
   text-shadow: 0 2px 4px rgba(0,0,0,.85), 0 0 18px rgba(0,0,0,.45); }
 #fade-black { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; z-index: 30; }

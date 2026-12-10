@@ -1,39 +1,39 @@
 {
  "source": "transcript",
- "duration": 69.9,
- "last_word": 63.4,
+ "duration": 79.7,
+ "last_word": 73.2,
  "scenes": {
   "hook": [
    0.0,
-   6.72
+   6.32
   ],
   "journey": [
-   6.72,
-   14.26
+   6.32,
+   15.28
   ],
   "why": [
-   14.26,
-   19.96
+   15.28,
+   22.2
   ],
   "course": [
-   19.96,
-   25.221
+   22.2,
+   29.04
   ],
   "learn": [
-   25.221,
-   33.94
+   29.04,
+   39.2
   ],
   "method": [
-   33.94,
-   42.58
+   39.2,
+   49.16
   ],
   "chapter": [
-   42.58,
-   52.355
+   49.16,
+   60.4
   ],
   "cta": [
-   52.355,
-   69.9
+   60.4,
+   79.7
   ]
  },
  "captions": [
@@ -54,168 +54,173 @@
   },
   {
    "text": "Royal Signals intelligence,",
-   "start": 6.96,
-   "end": 8.41
+   "start": 8.36,
+   "end": 9.81
   },
   {
    "text": "10 years teaching maths,",
-   "start": 8.5,
-   "end": 9.97
+   "start": 9.9,
+   "end": 11.37
   },
   {
    "text": "doctoral research at CERN",
-   "start": 10.42,
-   "end": 11.4
+   "start": 11.82,
+   "end": 12.8
   },
   {
    "text": "and the Large Hadron Collider.",
-   "start": 11.4,
-   "end": 13.57
+   "start": 12.8,
+   "end": 14.97
   },
   {
    "text": "AI writes code.",
-   "start": 14.5,
-   "end": 15.93
+   "start": 17.3,
+   "end": 18.73
   },
   {
    "text": "Understanding its output",
-   "start": 16.08,
-   "end": 17.28
+   "start": 18.88,
+   "end": 20.08
   },
   {
    "text": "differs from using it.",
-   "start": 17.28,
-   "end": 18.899
+   "start": 20.08,
+   "end": 21.699
   },
   {
-   "text": "Python After 50 is a completely free",
-   "start": 20.2,
-   "end": 22.34
+   "text": "Python After 50 is",
+   "start": 24.4,
+   "end": 25.48
   },
   {
-   "text": "course in programming from scratch.",
-   "start": 22.34,
-   "end": 24.51
+   "text": "a completely free course",
+   "start": 25.48,
+   "end": 26.88
+  },
+  {
+   "text": "in programming from scratch.",
+   "start": 26.88,
+   "end": 28.71
   },
   {
    "text": "Learn Python,",
-   "start": 25.461,
-   "end": 26.63
+   "start": 31.061,
+   "end": 32.23
   },
   {
    "text": "problem-solving,",
-   "start": 27.0,
-   "end": 27.66
+   "start": 32.6,
+   "end": 33.26
   },
   {
    "text": "data,",
-   "start": 27.78,
-   "end": 28.39
+   "start": 33.38,
+   "end": 33.99
   },
   {
    "text": "functions,",
-   "start": 28.48,
-   "end": 29.18
+   "start": 34.08,
+   "end": 34.78
   },
   {
    "text": "classes,",
-   "start": 29.18,
-   "end": 29.91
+   "start": 34.78,
+   "end": 35.51
   },
   {
    "text": "machine learning,",
-   "start": 30.0,
-   "end": 31.11
+   "start": 35.6,
+   "end": 36.71
   },
   {
    "text": "PyTorch and multithreading.",
-   "start": 31.22,
-   "end": 33.31
+   "start": 36.82,
+   "end": 38.91
   },
   {
    "text": "Use",
-   "start": 34.18,
-   "end": 34.8
+   "start": 41.18,
+   "end": 41.8
   },
   {
    "text": "ChatGPT and Claude as partners,",
-   "start": 34.8,
-   "end": 36.88
+   "start": 41.8,
+   "end": 43.88
   },
   {
    "text": "not substitutes.",
-   "start": 36.88,
-   "end": 38.17
+   "start": 43.88,
+   "end": 45.17
   },
   {
    "text": "Write,",
-   "start": 38.68,
-   "end": 39.29
+   "start": 45.68,
+   "end": 46.29
   },
   {
    "text": "test and build code yourself.",
-   "start": 39.358,
-   "end": 41.77
+   "start": 46.358,
+   "end": 48.77
   },
   {
    "text": "Career change,",
-   "start": 42.82,
-   "end": 43.85
+   "start": 51.22,
+   "end": 52.25
   },
   {
    "text": "retirement,",
-   "start": 44.52,
-   "end": 44.93
+   "start": 52.92,
+   "end": 53.33
   },
   {
    "text": "hobbies or curiosity.",
-   "start": 45.08,
-   "end": 46.83
+   "start": 53.48,
+   "end": 55.23
   },
   {
    "text": "Your experience matters.",
-   "start": 47.24,
-   "end": 48.97
+   "start": 55.64,
+   "end": 57.37
   },
   {
    "text": "Learning has no age limit.",
-   "start": 49.54,
-   "end": 51.69
+   "start": 57.94,
+   "end": 60.09
   },
   {
    "text": "Weekly lessons include",
-   "start": 52.595,
-   "end": 53.8
+   "start": 62.395,
+   "end": 63.6
   },
   {
    "text": "practical exercises",
-   "start": 53.8,
-   "end": 55.04
+   "start": 63.6,
+   "end": 64.84
   },
   {
    "text": "and downloadable notebooks.",
-   "start": 55.04,
-   "end": 57.05
+   "start": 64.84,
+   "end": 66.85
   },
   {
    "text": "Visit the website,",
-   "start": 58.3,
-   "end": 59.4
+   "start": 68.1,
+   "end": 69.2
   },
   {
    "text": "try a lesson and share it.",
-   "start": 59.4,
-   "end": 61.197
+   "start": 69.2,
+   "end": 70.997
   },
   {
    "text": "Welcome to Python After 50.",
-   "start": 61.48,
-   "end": 63.75
+   "start": 71.28,
+   "end": 73.55
   }
  ],
  "music_cues": {
-  "lift": 19.96,
-  "peak": 49.6,
-  "end": 63.4
+  "lift": 22.2,
+  "peak": 58.0,
+  "end": 73.2
  }
 }

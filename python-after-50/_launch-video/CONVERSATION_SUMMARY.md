@@ -103,3 +103,24 @@ English voice.
   (lift at the course reveal 20.0 s, peak at "Learning" 50.0 s, end 63.3 s). It measures
   −21 LUFS before mixing.
 - Duration ~69.9 s (last word 63.4 s + 6.5 s end card).
+
+## Update: bigger text and a title card before every section
+Craig said the text was too small and asked for each section to open on a screen with
+just its header.
+- **Title cards:** full-screen card (big gold "02 / 08", title 112 px, gold rule, subtitle)
+  for sections 2–8, 1.4 s each. No title card for the hook: it would cost the first
+  seconds of attention.
+- **Pausing for the cards:** the avatar clip is cut at the middle of the silence before
+  each section (frame-aligned at 25 fps). The last frame is held for 1.4 s and silence
+  is inserted (`ffmpeg trim/tpad/atrim/apad/concat` → `assets/craig-avatar-paced.mp4`,
+  cached with a stamp file). Every word time is shifted by the number of preceding cuts
+  × 1.4 s, so the anchors and captions still land on the right words. Checked with
+  silencedetect: every card interval lies inside a silence of the paced clip.
+- Duration is now **79.7 s** (last word 73.2 s). Music cues regenerated: lift 22.2 s,
+  peak 58.0 s, end 73.2 s.
+- **Text sizes:** roughly 1.2–1.4× larger throughout. Content width went from 660 to
+  780 px (x 120–900), and captions went from 48 to 54 px. The in-scene header is now
+  number plus title only (the card gives the subtitle).
+- Pushback given: the empty bottom third is not usable. Reels and TikTok cover it with
+  the caption text and buttons, so content still ends above y 1248. The extra size
+  came from width and from the space freed by the cards.

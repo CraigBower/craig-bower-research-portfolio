@@ -48,8 +48,12 @@ previewed with `npx hyperframes preview`. You don't need that tool, though:
    a track of your own instead, save it as `assets/music.mp3`.
 6. **Website screenshots:** `assets/screens/*.png` are shown one after another as
    overlapping cards in the closing scene. Add, remove or reorder them in `SCREENS`.
-7. **Section headers:** every scene after the hook opens with "NN / 08", a title and a
-   subtitle, set in `SECTIONS` in `build.py`.
+7. **Section cards:** every section after the hook opens on a full-screen title card
+   ("02 / 08", title, subtitle; set in `SECTIONS` in `build.py`), then keeps a small
+   header while it plays. The narration has no gaps for these, so `build.py` writes
+   `assets/craig-avatar-paced.mp4`. It is the avatar clip with a 1.4 s hold (`GAP`)
+   inserted in the silence before each section: the frame freezes under the card
+   and silence is added to the audio. Seven cards add 9.8 s.
 8. `python3 build.py`, then `node render.mjs`. A 30 fps render takes about 8–10
    minutes. `node render.mjs --snap 5,20,60` writes quick stills to `renders/`.
 
