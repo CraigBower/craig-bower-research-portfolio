@@ -65,9 +65,17 @@ Set up a free Google Colab notebook, write a line of Python and run it. Includes
 :::
 
 ::: {.project-card}
-### Episode 2 · Variables and values
+### [Episode 2 · Variables and values](episode-02.qmd)
 
-Give information a name, store a value and work with numbers and text. We will use everyday examples such as shopping and household expenses.
+Give information a name, work with numbers and text, and build your first useful calculation: a day-out budget. Includes a runnable Colab notebook, worked answers and an AI tutor prompt.
+
+**Available · Complete beginner**
+:::
+
+::: {.project-card}
+### Episode 3 · Numbers and calculations
+
+Use arithmetic to solve everyday problems, work with decimal values and understand the order of operations.
 
 <div class="status">Planned next lesson.</div>
 :::
