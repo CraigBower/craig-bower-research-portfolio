@@ -1,0 +1,307 @@
+---
+title: "Episode 2 · Variables and values"
+subtitle: "Python After 50 — Stage 1"
+toc: true
+---
+
+[← Episode 1](episode-01.qmd) · [Course home](index.qmd)
+
+**Time:** 25–35 minutes · **Prerequisites:** [Episode 1](episode-01.qmd) (running a Python cell and using `print`).
+
+::: {.callout-note}
+## Today's goal
+Turn your first Python instruction into a small program that remembers information, calculates a result and responds when that information changes.
+:::
+
+[Open Episode 2 in Google Colab](https://colab.research.google.com/github/CraigBower/craig-bower-research-portfolio/blob/main/python-after-50/notebooks/episode-02.ipynb){.btn .btn-primary}
+
+[Download the notebook from GitHub](https://raw.githubusercontent.com/CraigBower/craig-bower-research-portfolio/main/python-after-50/notebooks/episode-02.ipynb) (save a copy in Colab or download the file, then upload it).
+
+## What you will learn
+
+- Give a value a meaningful name and retrieve it later.
+- Distinguish whole numbers, decimal numbers and text.
+- Use variables in calculations and update a value.
+- Read common error messages and correct simple mistakes.
+- Build a small budget calculator without asking AI to write it for you.
+
+## 1. From printing to remembering
+
+In Episode 1 we wrote:
+
+```python
+print("Hello World!")
+```
+
+Expected output:
+
+```text
+Hello World!
+```
+
+That instruction displays a message. Now suppose we want to use a value more than once. We can give it a name.
+
+```python
+hobby = "gardening"
+print(hobby)
+print("hobby")
+```
+
+Expected output:
+
+```text
+gardening
+hobby
+```
+
+Notice the difference between `print(hobby)` and `print("hobby")`. Without quotation marks, Python looks up the value associated with the name. With quotation marks, it displays the literal text.
+
+![The name hobby points to the text gardening; print(hobby) retrieves that text.](images/episode-02-assignment.svg){width=95%}
+
+A variable is a name that refers to a value. The equals sign in `hobby = "gardening"` is an **assignment**: Python evaluates the right-hand side, then associates the resulting value with the name on the left.
+
+**Predict → Write → Run → Explain:** Change gardening to a hobby of your choice, predict the two output lines, and run the cell again.
+
+## 2. Different kinds of values
+
+We will use three common types today.
+
+| Python type | Meaning | Example |
+|---|---|---|
+| `int` | Whole number (integer) | `3` |
+| `float` | Number with a decimal point | `2.5` |
+| `str` | Text (string) | `"York"` |
+
+You do not have to tell Python the type of each variable in advance. Python can determine the type of the value you assign. Use the built-in function `type()` to find out what it is.
+
+```python
+trips = 3
+distance = 2.5
+destination = "York"
+print(type(trips))
+print(type(distance))
+print(type(destination))
+```
+
+Expected output:
+
+```text
+<class 'int'>
+<class 'float'>
+<class 'str'>
+```
+
+The word `class` in the output is Python's way of describing the kind of object. We will study classes much later.
+
+Strings require quotes when you write them directly. Numbers do not. A float represents many decimal values approximately, so today's money calculations use whole pounds for simplicity. Later, we will look at ways to handle money precisely.
+
+## 3. Your first useful calculation
+
+Imagine planning a day out with a budget of £60. Food costs £24 and travel costs £12. How much remains?
+
+Before running the program, work it out yourself.
+
+```python
+budget = 60
+food = 24
+travel = 12
+spent = food + travel
+remaining = budget - spent
+print("Spent (£):", spent)
+print("Remaining (£):", remaining)
+```
+
+Expected output:
+
+```text
+Spent (£): 36
+Remaining (£): 24
+```
+
+Python reads these instructions in order. It evaluates `food + travel`, assigns the result to `spent`, then evaluates `budget - spent`.
+
+The comma inside `print()` lets us display a label and a value on the same line.
+
+Change `food` to `30`, rerun the **whole cell**, and explain why the remaining amount changes to £18. Restore the original values afterwards.
+
+## 4. Changing a value
+
+Plans change. Suppose we spend another £5.
+
+```python
+budget = 60
+spent = 36
+spent = spent + 5
+remaining = budget - spent
+print(spent)
+print(remaining)
+```
+
+Expected output:
+
+```text
+41
+19
+```
+
+In mathematics, an equation such as `spent = spent + 5` would be impossible. In Python, it is an assignment: read the old value of `spent` (36), add 5, and assign the result (41) to the name.
+
+The final calculation then uses the new value. Python does not automatically recalculate other variables when a value changes: we explicitly recompute `remaining`.
+
+Notice that this cell starts with `spent = 36`, so it produces the same result each time. In a notebook, variables otherwise retain their current values while the runtime is connected. Run cells in order; if a result surprises you, restart the session and run the relevant cells from the beginning.
+
+## 5. Numbers are not text
+
+Predict these two outputs before running the cell.
+
+```python
+print(20 + 5)
+print("20" + "5")
+```
+
+Expected output:
+
+```text
+25
+205
+```
+
+The plus sign adds numbers but joins strings. Quotation marks change how Python interprets a value, even if the text contains digits.
+
+## 6. Common mistakes
+
+Try these deliberately incorrect examples in a separate cell, one at a time. Read the error, then fix the cause. The exact wording of errors can vary by Python version.
+
+| Incorrect code | What happened | Fix |
+|---|---|---|
+| `print(holiday_budget)` | NameError: the name was not defined | Assign a value to it first |
+| `print("20" + 5)` | TypeError: text and a number cannot be added directly | Use `20 + 5` for arithmetic |
+| `2trips = 3` | SyntaxError: a name cannot begin with a digit | Use `trip_count = 3` |
+| `trip_count = 3`, then `print(Trip_count)` | NameError: capitalisation matters | Use exactly `trip_count` |
+
+Choose clear names such as `travel_cost` and `remaining`. Start names with a letter, use letters, numbers and underscores, and avoid spaces. Do not use built-in names such as `print` or `type` as variable names.
+
+## 7. Your turn — without AI first
+
+### Exercise A: Remember information
+
+Create a variable named `hobby` containing a hobby of your choice, and `sessions` containing a whole number. Print both values.
+
+<details>
+<summary>Show one possible answer</summary>
+
+```python
+hobby = "walking"
+sessions = 4
+print(hobby)
+print(sessions)
+```
+
+Expected output:
+
+```text
+walking
+4
+```
+
+</details>
+
+### Exercise B: Plan a day out
+
+You have £100. Tickets cost £28 and food costs £22. Create variables for the three amounts, calculate how much is spent and how much remains, and print the remaining amount.
+
+<details>
+<summary>Show answer</summary>
+
+```python
+budget = 100
+tickets = 28
+food = 22
+spent = tickets + food
+remaining = budget - spent
+print("Remaining (£):", remaining)
+```
+
+Expected output:
+
+```text
+Remaining (£): 50
+```
+
+</details>
+
+### Exercise C: Change the plan
+
+Using the same amounts, you now spend another £15. Update the `spent` variable and recalculate what remains.
+
+<details>
+<summary>Show answer</summary>
+
+```python
+budget = 100
+tickets = 28
+food = 22
+spent = tickets + food
+spent = spent + 15
+remaining = budget - spent
+print("Spent (£):", spent)
+print("Remaining (£):", remaining)
+```
+
+Expected output:
+
+```text
+Spent (£): 65
+Remaining (£): 35
+```
+
+</details>
+
+### Optional challenge: Buying several tickets
+
+You have £75 and want to buy three tickets at £12 each. Use meaningful variable names and the multiplication symbol `*` to calculate the total spent and the remaining budget.
+
+<details>
+<summary>Show answer</summary>
+
+```python
+budget = 75
+price_per_ticket = 12
+number_of_tickets = 3
+spent = price_per_ticket * number_of_tickets
+remaining = budget - spent
+print("Spent (£):", spent)
+print("Remaining (£):", remaining)
+```
+
+Expected output:
+
+```text
+Spent (£): 36
+Remaining (£): 39
+```
+
+</details>
+
+## 8. Learn with AI
+
+Try the following prompt in ChatGPT or Claude **after** attempting the exercises. Do not share real financial information or other personal details.
+
+> I have completed a beginner Python lesson on variables, assignment, integers, floats and strings. Ask me one question at a time. Start with predicting the output of a short example, then ask me to explain why. Do not give me the solution before I try. If I make a mistake, give me a hint. Finish by asking me to adapt a simple shopping or travel budget. Use only variables, print, type and basic arithmetic.
+
+Check the AI's explanation against Python. If it suggests something unfamiliar, ask what it does and test a small example yourself.
+
+## 9. Before moving on
+
+Can you explain, in your own words:
+
+- Why `print(hobby)` and `print("hobby")` can produce different results?
+- Why `20 + 5` and `"20" + "5"` are different?
+- What the equals sign does in Python?
+- Why changing a variable does not automatically recalculate an earlier result?
+
+If you can answer these and complete Exercise B independently, you are ready for the next lesson.
+
+**Next episode:** Numbers and calculations — using arithmetic to solve everyday problems.
+
+[← Episode 1](episode-01.qmd) · [Course home](index.qmd)
