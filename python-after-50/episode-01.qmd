@@ -117,4 +117,4 @@ You have written, executed and explained a Python instruction. You have also cha
 
 Next time we will look at variables: how Python remembers information so we can use it again.
 
-[← Course home](index.qmd)
+[← Course home](index.qmd) · [Next: Episode 2 →](episode-02.qmd)
