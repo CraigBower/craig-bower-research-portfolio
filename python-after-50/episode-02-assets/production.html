@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>production – Craig Bower</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-010da2a2fc40747cac3973d122291414.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+
+<link rel="stylesheet" href="../../styles.css">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Craig Bower</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../research.html"> 
+<span class="menu-text">Research</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../projects.html"> 
+<span class="menu-text">Projects</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../writing.html"> 
+<span class="menu-text">Writing</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../python-after-50/index.html"> 
+<span class="menu-text">Python After 50</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/"> <i class="bi bi-github" role="img" aria-label="GitHub">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://www.linkedin.com/"> <i class="bi bi-linkedin" role="img" aria-label="LinkedIn">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#episode-2-production-pack" id="toc-episode-2-production-pack" class="nav-link active" data-scroll-target="#episode-2-production-pack">Episode 2 production pack</a>
+  <ul class="collapse">
+  <li><a href="#release" id="toc-release" class="nav-link" data-scroll-target="#release">Release</a></li>
+  <li><a href="#record-the-genuine-colab-walkthrough-about-45-minutes" id="toc-record-the-genuine-colab-walkthrough-about-45-minutes" class="nav-link" data-scroll-target="#record-the-genuine-colab-walkthrough-about-45-minutes">Record the genuine Colab walkthrough (about 4–5 minutes)</a></li>
+  <li><a href="#short-promotional-reel-narration-about-30-seconds" id="toc-short-promotional-reel-narration-about-30-seconds" class="nav-link" data-scroll-target="#short-promotional-reel-narration-about-30-seconds">Short promotional reel narration (about 30 seconds)</a></li>
+  <li><a href="#optional-heygen-prompt-kept-short-do-not-use-a-paid-credit-unless-approved" id="toc-optional-heygen-prompt-kept-short-do-not-use-a-paid-credit-unless-approved" class="nav-link" data-scroll-target="#optional-heygen-prompt-kept-short-do-not-use-a-paid-credit-unless-approved">Optional HeyGen prompt (kept short; do not use a paid credit unless approved)</a></li>
+  <li><a href="#linkedin-facebook-instagram-post" id="toc-linkedin-facebook-instagram-post" class="nav-link" data-scroll-target="#linkedin-facebook-instagram-post">LinkedIn / Facebook / Instagram post</a></li>
+  <li><a href="#youtube-title-and-description" id="toc-youtube-title-and-description" class="nav-link" data-scroll-target="#youtube-title-and-description">YouTube title and description</a></li>
+  <li><a href="#cover-graphic" id="toc-cover-graphic" class="nav-link" data-scroll-target="#cover-graphic">Cover graphic</a></li>
+  <li><a href="#verification" id="toc-verification" class="nav-link" data-scroll-target="#verification">Verification</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"></header>
+
+
+
+
+<section id="episode-2-production-pack" class="level1">
+<h1>Episode 2 production pack</h1>
+<section id="release" class="level2">
+<h2 class="anchored" data-anchor-id="release">Release</h2>
+<p><strong>Title:</strong> Variables and values — your first useful Python calculation<br>
+<strong>Audience:</strong> adults learning from scratch, after Episode 1.<br>
+<strong>Format:</strong> web lesson and runnable Colab notebook; optional screencast, not a prerequisite.<br>
+<strong>Course:</strong> https://craigbower.github.io/craig-bower-research-portfolio/python-after-50/<br>
+<strong>Episode:</strong> https://craigbower.github.io/craig-bower-research-portfolio/python-after-50/episode-02.html</p>
+</section>
+<section id="record-the-genuine-colab-walkthrough-about-45-minutes" class="level2">
+<h2 class="anchored" data-anchor-id="record-the-genuine-colab-walkthrough-about-45-minutes">Record the genuine Colab walkthrough (about 4–5 minutes)</h2>
+<p>Use a signed-in browser and open the episode notebook from the course website after publication. Save a copy to Drive. Set browser zoom so code is comfortably readable, hide unrelated tabs and notifications, start with a clean session, and record the actual screen while running cells. Capture landscape 1080p for a full lesson if available. Use a quiet room and a natural speaking pace. Do not display real financial data or account information. Use the narration below, pausing between demonstrations to let learners predict results. These timings are guides, not locked timestamps.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Approx. time</th>
+<th>Screen action</th>
+<th>Narration</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0:00–0:25</td>
+<td>Show title and course page, then notebook</td>
+<td>In our first lesson, we wrote a line of Python. Today we are going to give Python some information to remember and use it to solve a real problem. Everything is free, and you can follow along in your browser.</td>
+</tr>
+<tr class="even">
+<td>0:25–1:05</td>
+<td>Run hello, then hobby cell; point to each print instruction</td>
+<td>A variable is a name that refers to a value. Here, hobby refers to the text gardening. Notice what happens when I print hobby without quotation marks. Python retrieves the value. When I put quotes around hobby, it prints the word itself. Before running the next cell, try changing the hobby to something you enjoy.</td>
+</tr>
+<tr class="odd">
+<td>1:05–1:40</td>
+<td>Run the types cell and point to its output</td>
+<td>Python can work with different kinds of values. Three is a whole number, two point five is a decimal number, and York is text. Python calls these integers, floats and strings. The type function tells us what kind of value we have.</td>
+</tr>
+<tr class="even">
+<td>1:40–2:30</td>
+<td>Run budget cell; pause before clicking, then show output</td>
+<td>Imagine a day out. We’ve got sixty pounds, food costs twenty-four pounds and travel costs twelve. How much do we have left? Try to work it out before I run the code. Python adds food and travel, stores that result as spent and subtracts it from the budget. We have twenty-four pounds left. Now change food to thirty pounds and rerun the whole cell. What has changed, and why?</td>
+</tr>
+<tr class="odd">
+<td>2:30–3:05</td>
+<td>Restore original example, run update cell</td>
+<td>Our plans change. Suppose we spend another five pounds. Python reads the old value of spent, adds five and assigns the new value back to spent. We then calculate the remaining amount again. That gives us nineteen pounds.</td>
+</tr>
+<tr class="even">
+<td>3:05–3:35</td>
+<td>Run numbers versus text</td>
+<td>Here’s a useful surprise. Twenty plus five gives twenty-five, but put quotation marks around both numbers and Python joins the text to give two zero five. The quotation marks matter.</td>
+</tr>
+<tr class="odd">
+<td>3:35–4:15</td>
+<td>Scroll to exercises; don’t reveal solutions</td>
+<td>Now it’s your turn. Plan a day out with one hundred pounds. Work out your remaining budget yourself, then change the plan. Once you’ve tried, compare your answer with the solution. You can use the AI tutor prompt to ask for hints, but test everything you learn in Python.</td>
+</tr>
+<tr class="even">
+<td>4:15–end</td>
+<td>Return to website and closing title</td>
+<td>You’ve now made a program that remembers information and uses it to calculate something useful. Next time we’ll explore numbers and calculations in more detail. Visit the course website, try the exercises and share the course with someone who might enjoy learning alongside you.</td>
+</tr>
+</tbody>
+</table>
+<p>For social media: use a short excerpt of the actual budget example, 9:16 crop/reframe with readable code, with captions. Use licensed instrumental music only if it does not compete with speech. No avatar generation required.</p>
+</section>
+<section id="short-promotional-reel-narration-about-30-seconds" class="level2">
+<h2 class="anchored" data-anchor-id="short-promotional-reel-narration-about-30-seconds">Short promotional reel narration (about 30 seconds)</h2>
+<p>Last time we wrote our first line of Python. Now we’re going to make it useful. In Episode 2 of Python After 50, we’ll learn how to give information a name, work with numbers and text, and build a simple calculator for a day out. No software to buy, no programming experience needed. Try the free lesson and Colab notebook on our website. Predict, write, run, explain. Learning doesn’t have an age limit.</p>
+</section>
+<section id="optional-heygen-prompt-kept-short-do-not-use-a-paid-credit-unless-approved" class="level2">
+<h2 class="anchored" data-anchor-id="optional-heygen-prompt-kept-short-do-not-use-a-paid-credit-unless-approved">Optional HeyGen prompt (kept short; do not use a paid credit unless approved)</h2>
+<p>Create a 30-second vertical Python After 50 promo. Use my Craig avatar, natural British voice, large captions, navy/teal/gold and quiet licensed instrumental music. Show the actual notebook budget example: budget = 60, spent = 36, remaining = budget - spent. Narrate: “Last time we wrote our first line of Python. Now let’s make it useful. Episode two teaches variables, numbers and text using a simple day-out budget. Try the free lesson and Colab notebook. Predict, write, run, explain. Learning doesn’t have an age limit.” End with Episode 2, link in post or bio and https://craigbower.github.io/craig-bower-research-portfolio/python-after-50/. One generation only.</p>
+</section>
+<section id="linkedin-facebook-instagram-post" class="level2">
+<h2 class="anchored" data-anchor-id="linkedin-facebook-instagram-post">LinkedIn / Facebook / Instagram post</h2>
+<p><strong>Python After 50 — Episode 2: Variables and values</strong></p>
+<p>Last time, we wrote our first line of Python. This week, we’ll make Python do something useful.</p>
+<p>Imagine planning a day out. You have £60, food costs £24 and travel costs £12. How much do you have left? More importantly, what happens when your plans change?</p>
+<p>We’ll build a small program that answers those questions, explore why numbers and text behave differently, and learn how to use AI as a tutor without losing the ability to think independently.</p>
+<p>The lesson includes a free Google Colab notebook, worked examples and independent exercises. No experience or software installation needed.</p>
+<p>Start here: https://craigbower.github.io/craig-bower-research-portfolio/python-after-50/episode-02.html</p>
+<p>Please share with anyone who might enjoy learning Python.</p>
+<p>#PythonAfter50 #LearnPython #LifelongLearning #ArtificialIntelligence #Python</p>
+</section>
+<section id="youtube-title-and-description" class="level2">
+<h2 class="anchored" data-anchor-id="youtube-title-and-description">YouTube title and description</h2>
+<p><strong>Title:</strong> Python After 50 | Episode 2: Variables and Values (Your First Useful Calculation)</p>
+<p><strong>Description:</strong> Learn how Python remembers information and use variables to calculate a simple day-out budget. This free beginner lesson covers assignment, integers, floats, strings, updating values and common mistakes. Follow the lesson and open the free Colab notebook at https://craigbower.github.io/craig-bower-research-portfolio/python-after-50/episode-02.html. Try the exercises before asking AI for help.</p>
+</section>
+<section id="cover-graphic" class="level2">
+<h2 class="anchored" data-anchor-id="cover-graphic">Cover graphic</h2>
+<p>Use the square SVG cover supplied with this release. For platforms accepting PNG rather than SVG, open it in a browser or a graphics editor and export as a 1080 × 1080 PNG. Keep the course link in the post, not only in the image.</p>
+</section>
+<section id="verification" class="level2">
+<h2 class="anchored" data-anchor-id="verification">Verification</h2>
+<p>Ten runnable examples/solutions and their exact stdout were checked in a fresh Python kernel. Four intentional error cases were checked separately. The lesson and notebook share the tested examples. Quarto rendering, mobile layout and the signed-in Colab link still require a preview after merging. No video has been generated or credits used.</p>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/CraigBower\.github\.io\/craig-bower-research-portfolio\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2026 Craig Bower</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>Scientific AI · Decision-making under uncertainty</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="../../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>
