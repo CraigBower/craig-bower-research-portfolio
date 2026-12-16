@@ -35,6 +35,8 @@ serial = [fetch(b) for b in branches]
 print(serial, perf_counter() - start)
 ```
 
+<img src="figures/concept-30.svg" alt="Three waits of 50 milliseconds. Serial — 150 ms · Two threads — 100 ms · Three threads — 50 ms." style="width:100%;max-width:820px;height:auto;margin:0.5rem auto 1rem;display:block" />
+
 ## How it works
 
 The list comprehension calls fetch once for each branch. The waits add to about 0.15 seconds plus overhead. Now use a pool with at most three threads.
@@ -46,6 +48,10 @@ with ThreadPoolExecutor(max_workers=3) as pool:
 print(parallel, perf_counter() - start)
 assert parallel == serial
 ```
+
+<img src="figures/output-30.svg" alt="Example output. [&#x27;EAST&#x27;, &#x27;WEST&#x27;, &#x27;NORTH&#x27;] 0.051712659999793686 Your elapsed times will differ." style="width:100%;max-width:820px;height:auto;margin:0.5rem auto 1rem;display:block" />
+
+*Timings will vary by machine.*
 
 map returns results in input order. The waits can overlap, so elapsed time may approach one wait. The with block shuts down the pool. These timings say little about work dominated by Python arithmetic.
 

@@ -31,6 +31,8 @@ print(tickets)
 print(tickets + parking / people)
 ```
 
+<img src="figures/concept-03.svg" alt="Share the whole bill. Four tickets — 4 × £12.50 · Add parking — £50 + £6 · Divide by four — £14 each." style="width:100%;max-width:820px;height:auto;margin:0.5rem auto 1rem;display:block" />
+
 ## How it works
 
 The tickets cost £50. The second line of output is 51.5 because division happens before addition. It charges one person for all four tickets and a quarter of the parking. Put brackets around the amount you want to share.
@@ -41,6 +43,8 @@ print(each)
 print(each * people)
 print(20 - each)
 ```
+
+<img src="figures/output-03.svg" alt="Example output. 14.0 / 56.0 / 6.0" style="width:100%;max-width:820px;height:auto;margin:0.5rem auto 1rem;display:block" />
 
 The share is £14, the check gives £56 and £6 remains from £20. Python displays 14.0 even though the answer is a whole number. Try three people and rerun both cells.
 

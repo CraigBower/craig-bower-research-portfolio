@@ -10,7 +10,7 @@ toc: false
 
 ## Learning something new has no age limit.
 
-Whether you are changing career, approaching retirement, returning to study or simply curious about technology, this course is for you. We will learn Python from scratch and gradually build towards data analysis, artificial intelligence and more advanced programming.
+Whether you are changing career, approaching retirement, returning to study or simply curious about technology, this course is for you. We will learn Python from scratch and gradually build towards data analysis, artificial intelligence and scientific simulations.
 
 No expensive software. No assumed programming experience. No advanced mathematics required to get started.
 
@@ -55,7 +55,7 @@ I want to help adults learn to use Python and AI with confidence, drawing on the
 
 ## Course roadmap
 
-Work through the 33 episodes at your own pace. At one episode a week, the course takes 33 weeks. Each stage builds on the earlier ones.
+Follow the 33 core lessons, then choose the nine-episode scientific machine learning extension. At one episode per week, the full course takes 42 weeks. Each stage builds on the earlier ones.
 
 | Stage | Topics |
 |---|---|
@@ -65,6 +65,7 @@ Work through the 33 episodes at your own pace. At one episode a week, the course
 | 4 · Working with data | NumPy, pandas, charts, statistics and practical data projects |
 | 5 · Artificial intelligence | Machine learning, gradient descent, PyTorch, neural networks and training |
 | 6 · Advanced Python | Performance, multithreading, multiprocessing, asynchronous programming and a practical final project |
+| 7 · Scientific machine learning | Physical models, PINNs, PID, MPC, reinforcement learning, self-learning digital twins and three final projects |
 
 ## Episode guide
 
@@ -118,6 +119,26 @@ Work through the 33 episodes at your own pace. At one episode a week, the course
 - **[31 · Multiprocessing with a standalone script](episode-31.qmd)** — Send independent calculations to separate Python processes.
 - **[32 · Asynchronous programming](episode-32.qmd)** — Schedule several waits on a single event loop.
 - **[33 · Final project · Planning a café shift](episode-33.qmd)** — Build a reproducible forecast, test it and write a short recommendation.
+
+### Stage 7 · Scientific machine learning
+
+Begin with Episodes 24–28 if you are new to training networks. Each notebook runs independently in a standard CPU runtime. All examples use simulations or invented readings.
+
+- **[34 · Scientific machine learning · A room that cools](episode-34.qmd)** — Estimate a physical parameter from thermometer readings and test the model on later readings.
+- **[35 · Physics-informed neural networks](episode-35.qmd)** — Train a neural network using a differential equation and check it against a known solution.
+- **[36 · PID controllers · Feedback in a simulated room](episode-36.qmd)** — Build a proportional–integral–derivative controller and diagnose persistent error.
+- **[37 · Model predictive control · Planning ahead](episode-37.qmd)** — Search feasible heating plans and apply only the first action.
+- **[38 · Reinforcement learning · Learning a heating policy](episode-38.qmd)** — Train a tabular Q-learning agent and evaluate it with exploration switched off.
+- **[39 · Self-learning digital twins](episode-39.qmd)** — Update a virtual room from measurements as its heat loss changes.
+### Choose a final project
+
+![The Mars mission compares three rovers exploring independently with the same team sharing a map.](figures/chart-42-6.svg)
+
+Complete one or try all three. Each project includes a brief, starter code, evidence to collect and a worked solution.
+
+- **[40 · Final project A · A controller tournament](episode-40.qmd)** — Compare PID, MPC and a learned policy under the same simulated conditions.
+- **[41 · Final project B · A digital twin under stress](episode-41.qmd)** — Test whether online adaptation can distinguish a changing room from a sensor fault.
+- **[42 · Final project C · A cooperative Mars rover mission](episode-42.qmd)** — Coordinate three simulated rovers, share observations and measure duplicate exploration.
 
 ## How we will learn
 

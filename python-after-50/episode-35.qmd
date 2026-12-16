@@ -1,0 +1,121 @@
+---
+title: "Episode 35 · Physics-informed neural networks"
+subtitle: "Python After 50 — Stage 7"
+toc: true
+---
+
+[← Episode 34](episode-34.qmd) · [Course home](index.qmd) · [Episode 36 →](episode-36.qmd)
+
+**Stage 7 · Scientific machine learning** · 60–90 minutes
+
+Train a neural network using a differential equation and check it against a known solution.
+
+Save a copy in Colab and run each cell in order with **Shift + Enter**. Use a fresh runtime for each lesson.
+
+[Open Episode 35 in Colab](https://colab.research.google.com/github/CraigBower/craig-bower-research-portfolio/blob/main/python-after-50/notebooks/episode-35.ipynb){.btn .btn-primary} · [Download notebook](https://raw.githubusercontent.com/CraigBower/craig-bower-research-portfolio/main/python-after-50/notebooks/episode-35.ipynb)
+
+## Can a network learn between readings?
+
+Imagine we know the initial temperature and a cooling law but have no later readings. We want a smooth temperature curve. In Episode 34 we stepped forward in five-minute chunks. Here time is continuous and measured in units of five minutes. A rate of 0.08 in this continuous model corresponds to a discrete loss fraction of approximately 0.077.
+
+The differential equation says how steep the curve must be at any time.
+
+$$dT/dt=-0.08(T-10),\qquad T(0)=24.$$
+
+A physics-informed neural network (PINN) takes time as input. We ask PyTorch for the slope of its output with respect to time. The **residual** is the difference between the predicted slope and the slope the law requires. A correct curve has zero residual.
+
+## Make the initial condition exact
+
+Scale the temperature gap by 14 so the initial value is 1. Write the scaled prediction as 1 plus time multiplied by the network output. At time zero that extra term vanishes. The network therefore starts at the right temperature even before training.
+
+```python
+import torch
+from torch import nn
+import matplotlib.pyplot as plt
+torch.manual_seed(12)
+net = nn.Sequential(nn.Linear(1, 16), nn.Tanh(),
+                    nn.Linear(16, 16), nn.Tanh(), nn.Linear(16, 1))
+
+def gap(t):
+    return 1 + (t / 10) * net(t / 10)
+
+print(10 + 14 * gap(torch.zeros(1, 1)).item())
+```
+
+<img src="figures/concept-35.svg" alt="How the physics enters training. Network — Predict y(t) · Autograd — Find dy/dt · Loss — Mean (dy/dt + 0.08y)²." style="width:100%;max-width:820px;height:auto;margin:0.5rem auto 1rem;display:block" />
+
+## Train on the law
+
+Use 41 time points to check the equation. These are called collocation points. No target temperatures appear in this loss. The sum trick gives one derivative per row because each prediction depends only on its own time. With create_graph enabled, PyTorch can also differentiate the slope loss with respect to the network weights.
+
+```python
+t = torch.linspace(0, 10, 41).reshape(-1, 1).requires_grad_()
+opt = torch.optim.Adam(net.parameters(), lr=0.01)
+for step in range(1201):
+    opt.zero_grad()
+    t.grad = None
+    y = gap(t)
+    slope = torch.autograd.grad(y.sum(), t, create_graph=True)[0]
+    residual = slope + 0.08 * y
+    loss = (residual ** 2).mean()
+    loss.backward()
+    opt.step()
+    if step in (0, 200, 1200):
+        print(step, f"{loss.item():.3e}")
+```
+
+<img src="figures/output-35.svg" alt="Example output. 0 2.433e-03 / 200 4.607e-06 / 1200 2.073e-08 Values may vary with software versions." style="width:100%;max-width:820px;height:auto;margin:0.5rem auto 1rem;display:block" />
+
+## Check against an independent calculation
+
+For this simple equation we know the exact solution. Use it only to evaluate the trained network. The lower panel magnifies errors that may be invisible when the curves overlap.
+
+```python
+grid = torch.linspace(0, 10, 201).reshape(-1, 1)
+with torch.no_grad():
+    estimate = 10 + 14 * gap(grid)
+    exact = 10 + 14 * torch.exp(-0.08 * grid)
+error = estimate - exact
+print("Largest absolute error (°C)", round(error.abs().max().item(), 4))
+fig, axes = plt.subplots(2, 1, sharex=True, figsize=(7, 5))
+axes[0].plot(5*grid, exact, label="Exact", lw=3)
+axes[0].plot(5*grid, estimate, "--", label="PINN")
+axes[0].set_ylabel("Temperature (°C)")
+axes[0].legend()
+axes[1].plot(5*grid, error, color="#ac4b28")
+axes[1].set(xlabel="Minutes", ylabel="Error (°C)")
+plt.tight_layout()
+plt.show()
+```
+
+![The lower panel reveals the difference between the network and the exact curve.](figures/chart-35-6.svg)
+
+## Your turn
+
+Probe minute 100, twice the training horizon. Compare the absolute error there with the largest error inside training. Why might the equation penalty provide less help beyond minute 50?
+
+```python
+# Try your answer here before continuing.
+```
+
+## Worked solution
+
+```python
+with torch.no_grad():
+    later = torch.tensor([[20.]])
+    miss = 14 * (gap(later) - torch.exp(-0.08 * later))
+    print("Absolute error at 100 minutes", round(miss.abs().item(), 4))
+assert abs(estimate[0].item() - 24) < 1e-5
+```
+
+The optimiser never checked the slope at minute 100. A small training residual alone gives no error bound there. The exact formula is the simpler solver for this example. Its value here is that we can audit the network. Omitting the initial condition would even allow a constant 10°C prediction to satisfy the equation.
+
+What changes if we train with an incorrect cooling rate?
+
+**Optional AI tutor prompt**
+
+> Help me reason through physics-informed neural networks. Ask me to predict what will change when I vary one assumption. Wait for my explanation before offering a hint.
+
+---
+
+[← Episode 34](episode-34.qmd) · [Course home](index.qmd) · [Episode 36 →](episode-36.qmd)

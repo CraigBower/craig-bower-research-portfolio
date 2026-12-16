@@ -32,6 +32,10 @@ assert price(5) == 20
 print("Three checks passed")
 ```
 
+<img src="figures/concept-16.svg" alt="Check the price cap. Below the cap — 3 people · £15 · At the cap — 4 people · £20 · Above the cap — 5 people · £20." style="width:100%;max-width:820px;height:auto;margin:0.5rem auto 1rem;display:block" />
+
+<img src="figures/output-16.svg" alt="Example output. Three checks passed" style="width:100%;max-width:820px;height:auto;margin:0.5rem auto 1rem;display:block" />
+
 ## How it works
 
 min chooses the smaller value. Four people reach the limit. Five test whether the limit actually holds. Now make the cases easy to extend.

@@ -1,0 +1,162 @@
+---
+title: "Episode 40 · Final project A · A controller tournament"
+subtitle: "Python After 50 — Stage 7"
+toc: true
+---
+
+[← Episode 39](episode-39.qmd) · [Course home](index.qmd) · [Episode 41 →](episode-41.qmd)
+
+**Stage 7 · Scientific machine learning** · 90–120 minutes
+
+Compare PID, MPC and a learned policy under the same simulated conditions.
+
+Save a copy in Colab and run each cell in order with **Shift + Enter**. Use a fresh runtime for each lesson.
+
+[Open Episode 40 in Colab](https://colab.research.google.com/github/CraigBower/craig-bower-research-portfolio/blob/main/python-after-50/notebooks/episode-40.ipynb){.btn .btn-primary} · [Download notebook](https://raw.githubusercontent.com/CraigBower/craig-bower-research-portfolio/main/python-after-50/notebooks/episode-40.ipynb)
+
+## Your brief
+
+Which controller would you choose for a virtual classroom? Compare comfort, heating demand and changes in the heater command. Declare which measure matters most before looking at the results. Submit a graph, a table and a short argument for your choice.
+
+Review Episodes 36–38. The code below gathers their components so this notebook runs independently. The simulated room loses a fraction of its temperature gap to 10°C every five minutes. The target is always 21°C. Commands are limited to the interval from zero to one. PID has a continuous command, while the other two choose from three levels. That difference is part of the comparison.
+
+## Assemble the competitors
+
+Learn the Q table once under nominal conditions. The planner always assumes 0.08 heat loss. The hidden test-room loss rate is passed only to the simulator.
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+def room(temp, u, k=0.08):
+    return temp - k * (temp - 10) + 1.5 * u
+def make_pid(kp=0.32, ki=0.045, kd=0.10):
+    integral, previous = 0.0, None
+
+    def act(temp):
+        nonlocal integral, previous
+        error = 21 - temp
+        change = 0 if previous is None else error - previous
+        previous = error
+        proposed = integral + error
+        raw = kp*error + ki*proposed + kd*change
+        if not ((raw > 1 and error > 0) or (raw < 0 and error < 0)):
+            integral = proposed
+        return float(np.clip(raw, 0, 1))
+    return act
+from itertools import product
+
+def plans(h):
+    return list(product([0, 0.5, 1], repeat=h))
+
+def choose(temp, targets, price=0.2):
+    def cost(plan):
+        score, predicted = 0, temp
+        for u, target in zip(plan, targets):
+            predicted = room(predicted, u)
+            score += (predicted - target)**2 + price*u
+        return score
+    best = min(plans(len(targets)), key=cost)
+    return best[0]
+levels = np.array([0., 0.5, 1.])
+def state(t):
+    return int(np.clip(round(2*(t-10)), 0, 40))
+
+def reward(t, u):
+    return -((t-21)**2 + 0.2*u)
+
+def train(seed=9):
+    rng = np.random.default_rng(seed)
+    Q = np.zeros((41, 3))
+    for episode in range(1500):
+        temp = rng.uniform(14, 24)
+        epsilon = max(0.05, 1 - episode / 1000)
+        for _ in range(36):
+            s = state(temp)
+            a = rng.integers(3) if rng.random() < epsilon else Q[s].argmax()
+            u = levels[a]
+            temp = room(temp, u)
+            target = reward(temp, u) + 0.95 * Q[state(temp)].max()
+            Q[s, a] += 0.15 * (target - Q[s, a])
+    return Q
+Q = train()
+
+def controllers():
+    return {"PID": make_pid(),
+            "MPC": lambda t: choose(t, [21]*4),
+            "RL": lambda t: levels[Q[state(t)].argmax()]}
+print(list(controllers()))
+```
+
+<img src="figures/concept-40.svg" alt="Conditions for a fair trial. Same starts — 14, 18 and 23°C · Same loss rates — 0.08 and 0.11 · Same duration — 36 intervals." style="width:100%;max-width:820px;height:auto;margin:0.5rem auto 1rem;display:block" />
+
+## Run one trial
+
+A lambda is a compact function. Each call to controllers creates new PID memory. Measure the mean absolute error after each action, equivalent full-heating minutes and the sum of absolute command changes after the first setting. A constant command has zero change.
+
+```python
+import pandas as pd
+def trial(policy, start, k):
+    temps, commands = [start], []
+    for _ in range(36):
+        u = policy(temps[-1])
+        assert 0 <= u <= 1
+        commands.append(u)
+        temps.append(room(temps[-1], u, k))
+    temps = np.array(temps)
+    measures = {"MAE": abs(temps[1:] - 21).mean(),
+                "heat_min": 5 * sum(commands),
+                "variation": abs(np.diff(commands)).sum()}
+    return temps, measures
+
+for name, policy in controllers().items():
+    temperatures, metrics = trial(policy, 16, 0.08)
+    print(name, np.round(list(metrics.values()), 2))
+    plt.plot(5*np.arange(37), temperatures, label=name,
+             lw=3 if name == "MPC" else 1.6, ls="--" if name == "RL" else "-")
+plt.axhline(21, ls="--", color="grey")
+plt.xlabel("Minutes")
+plt.ylabel("Room (°C)")
+plt.legend()
+plt.show()
+```
+
+<img src="figures/output-40.svg" alt="Example output. PID [  0.56 115.57   0.45] / MPC [  0.47 117.5    5.5 ] / RL [  0.47 117.5    5.5 ] Values may vary with software versions." style="width:100%;max-width:820px;height:auto;margin:0.5rem auto 1rem;display:block" />
+
+![The dashed RL line overlaps the MPC trajectory in this trial.](figures/chart-40-4.svg)
+
+## Your turn
+
+Build a table with one row per controller, starting temperature and heat loss. Use starts 14, 18 and 23°C and losses 0.08 and 0.11. Check that you have 18 rows. Report the means separately for each loss rate. Identify the worst individual comfort result. Describe one reason the comparison cannot establish a universal winner.
+
+```python
+# Try your answer here before continuing.
+```
+
+## Worked solution
+
+```python
+rows = []
+for k in [0.08, 0.11]:
+    for start in [14, 18, 23]:
+        for name, policy in controllers().items():
+            _, metrics = trial(policy, start, k)
+            rows.append(dict(k=k, start=start, policy=name, **metrics))
+table = pd.DataFrame(rows)
+assert len(table) == 18
+print(table.groupby(["k", "policy"])[["MAE", "heat_min", "variation"]].mean().round(3))
+print("Largest MAE")
+print(table.loc[table.MAE.idxmax()])
+```
+
+The MPC and RL curves overlap in the first trial. The coldest start imposes a large initial gap. Compare a controller's heat use alongside its error, since doing nothing would minimise heating alone. These trials use one training seed, clean readings and a single target. Including the starting reading in one score but excluding it from another would change the comparison.
+
+For a stronger submission, repeat with several Q-learning seeds. Which rankings are stable across seeds?
+
+**Optional AI tutor prompt**
+
+> Help me reason through final project a · a controller tournament. Ask me to predict what will change when I vary one assumption. Wait for my explanation before offering a hint.
+
+---
+
+[← Episode 39](episode-39.qmd) · [Course home](index.qmd) · [Episode 41 →](episode-41.qmd)

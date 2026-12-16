@@ -4,7 +4,7 @@ subtitle: "Python After 50 — Stage 6"
 toc: true
 ---
 
-[← Episode 32](episode-32.qmd) · [Course home](index.qmd)
+[← Episode 32](episode-32.qmd) · [Course home](index.qmd) · [Episode 34 →](episode-34.qmd)
 
 **Stage 6 · Advanced Python** · 60–90 minutes
 
@@ -54,6 +54,8 @@ assert data.day.tolist() == list(range(1, 10))
 print(data)
 ```
 
+<img src="figures/concept-33.svg" alt="Evaluate a café forecast. Days 1–6 — Learn extra cups · Days 7–9 — Measure errors · Tomorrow — 21 bookings." style="width:100%;max-width:820px;height:auto;margin:0.5rem auto 1rem;display:block" />
+
 ## How it works
 
 Before continuing, sketch three functions on paper for loading, predicting and scoring. The baseline is the training mean. The alternative adds the average historical difference between cups and bookings. Only the training rows determine both rules.
@@ -76,6 +78,8 @@ test["baseline"] = baseline
 test["forecast"] = predict(test.bookings, extra)
 print(test)
 ```
+
+<img src="figures/output-33.svg" alt="Example output. day  bookings  cups  baseline  forecast / 6    7        17    18      16.0      19.0 / 7    8        20    23      16.0      22.0 / 8    9        19    21      16.0      21.0" style="width:100%;max-width:820px;height:auto;margin:0.5rem auto 1rem;display:block" />
 
 Check day 7 by hand. A booking count of 17 gives a prediction of 19. Before opening the solution, score both rules, save the table with to_csv, plot all three series and write down your decision. Add a test showing that a negative count is rejected.
 
@@ -114,6 +118,8 @@ plt.show()
 print(folder)
 ```
 
+![Compare each forecast with the observed number of cups.](figures/chart-33-9.svg)
+
 The baseline MAE is about 4.67 cups and the bookings rule misses by 0.67 cups on average. For 21 bookings I would plan for about 23 cups and record the next actual count. This is one booking beyond the highest observed count. Three shifts cannot establish reliability. Download `evaluation.csv` and `comparison.png` from the printed folder before leaving Colab.
 
 ## Common mistake
@@ -130,4 +136,4 @@ What would you measure differently if running out of cups mattered more than pre
 
 ---
 
-[← Episode 32](episode-32.qmd) · [Course home](index.qmd)
+[← Episode 32](episode-32.qmd) · [Course home](index.qmd) · [Episode 34 →](episode-34.qmd)

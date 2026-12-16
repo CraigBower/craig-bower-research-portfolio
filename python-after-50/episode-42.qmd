@@ -1,0 +1,179 @@
+---
+title: "Episode 42 · Final project C · A cooperative Mars rover mission"
+subtitle: "Python After 50 — Stage 7"
+toc: true
+---
+
+[← Episode 41](episode-41.qmd) · [Course home](index.qmd)
+
+**Stage 7 · Scientific machine learning** · 90–120 minutes
+
+Coordinate three simulated rovers, share observations and measure duplicate exploration.
+
+Save a copy in Colab and run each cell in order with **Shift + Enter**. Use a fresh runtime for each lesson.
+
+[Open Episode 42 in Colab](https://colab.research.google.com/github/CraigBower/craig-bower-research-portfolio/blob/main/python-after-50/notebooks/episode-42.ipynb){.btn .btn-primary} · [Download notebook](https://raw.githubusercontent.com/CraigBower/craig-bower-research-portfolio/main/python-after-50/notebooks/episode-42.ipynb)
+
+## Mission brief
+
+Three rovers have landed close together. Each has 36 turns of battery life. Map as many distinct traversable squares as possible and identify mineral samples. Can sharing a map improve coverage without extra battery?
+
+This is a grid-world exercise with invented terrain. A square represents one survey location. The rovers know the obstacle map but discover samples only by visiting them. Each turn costs one unit per rover, including a wait. Movement is one square north, south, east or west. The rovers measure their starting squares for free. There is no return journey. The method is a hand-written cooperative policy, separate from the learned policy in Episode 38.
+
+## Build a reproducible landscape
+
+Coordinates are (column, row), with the origin at the lower left. A set stores each location only once. We build a wall with two passes and put ten samples in reachable terrain. Breadth-first search uses a queue to visit nearby cells before distant ones.
+
+```python
+from collections import deque
+import random
+import matplotlib.pyplot as plt
+
+starts = [(2, 4), (2, 5), (2, 6)]
+directions = [(1,0), (0,1), (-1,0), (0,-1)]
+rocks = {(6,y) for y in range(11) if y not in (2,8)}
+rocks |= {(3,2), (4,7), (8,3), (9,3), (10,8), (11,5), (1,9)}
+terrain = {(x,y) for x in range(14) for y in range(11)} - rocks
+samples = set(random.Random(23).sample(sorted(terrain - set(starts)), 10))
+
+def neighbours(cell, order):
+    x, y = cell
+    for dx, dy in order:
+        point = (x+dx, y+dy)
+        if point in terrain:
+            yield point
+
+reachable = {starts[0]}
+queue = deque(reachable)
+while queue:
+    for cell in neighbours(queue.popleft(), directions):
+        if cell not in reachable:
+            reachable.add(cell)
+            queue.append(cell)
+assert reachable == terrain
+print("Reachable cells", len(terrain))
+print("Starting positions", starts)
+```
+
+<img src="figures/concept-42.svg" alt="One turn on Mars. Pool observations — Known squares · Reserve moves — Rotate priority · Advance together — Scan new squares." style="width:100%;max-width:820px;height:auto;margin:0.5rem auto 1rem;display:block" />
+
+## Coordinate decisions
+
+Each rover searches for the nearest square it believes is unexplored. A queue entry carries the first move on the route. The independent team remembers only its own visits. The cooperative team pools observations and reserves each proposed destination for the rest of the turn.
+
+Both teams use the same collision rule. Never enter a square occupied at the start of the turn or already claimed by another rover. Rotate priority so the same rover does not always choose first. If no route exists, wait. The shared map is updated after all three moves.
+
+```python
+def move(start, known, blocked, order):
+    queue = deque([(start, None)])
+    searched = {start}
+    while queue:
+        cell, first = queue.popleft()
+        if cell not in known:
+            return first
+        for nxt in neighbours(cell, order):
+            if nxt not in searched and nxt not in blocked:
+                searched.add(nxt)
+                queue.append((nxt, first if first is not None else nxt))
+    return start
+
+def mission(share, turns, seed, cutoff=None):
+    rng = random.Random(seed)
+    paths = [[p] for p in starts]
+    memory = [{p} for p in starts]
+    for turn in range(turns):
+        online = share and (cutoff is None or turn < cutoff)
+        if online:
+            union = set.union(*memory)
+            memory = [union.copy() for _ in starts]
+        old = [p[-1] for p in paths]
+        blocked = set(old)
+        proposed = old.copy()
+        for j in range(3):
+            i = (turn+j) % 3
+            order = rng.sample(directions, 4)
+            proposed[i] = move(old[i], memory[i], blocked, order)
+            blocked.add(proposed[i])
+        assert len(set(proposed)) == 3
+        for i, p in enumerate(proposed):
+            assert p == old[i] or p in neighbours(old[i], directions)
+            assert p == old[i] or p not in old
+            paths[i].append(p)
+            memory[i].add(p)
+        if online:
+            shared = set.union(*memory)
+            memory = [shared.copy() for _ in starts]
+    visited = set().union(*paths)
+    return paths, len(visited), len(samples & visited), 3*(turns+1)-len(visited)
+solo = mission(False, 36, 4)
+team = mission(True, 36, 4)
+for label, result in [("Independent", solo), ("Shared", team)]:
+    print(label, "unique, samples, repeats", result[1:])
+```
+
+<img src="figures/output-42.svg" alt="Example output. Independent unique, samples, repeats (81, 4, 30) / Shared unique, samples, repeats (97, 8, 14) Values may vary with software versions." style="width:100%;max-width:820px;height:auto;margin:0.5rem auto 1rem;display:block" />
+
+## Read the tracks
+
+The coloured tracks show movement history. The circles mark landing squares and the labelled squares show final positions. Stars reveal the hidden samples to us after the run. The policies do not use their positions. Look for repeated tracks near the landing zone and the narrow passes.
+
+```python
+fig, axes = plt.subplots(1, 2, figsize=(10, 4.6), sharey=True)
+for ax, result, title in zip(axes, [solo, team], ["Local maps", "Shared map"]):
+    ax.set_facecolor("#fff1df")
+    ax.scatter(*zip(*rocks), marker="s", s=230, color="#61443b")
+    ax.scatter(*zip(*samples), marker="*", s=140, color="#edab18", edgecolors="#643107")
+    for i, path in enumerate(result[0]):
+        colour = ["#155e85", "#a82a46", "#11755a"][i]
+        ax.plot(*zip(*path), lw=2, color=colour, alpha=0.85)
+        ax.scatter(*path[0], color=colour, s=40)
+        ax.scatter(*path[-1], color=colour, s=180, marker="s", zorder=4)
+        ax.text(*path[-1], str(i+1), ha="center", va="center", color="white", zorder=5)
+    ax.set(title=f"{title} · {result[1]} cells", xlim=(-0.6,13.6), ylim=(-0.6,10.6),
+           aspect="equal", xlabel="Column")
+axes[0].set_ylabel("Row")
+plt.tight_layout()
+plt.show()
+```
+
+![Three paths on the same terrain. Shared observations increase coverage in this run.](figures/chart-42-6.svg)
+
+## Your turn
+
+Submit the two maps, a results table and a short mission recommendation. Run 20 paired trials using seeds 0 to 19 to vary direction preferences while keeping terrain fixed. Report mean unique cells, samples and repeat observations. Check that unique plus repeated observations equals 3 × 37. Count wins, ties and losses for shared coverage. Extend the mission by testing a communications outage after turn 12. Keep earlier shared observations in memory.
+
+Predict whether more unique cells always means more samples. Consider what happens when no rover reaches a pass.
+
+```python
+# Try your answer here before continuing.
+```
+
+## Worked solution
+
+```python
+import pandas as pd
+rows = []
+for seed in range(20):
+    for name, share, cutoff in [("Local", False, 36), ("Shared", True, 36),
+                                ("Outage", True, 12)]:
+        paths, unique, found, repeats = mission(share, 36, seed, cutoff)
+        assert unique + repeats == 111
+        rows.append([seed, name, unique, found, repeats])
+scores = pd.DataFrame(rows, columns=["seed","mode","unique","samples","repeats"])
+print(scores.groupby("mode")[["unique","samples","repeats"]].mean())
+paired = scores.pivot(index="seed", columns="mode", values="unique")
+delta = paired.Shared - paired.Local
+print("Wins, ties, losses", (delta>0).sum(), (delta==0).sum(), (delta<0).sum())
+```
+
+The outage removes new map sharing while the local collision rule remains available. Count repeated observations across the entire team, including waits. The two policies face the same terrain and movement budget. The seeds vary search order on one map, so conclusions apply only to this setup. More coverage can miss a particular cluster of samples.
+
+For a further challenge, require enough remaining battery to reach a landing site. How would a shortest-path calculation change the decision to continue?
+
+**Optional AI tutor prompt**
+
+> Help me reason through final project c · a cooperative mars rover mission. Ask me to predict what will change when I vary one assumption. Wait for my explanation before offering a hint.
+
+---
+
+[← Episode 41](episode-41.qmd) · [Course home](index.qmd)

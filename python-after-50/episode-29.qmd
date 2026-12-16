@@ -40,6 +40,8 @@ assert by_loop() == by_array()
 print(by_loop())
 ```
 
+<img src="figures/concept-29.svg" alt="Measure the same work. Check equality — Same answer · Repeat trials — 5 batches of 20 · Report — Median ms per call." style="width:100%;max-width:820px;height:auto;margin:0.5rem auto 1rem;display:block" />
+
 ## How it works
 
 Both results should be 333283335000. The array already exists. Time five batches of 20 calls and report the median seconds per call in milliseconds.
@@ -53,6 +55,10 @@ def measure(function):
 print("Loop ms", measure(by_loop))
 print("Array ms", measure(by_array))
 ```
+
+<img src="figures/output-29.svg" alt="Example output. Loop ms 0.3571251499806749 / Array ms 0.006082749996494385 Your elapsed times will differ." style="width:100%;max-width:820px;height:auto;margin:0.5rem auto 1rem;display:block" />
+
+*Timings will vary by machine.*
 
 Results depend on the machine. The timings answer a question about repeated work on prepared data. A user who starts with a list each time also pays conversion costs.
 

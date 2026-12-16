@@ -31,6 +31,10 @@ loss.backward()
 print(loss.item(), w.grad.item())
 ```
 
+<img src="figures/concept-26.svg" alt="Gradients flow back. Parameter — w = 0 · Mean squared loss — 18.67 · Slope at w — −8." style="width:100%;max-width:820px;height:auto;margin:0.5rem auto 1rem;display:block" />
+
+<img src="figures/output-26.svg" alt="Example output. 18.66666603088379 -8.0" style="width:100%;max-width:820px;height:auto;margin:0.5rem auto 1rem;display:block" />
+
 ## How it works
 
 The loss is about 18.67 and the gradient is -8. The method `item()` extracts a single Python number. Apply the update without recording it as part of the next derivative.

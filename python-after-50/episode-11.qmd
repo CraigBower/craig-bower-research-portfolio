@@ -35,6 +35,10 @@ def read_distance(text):
 print(read_distance("2.5"), read_distance("unknown"))
 ```
 
+<img src="figures/concept-11.svg" alt="Three outcomes. Valid text — &quot;0&quot; becomes 0.0 · Cannot convert — &quot;bad&quot; gives None · Below zero — &quot;-2&quot; gives None." style="width:100%;max-width:820px;height:auto;margin:0.5rem auto 1rem;display:block" />
+
+<img src="figures/output-11.svg" alt="Example output. 2.5 None" style="width:100%;max-width:820px;height:auto;margin:0.5rem auto 1rem;display:block" />
+
 ## How it works
 
 `None` signals a missing result. A negative distance converts successfully, so it needs a separate check. For this exercise assume ordinary finite numbers or simple text.

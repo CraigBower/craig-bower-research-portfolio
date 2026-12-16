@@ -28,6 +28,8 @@ print(steps[0], steps[-1])
 print(len(steps))
 ```
 
+<img src="figures/concept-06.svg" alt="Counting from zero. Index 0 — Monday · 3200 · Index 1 — Tuesday · 4500 · Index 2 — Wednesday · 510." style="width:100%;max-width:820px;height:auto;margin:0.5rem auto 1rem;display:block" />
+
 ## How it works
 
 The first and last readings are 3200 and 4800. There are four entries. Wednesday is at index 2. Correct it and append Friday to the end.
@@ -38,6 +40,8 @@ steps.append(6000)
 print(steps)
 print(steps[1:4])
 ```
+
+<img src="figures/output-06.svg" alt="Example output. [3200, 4500, 5100, 4800, 6000] / [4500, 5100, 4800]" style="width:100%;max-width:820px;height:auto;margin:0.5rem auto 1rem;display:block" />
 
 The slice takes positions 1, 2 and 3. It stops before 4, giving Tuesday through Thursday. Rerun both cells together to start from the original list.
 

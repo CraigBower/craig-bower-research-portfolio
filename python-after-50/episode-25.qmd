@@ -31,6 +31,8 @@ def loss(w):
 print(loss(0), loss(4), loss(8))
 ```
 
+<img src="figures/concept-25.svg" alt="The first gradient step. Starting guess — 0 · Subtract rate × slope — 0 − 0.25 × (−8) · Next guess — 2." style="width:100%;max-width:820px;height:auto;margin:0.5rem auto 1rem;display:block" />
+
 ## How it works
 
 The loss at 4 is about 2.67. The other two losses are both about 18.67. Starting at zero, the slope is -8. A learning rate of 0.25 gives a first step of +2.
@@ -43,6 +45,8 @@ for step in range(5):
     w = w - rate * slope
     print(step + 1, w, round(loss(w), 3))
 ```
+
+<img src="figures/output-25.svg" alt="Example output. 1 2.0 6.667 / 2 3.0 3.667 / 3 3.5 2.917 / 4 3.75 2.729 / 5 3.875 2.682" style="width:100%;max-width:820px;height:auto;margin:0.5rem auto 1rem;display:block" />
 
 The guesses are 2, 3, 3.5, 3.75 and 3.875. Each step halves the gap to 4. The loss stays above zero because one number cannot equal three different observations.
 

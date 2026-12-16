@@ -1,0 +1,120 @@
+---
+title: "Episode 36 · PID controllers · Feedback in a simulated room"
+subtitle: "Python After 50 — Stage 7"
+toc: true
+---
+
+[← Episode 35](episode-35.qmd) · [Course home](index.qmd) · [Episode 37 →](episode-37.qmd)
+
+**Stage 7 · Scientific machine learning** · 60–90 minutes
+
+Build a proportional–integral–derivative controller and diagnose persistent error.
+
+Save a copy in Colab and run each cell in order with **Shift + Enter**. Use a fresh runtime for each lesson.
+
+[Open Episode 36 in Colab](https://colab.research.google.com/github/CraigBower/craig-bower-research-portfolio/blob/main/python-after-50/notebooks/episode-36.ipynb){.btn .btn-primary} · [Download notebook](https://raw.githubusercontent.com/CraigBower/craig-bower-research-portfolio/main/python-after-50/notebooks/episode-36.ipynb)
+
+## Why does the room settle too cold?
+
+We want a simulated room at 21°C. Every five minutes a virtual sensor reports the temperature. Full heating adds 1.5°C per interval before accounting for losses. Each interval the room loses 8% of its gap above 10°C. Start by asking how much heating holds the room at 21°C.
+
+The **error** is the target minus the current reading. A proportional controller requests more heat when this gap is large. At exactly 21°C that request would be zero, even though heat is escaping.
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+def room(temp, u, k=0.08):
+    return temp - k * (temp - 10) + 1.5 * u
+print("Holding fraction", round(0.08 * (21 - 10) / 1.5, 3))
+print("Next reading with no heat", room(21, 0))
+```
+
+<img src="figures/concept-36.svg" alt="Three contributions to a command. P · present — Current error · I · history — Accumulated error · D · trend — Change in error." style="width:100%;max-width:820px;height:auto;margin:0.5rem auto 1rem;display:block" />
+
+## Build the three terms
+
+P responds to today's error. I accumulates past errors, so a positive command can remain when the error has fallen to zero. D responds to the change in error. If the room is warming quickly, that term tends to reduce the command. Here one sample is our unit of time and the gains incorporate the sample interval.
+
+We clip the requested command to the interval from zero to one. If the heater is already saturated and the error would push it further, we pause accumulation. This simple anti-windup rule stops the controller storing a large demand it cannot deliver.
+
+```python
+def make_pid(kp=0.32, ki=0.045, kd=0.10):
+    integral, previous = 0.0, None
+
+    def act(temp):
+        nonlocal integral, previous
+        error = 21 - temp
+        change = 0 if previous is None else error - previous
+        previous = error
+        proposed = integral + error
+        raw = kp*error + ki*proposed + kd*change
+        if not ((raw > 1 and error > 0) or (raw < 0 and error < 0)):
+            integral = proposed
+        return float(np.clip(raw, 0, 1))
+    return act
+control = make_pid()
+print("First request", control(16))
+```
+
+## Compare the responses
+
+The first reading is taken before any action. The command at minute zero affects the temperature at minute five. Both controllers start from the same room and each receives a fresh memory.
+
+```python
+def trial(gains):
+    controller = make_pid(*gains)
+    temp, actions = [16.0], []
+    for _ in range(60):
+        u = controller(temp[-1])
+        actions.append(u)
+        temp.append(room(temp[-1], u))
+    return np.array(temp), np.array(actions)
+
+fig, ax = plt.subplots(2, 1, sharex=True, figsize=(7, 5))
+for label, gains in [("P only", (0.32, 0, 0)), ("PID", (0.32, 0.045, 0.10))]:
+    temp, actions = trial(gains)
+    ax[0].plot(5*np.arange(len(temp)), temp, label=label)
+    ax[1].step(5*np.arange(len(actions)), actions, where="post")
+    print(label, "final °C", round(temp[-1], 3))
+ax[0].axhline(21, ls="--", color="grey")
+ax[0].set_ylabel("Room (°C)")
+ax[0].legend()
+ax[1].set(xlabel="Minutes", ylabel="Heater fraction")
+plt.tight_layout()
+plt.show()
+```
+
+<img src="figures/output-36.svg" alt="Example output. P only final °C 19.429 / PID final °C 21.0" style="width:100%;max-width:820px;height:auto;margin:0.5rem auto 1rem;display:block" />
+
+![The proportional controller settles below target while PID reaches 21°C.](figures/chart-36-6.svg)
+
+## Your turn
+
+Remove only the derivative term. Compare the peak above target and the mean absolute error over the final ten readings. Does adding D improve both measures?
+
+```python
+# Try your answer here before continuing.
+```
+
+## Worked solution
+
+```python
+for name, d in [("PI", 0), ("PID", 0.10)]:
+    temp, actions = trial((0.32, 0.045, d))
+    print(name, "overshoot", round(max(0, temp.max()-21), 4),
+          "late MAE", round(abs(temp[-10:]-21).mean(), 4))
+    assert np.all((actions >= 0) & (actions <= 1))
+```
+
+Judge each measure separately. Derivatives are sensitive to noisy readings. This example has a fixed target and clean measurements. These gains are specific to this simulated model. Forgetting to reset the integral between trials makes the comparison unfair.
+
+Which controller term can maintain heat when the instantaneous error is zero?
+
+**Optional AI tutor prompt**
+
+> Help me reason through pid controllers · feedback in a simulated room. Ask me to predict what will change when I vary one assumption. Wait for my explanation before offering a hint.
+
+---
+
+[← Episode 35](episode-35.qmd) · [Course home](index.qmd) · [Episode 37 →](episode-37.qmd)

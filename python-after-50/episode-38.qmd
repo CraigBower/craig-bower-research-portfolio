@@ -1,0 +1,129 @@
+---
+title: "Episode 38 · Reinforcement learning · Learning a heating policy"
+subtitle: "Python After 50 — Stage 7"
+toc: true
+---
+
+[← Episode 37](episode-37.qmd) · [Course home](index.qmd) · [Episode 39 →](episode-39.qmd)
+
+**Stage 7 · Scientific machine learning** · 60–90 minutes
+
+Train a tabular Q-learning agent and evaluate it with exploration switched off.
+
+Save a copy in Colab and run each cell in order with **Shift + Enter**. Use a fresh runtime for each lesson.
+
+[Open Episode 38 in Colab](https://colab.research.google.com/github/CraigBower/craig-bower-research-portfolio/blob/main/python-after-50/notebooks/episode-38.ipynb){.btn .btn-primary} · [Download notebook](https://raw.githubusercontent.com/CraigBower/craig-bower-research-portfolio/main/python-after-50/notebooks/episode-38.ipynb)
+
+## What makes a decision useful later?
+
+A heating action changes both the next temperature and the choices available afterwards. Reinforcement learning (RL) estimates the value of actions from experience. Our agent can practise thousands of times in a simulator.
+
+The state is a temperature rounded to the nearest half degree. Actions are off, half and full. The reward is the negative of squared error from 21°C after acting, plus a heating penalty inside the negative sign. A less negative total is better. The simulator retains the full temperature, so the rounded state loses some information.
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+def room(temp, u, k=0.08):
+    return temp - k * (temp - 10) + 1.5 * u
+levels = np.array([0.0, 0.5, 1.0])
+def state(temp):
+    return int(np.clip(round(2*(temp-10)), 0, 40))
+
+def reward(temp, u):
+    return -((temp-21)**2 + 0.2*u)
+
+for u in levels:
+    after = room(20, u)
+    print(u, round(after, 2), round(reward(after, u), 3))
+```
+
+<img src="figures/concept-38.svg" alt="Learning from experience. Observe — State and action · Simulate — Reward, next state · Update Q — Revise one entry." style="width:100%;max-width:820px;height:auto;margin:0.5rem auto 1rem;display:block" />
+
+## Learn by updating a table
+
+Each row of Q stores one estimated future return per action. Start with zeros. With probability epsilon choose an action at random to explore. Otherwise take the highest entry. The update moves 15% of the way towards the latest reward plus 95% of the best estimated value at the next state. The discount reduces the influence of distant rewards.
+
+Treat each rollout as a sample from a continuing task. The last step also uses the next state's value. The agent receives a new starting temperature after 36 steps.
+
+```python
+def train(seed=9):
+    rng = np.random.default_rng(seed)
+    Q = np.zeros((41, 3))
+    for episode in range(1500):
+        temp = rng.uniform(14, 24)
+        epsilon = max(0.05, 1 - episode / 1000)
+        for _ in range(36):
+            s = state(temp)
+            a = rng.integers(3) if rng.random() < epsilon else Q[s].argmax()
+            u = levels[a]
+            temp = room(temp, u)
+            target = reward(temp, u) + 0.95 * Q[state(temp)].max()
+            Q[s, a] += 0.15 * (target - Q[s, a])
+    return Q
+Q = train()
+print("Values at 20°C", Q[state(20)].round(2))
+print("Chosen fraction", levels[Q[state(20)].argmax()])
+```
+
+## Test without random actions
+
+Freeze the table. Compare it with a thermostat that switches fully on below target. Use identical initial conditions and count the same rewards for each. A training episode with random exploration would be a poor comparison.
+
+```python
+def evaluate(policy, initial=16, k=0.08):
+    path, scores = [initial], []
+    for _ in range(36):
+        u = policy(path[-1])
+        path.append(room(path[-1], u, k))
+        scores.append(reward(path[-1], u))
+    return np.array(path), sum(scores)
+
+def learned(t):
+    return levels[Q[state(t)].argmax()]
+
+def thermostat(t):
+    return float(t < 21)
+
+for name, policy in [("Thermostat", thermostat), ("Learned", learned)]:
+    path, score = evaluate(policy)
+    print(name, "total reward", round(score, 2))
+    plt.plot(5*np.arange(len(path)), path, label=name)
+plt.axhline(21, color="grey", ls="--")
+plt.xlabel("Minutes")
+plt.ylabel("Temperature (°C)")
+plt.legend()
+plt.show()
+```
+
+<img src="figures/output-38.svg" alt="Example output. Thermostat total reward -43.65 / Learned total reward -38.36 Values may vary with software versions." style="width:100%;max-width:820px;height:auto;margin:0.5rem auto 1rem;display:block" />
+
+![Both policies start from the same temperature. Compare their oscillations.](figures/chart-38-6.svg)
+
+## Your turn
+
+Test both policies at 14, 18 and 23°C with a higher loss fraction of 0.11. Keep Q fixed. Does the ranking change? Report each starting condition separately.
+
+```python
+# Try your answer here before continuing.
+```
+
+## Worked solution
+
+```python
+for initial in [14, 18, 23]:
+    scores = [evaluate(p, initial, 0.11)[1] for p in [thermostat, learned]]
+    print(initial, "thermostat and learned", np.round(scores, 2))
+```
+
+The test room cools faster than the training room. A policy trained at one loss rate can make poor choices elsewhere. A single seed and a small test grid give an illustration only. Do not update Q while claiming to evaluate a fixed policy.
+
+What information could we add to the state if the outside temperature changed?
+
+**Optional AI tutor prompt**
+
+> Help me reason through reinforcement learning · learning a heating policy. Ask me to predict what will change when I vary one assumption. Wait for my explanation before offering a hint.
+
+---
+
+[← Episode 37](episode-37.qmd) · [Course home](index.qmd) · [Episode 39 →](episode-39.qmd)

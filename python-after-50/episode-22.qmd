@@ -28,6 +28,10 @@ times = np.array([18, 19, 20, 21, 72])
 print(times.mean(), np.median(times), np.ptp(times))
 ```
 
+<img src="figures/concept-22.svg" alt="What does 72 do to the summary?. Middle value — 20 min · Mean — 30 min · Range — 72 − 18 = 54 min." style="width:100%;max-width:820px;height:auto;margin:0.5rem auto 1rem;display:block" />
+
+<img src="figures/output-22.svg" alt="Example output. 30.0 20.0 54" style="width:100%;max-width:820px;height:auto;margin:0.5rem auto 1rem;display:block" />
+
 ## How it works
 
 The mean is 30 minutes, the median 20 and the range 54. The long delay matters if you are estimating total travel time. How much does it affect each summary?

@@ -39,6 +39,8 @@ print(sales)
 print(sales.isna().sum())
 ```
 
+<img src="figures/concept-23.svg" alt="Where is the missing observation?. Monday — 12 + 18 = 30 · Tuesday — 21 + unknown · Wednesday — 15 + 19 = 34." style="width:100%;max-width:820px;height:auto;margin:0.5rem auto 1rem;display:block" />
+
 ## How it works
 
 Tuesday afternoon is missing. Count recorded sessions alongside each sum. A group with only one observation cannot be compared fairly with a full day here.
@@ -49,6 +51,8 @@ complete = daily.loc[daily["count"] == 2, "sum"]
 print(daily)
 print(complete)
 ```
+
+<img src="figures/output-23.svg" alt="Example output. count   sum / day              / Mon      2  30.0 / Tue      1  21.0 / Wed      2  34.0 / day / Mon    30.0 / Wed    34.0 / Name: sum, dtype: float64" style="width:100%;max-width:820px;height:auto;margin:0.5rem auto 1rem;display:block" />
 
 Monday sold 30 cups and Wednesday 34. Tuesday recorded 21 in the morning and has an unknown total. This check assumes each day has one row per session and no duplicates.
 
@@ -71,6 +75,8 @@ plt.tight_layout()
 plt.show()
 print(morning[["day", "cups"]])
 ```
+
+![Morning sales peak on Tuesday.](figures/chart-23-9.svg)
 
 Tuesday had the most morning sales at 21 cups. Wednesday led the two complete days. We cannot rank all three full days. Keep these two findings separate in your report.
 
