@@ -130,15 +130,16 @@ Begin with Episodes 24–28 if you are new to training networks. Each notebook r
 - **[37 · Model predictive control · Planning ahead](episode-37.qmd)** — Search feasible heating plans and apply only the first action.
 - **[38 · Reinforcement learning · Learning a heating policy](episode-38.qmd)** — Train a tabular Q-learning agent and evaluate it with exploration switched off.
 - **[39 · Self-learning digital twins](episode-39.qmd)** — Update a virtual room from measurements as its heat loss changes.
-### Choose a final project
 
-![The Mars mission compares three rovers exploring independently with the same team sharing a map.](figures/chart-42-6.svg)
+#### Choose a final project
 
 Complete one or try all three. Each project includes a brief, starter code, evidence to collect and a worked solution.
 
 - **[40 · Final project A · A controller tournament](episode-40.qmd)** — Compare PID, MPC and a learned policy under the same simulated conditions.
 - **[41 · Final project B · A digital twin under stress](episode-41.qmd)** — Test whether online adaptation can distinguish a changing room from a sensor fault.
 - **[42 · Final project C · A cooperative Mars rover mission](episode-42.qmd)** — Coordinate three simulated rovers, share observations and measure duplicate exploration.
+
+![The Mars mission compares three rovers exploring independently with the same team sharing a map.](figures/chart-42-6.svg)
 
 ## How we will learn
 
