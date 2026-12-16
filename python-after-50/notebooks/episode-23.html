@@ -241,6 +241,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(sales)</span>
 <span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(sales.isna().<span class="bu">sum</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://raw.githubusercontent.com/CraigBower/craig-bower-research-portfolio/main/python-after-50/figures/concept-23.svg" class="img-fluid figure-img"></p>
+<figcaption>Where is the missing observation?. Monday — 12 + 18 = 30 · Tuesday — 21 + unknown · Wednesday — 15 + 19 = 34.</figcaption>
+</figure>
+</div>
 </section>
 <section id="how-it-works" class="level2">
 <h2 class="anchored" data-anchor-id="how-it-works">How it works</h2>
@@ -250,6 +256,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>complete <span class="op">=</span> daily.loc[daily[<span class="st">"count"</span>] <span class="op">==</span> <span class="dv">2</span>, <span class="st">"sum"</span>]</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(daily)</span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(complete)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://raw.githubusercontent.com/CraigBower/craig-bower-research-portfolio/main/python-after-50/figures/output-23.svg" class="img-fluid figure-img"></p>
+<figcaption>Example output. count sum / day / Mon 2 30.0 / Tue 1 21.0 / Wed 2 34.0 / day / Mon 30.0 / Wed 34.0 / Name: sum, dtype: float64</figcaption>
+</figure>
 </div>
 <p>Monday sold 30 cups and Wednesday 34. Tuesday recorded 21 in the morning and has an unknown total. This check assumes each day has one row per session and no duplicates.</p>
 </section>
@@ -270,6 +282,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
 <span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
 <span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(morning[[<span class="st">"day"</span>, <span class="st">"cups"</span>]])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://raw.githubusercontent.com/CraigBower/craig-bower-research-portfolio/main/python-after-50/figures/chart-23-9.svg" class="img-fluid figure-img"></p>
+<figcaption>Morning sales peak on Tuesday.</figcaption>
+</figure>
 </div>
 <p>Tuesday had the most morning sales at 21 cups. Wednesday led the two complete days. We cannot rank all three full days. Keep these two findings separate in your report.</p>
 </section>

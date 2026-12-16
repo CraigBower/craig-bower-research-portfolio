@@ -230,6 +230,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>A module is a file containing Python code you can import. Start with the built-in math module. hypot computes the straight-line distance from two perpendicular distances.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> math</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(math.hypot(<span class="dv">3</span>, <span class="dv">4</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><img src="figures/concept-15.svg" alt="Import a conversion. Module file — pa50_distance.py · Function — miles(km) · Call with 1.609344 — 1 mile." style="width:100%;max-width:820px;height:auto;margin:0.5rem auto 1rem;display:block"></p>
 </section>
 <section id="how-it-works" class="level2">
 <h2 class="anchored" data-anchor-id="how-it-works">How it works</h2>
@@ -247,6 +248,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pa50_distance</span>
 <span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(pa50_distance.miles(<span class="fl">1.609344</span>))</span>
 <span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>sys.path.pop(<span class="dv">0</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><img src="figures/output-15.svg" alt="Example output. 1.0" style="width:100%;max-width:820px;height:auto;margin:0.5rem auto 1rem;display:block"></p>
 <p>The result is 1 mile. Python looks for the module by name without the .py suffix. The last line removes the temporary search location. Colab may echo the path.</p>
 </section>
 <section id="your-turn" class="level2">

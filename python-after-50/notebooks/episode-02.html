@@ -258,12 +258,24 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 hobby</code></pre>
 </div>
 </div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://raw.githubusercontent.com/CraigBower/craig-bower-research-portfolio/main/python-after-50/figures/concept-02.svg" class="img-fluid figure-img"></p>
+<figcaption>A name points to a value. Name — hobby · Assignment — = · Text value — “gardening”.</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://raw.githubusercontent.com/CraigBower/craig-bower-research-portfolio/main/python-after-50/figures/output-02.svg" class="img-fluid figure-img"></p>
+<figcaption>Example output. gardening / hobby</figcaption>
+</figure>
+</div>
 <p>Change the hobby and rerun. The quotes make <code>"hobby"</code> literal text.</p>
 </section>
 <section id="types-of-values" class="level2">
 <h2 class="anchored" data-anchor-id="types-of-values">3. Types of values</h2>
 <p><code>int</code> is a whole number, <code>float</code> is a decimal number, and <code>str</code> is text. <code>type()</code> tells us what kind of value we have.</p>
-<div id="cell-8" class="cell" data-execution_count="3">
+<div id="cell-9" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>trips <span class="op">=</span> <span class="dv">3</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>distance <span class="op">=</span> <span class="fl">2.5</span></span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>destination <span class="op">=</span> <span class="st">"York"</span></span>
@@ -280,7 +292,7 @@ hobby</code></pre>
 <section id="a-day-out" class="level2">
 <h2 class="anchored" data-anchor-id="a-day-out">4. A day out</h2>
 <p>A £60 budget, £24 food, £12 travel. Predict the spent and remaining amounts. The comma in <code>print()</code> separates the label and value. We use whole pounds here.</p>
-<div id="cell-10" class="cell" data-execution_count="4">
+<div id="cell-11" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>budget <span class="op">=</span> <span class="dv">60</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>food <span class="op">=</span> <span class="dv">24</span></span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>travel <span class="op">=</span> <span class="dv">12</span></span>
@@ -298,7 +310,7 @@ Remaining (£): 24</code></pre>
 <section id="update-a-value" class="level2">
 <h2 class="anchored" data-anchor-id="update-a-value">5. Update a value</h2>
 <p>Read the old value, add £5, assign the new value. Recompute the remaining amount; Python does not automatically update earlier calculations.</p>
-<div id="cell-13" class="cell" data-execution_count="5">
+<div id="cell-14" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>budget <span class="op">=</span> <span class="dv">60</span></span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>spent <span class="op">=</span> <span class="dv">36</span></span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>spent <span class="op">=</span> spent <span class="op">+</span> <span class="dv">5</span></span>
@@ -314,7 +326,7 @@ Remaining (£): 24</code></pre>
 <section id="numbers-versus-text" class="level2">
 <h2 class="anchored" data-anchor-id="numbers-versus-text">6. Numbers versus text</h2>
 <p>Predict both outputs. Adding strings joins them; adding numbers performs arithmetic.</p>
-<div id="cell-15" class="cell" data-execution_count="6">
+<div id="cell-16" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="dv">20</span> <span class="op">+</span> <span class="dv">5</span>)</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"20"</span> <span class="op">+</span> <span class="st">"5"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -330,27 +342,27 @@ Remaining (£): 24</code></pre>
 <section id="independent-practice" class="level2">
 <h2 class="anchored" data-anchor-id="independent-practice">8. Independent practice</h2>
 <p>Do not scroll to the solutions yet. ### A — Remember information Assign your hobby to <code>hobby</code> and a whole number to <code>sessions</code>. Print both.</p>
-<div id="cell-18" class="cell">
+<div id="cell-19" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Write your solution to A here.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <section id="b-day-out" class="level3">
 <h3 class="anchored" data-anchor-id="b-day-out">B — Day out</h3>
 <p>Budget £100; tickets £28; food £22. Calculate spent and remaining, then print the remaining amount.</p>
-<div id="cell-20" class="cell">
+<div id="cell-21" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Write your solution to B here.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="c-change-the-plan" class="level3">
 <h3 class="anchored" data-anchor-id="c-change-the-plan">C — Change the plan</h3>
 <p>Start with the same £100 budget, £28 tickets and £22 food. Spend another £15, update spent, recompute and print both spent and remaining.</p>
-<div id="cell-22" class="cell">
+<div id="cell-23" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Write your solution to C here.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="optional-challenge" class="level3">
 <h3 class="anchored" data-anchor-id="optional-challenge">Optional challenge</h3>
 <p>Budget £75; three tickets at £12 each. Use * to multiply and calculate the remaining amount.</p>
-<div id="cell-24" class="cell">
+<div id="cell-25" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Write your optional challenge here.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
@@ -358,7 +370,7 @@ Remaining (£): 24</code></pre>
 <section id="solutions" class="level2">
 <h2 class="anchored" data-anchor-id="solutions">9. Solutions</h2>
 <p>Compare with your own work only after attempting each exercise. There can be more than one correct solution. ### A</p>
-<div id="cell-26" class="cell" data-execution_count="7">
+<div id="cell-27" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>hobby <span class="op">=</span> <span class="st">"walking"</span></span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>sessions <span class="op">=</span> <span class="dv">4</span></span>
 <span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(hobby)</span>
@@ -370,7 +382,7 @@ Remaining (£): 24</code></pre>
 </div>
 <section id="b" class="level3">
 <h3 class="anchored" data-anchor-id="b">B</h3>
-<div id="cell-28" class="cell" data-execution_count="8">
+<div id="cell-29" class="cell" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>budget <span class="op">=</span> <span class="dv">100</span></span>
 <span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>tickets <span class="op">=</span> <span class="dv">28</span></span>
 <span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>food <span class="op">=</span> <span class="dv">22</span></span>
@@ -384,7 +396,7 @@ Remaining (£): 24</code></pre>
 </section>
 <section id="c" class="level3">
 <h3 class="anchored" data-anchor-id="c">C</h3>
-<div id="cell-30" class="cell" data-execution_count="9">
+<div id="cell-31" class="cell" data-execution_count="9">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>budget <span class="op">=</span> <span class="dv">100</span></span>
 <span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>tickets <span class="op">=</span> <span class="dv">28</span></span>
 <span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>food <span class="op">=</span> <span class="dv">22</span></span>
@@ -401,7 +413,7 @@ Remaining (£): 35</code></pre>
 </section>
 <section id="challenge" class="level3">
 <h3 class="anchored" data-anchor-id="challenge">Challenge</h3>
-<div id="cell-32" class="cell" data-execution_count="10">
+<div id="cell-33" class="cell" data-execution_count="10">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>budget <span class="op">=</span> <span class="dv">75</span></span>
 <span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>price_per_ticket <span class="op">=</span> <span class="dv">12</span></span>
 <span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>number_of_tickets <span class="op">=</span> <span class="dv">3</span></span>

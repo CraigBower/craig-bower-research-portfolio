@@ -235,6 +235,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>})</span>
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(trips)</span>
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(trips.loc[trips[<span class="st">"minutes"</span>] <span class="op">&gt;=</span> <span class="dv">20</span>, <span class="st">"mode"</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><img src="figures/concept-20.svg" alt="Group before averaging. Group — Bus journeys · Minutes — 20 and 30 · Group mean — 25 minutes." style="width:100%;max-width:820px;height:auto;margin:0.5rem auto 1rem;display:block"></p>
 </section>
 <section id="how-it-works" class="level2">
 <h2 class="anchored" data-anchor-id="how-it-works">How it works</h2>
@@ -242,6 +243,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>means <span class="op">=</span> trips.groupby(<span class="st">"mode"</span>)[<span class="st">"minutes"</span>].mean()</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(means)</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(means.loc[<span class="st">"bus"</span>] <span class="op">-</span> means.loc[<span class="st">"walk"</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><img src="figures/output-20.svg" alt="Example output. mode / bus     25.0 / walk    15.0 / Name: minutes, dtype: float64 / 10.0" style="width:100%;max-width:820px;height:auto;margin:0.5rem auto 1rem;display:block"></p>
 <p>The bus average is 25 minutes and the walking average is 15. These journeys may have different destinations, so the difference tells us little about which mode is faster on the same route.</p>
 </section>
 <section id="your-turn" class="level2">

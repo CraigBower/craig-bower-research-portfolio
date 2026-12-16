@@ -231,6 +231,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>steps <span class="op">=</span> [<span class="dv">3200</span>, <span class="dv">4500</span>, <span class="dv">510</span>, <span class="dv">4800</span>]</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(steps[<span class="dv">0</span>], steps[<span class="op">-</span><span class="dv">1</span>])</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(steps))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><img src="figures/concept-06.svg" alt="Counting from zero. Index 0 — Monday · 3200 · Index 1 — Tuesday · 4500 · Index 2 — Wednesday · 510." style="width:100%;max-width:820px;height:auto;margin:0.5rem auto 1rem;display:block"></p>
 </section>
 <section id="how-it-works" class="level2">
 <h2 class="anchored" data-anchor-id="how-it-works">How it works</h2>
@@ -239,6 +240,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>steps.append(<span class="dv">6000</span>)</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(steps)</span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(steps[<span class="dv">1</span>:<span class="dv">4</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><img src="figures/output-06.svg" alt="Example output. [3200, 4500, 5100, 4800, 6000] / [4500, 5100, 4800]" style="width:100%;max-width:820px;height:auto;margin:0.5rem auto 1rem;display:block"></p>
 <p>The slice takes positions 1, 2 and 3. It stops before 4, giving Tuesday through Thursday. Rerun both cells together to start from the original list.</p>
 </section>
 <section id="your-turn" class="level2">

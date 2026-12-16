@@ -256,6 +256,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> data.day.tolist() <span class="op">==</span> <span class="bu">list</span>(<span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">10</span>))</span>
 <span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(data)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://raw.githubusercontent.com/CraigBower/craig-bower-research-portfolio/main/python-after-50/figures/concept-33.svg" class="img-fluid figure-img"></p>
+<figcaption>Evaluate a café forecast. Days 1–6 — Learn extra cups · Days 7–9 — Measure errors · Tomorrow — 21 bookings.</figcaption>
+</figure>
+</div>
 </section>
 <section id="how-it-works" class="level2">
 <h2 class="anchored" data-anchor-id="how-it-works">How it works</h2>
@@ -277,6 +283,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>test[<span class="st">"baseline"</span>] <span class="op">=</span> baseline</span>
 <span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>test[<span class="st">"forecast"</span>] <span class="op">=</span> predict(test.bookings, extra)</span>
 <span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(test)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://raw.githubusercontent.com/CraigBower/craig-bower-research-portfolio/main/python-after-50/figures/output-33.svg" class="img-fluid figure-img"></p>
+<figcaption>Example output. day bookings cups baseline forecast / 6 7 17 18 16.0 19.0 / 7 8 20 23 16.0 22.0 / 8 9 19 21 16.0 21.0</figcaption>
+</figure>
 </div>
 <p>Check day 7 by hand. A booking count of 17 gives a prediction of 19. Before opening the solution, score both rules, save the table with to_csv, plot all three series and write down your decision. Add a test showing that a negative count is rejected.</p>
 </section>
@@ -312,6 +324,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>plt.savefig(folder <span class="op">/</span> <span class="st">"comparison.png"</span>, dpi<span class="op">=</span><span class="dv">150</span>)</span>
 <span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
 <span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(folder)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://raw.githubusercontent.com/CraigBower/craig-bower-research-portfolio/main/python-after-50/figures/chart-33-9.svg" class="img-fluid figure-img"></p>
+<figcaption>Compare each forecast with the observed number of cups.</figcaption>
+</figure>
 </div>
 <p>The baseline MAE is about 4.67 cups and the bookings rule misses by 0.67 cups on average. For 21 bookings I would plan for about 23 cups and record the next actual count. This is one booking beyond the highest observed count. Three shifts cannot establish reliability. Download <code>evaluation.csv</code> and <code>comparison.png</code> from the printed folder before leaving Colab.</p>
 </section>

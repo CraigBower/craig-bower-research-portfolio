@@ -252,6 +252,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>script.write_text(source, encoding<span class="op">=</span><span class="st">"utf-8"</span>)</span>
 <span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(script.name)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://raw.githubusercontent.com/CraigBower/craig-bower-research-portfolio/main/python-after-50/figures/concept-31.svg" class="img-fluid figure-img"></p>
+<figcaption>Independent processes. Parent — Send 3, 4, 5 · Worker pool — Two processes · Ordered results — 5, 14, 30.</figcaption>
+</figure>
+</div>
 </section>
 <section id="how-it-works" class="level2">
 <h2 class="anchored" data-anchor-id="how-it-works">How it works</h2>
@@ -265,6 +271,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(result.stdout.strip())</span>
 <span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>run_jobs(<span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">5</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://raw.githubusercontent.com/CraigBower/craig-bower-research-portfolio/main/python-after-50/figures/output-31.svg" class="img-fluid figure-img"></p>
+<figcaption>Example output. [5, 14, 30]</figcaption>
+</figure>
 </div>
 <p>Expect [5, 14, 30]. The first value is zero squared plus one squared plus two squared. Process startup and copying data can cost more than these tiny calculations.</p>
 </section>

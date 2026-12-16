@@ -234,6 +234,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> np.mean((w <span class="op">-</span> demand) <span class="op">**</span> <span class="dv">2</span>)</span>
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(loss(<span class="dv">0</span>), loss(<span class="dv">4</span>), loss(<span class="dv">8</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><img src="figures/concept-25.svg" alt="The first gradient step. Starting guess — 0 · Subtract rate × slope — 0 − 0.25 × (−8) · Next guess — 2." style="width:100%;max-width:820px;height:auto;margin:0.5rem auto 1rem;display:block"></p>
 </section>
 <section id="how-it-works" class="level2">
 <h2 class="anchored" data-anchor-id="how-it-works">How it works</h2>
@@ -244,6 +245,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    slope <span class="op">=</span> <span class="dv">2</span> <span class="op">*</span> np.mean(w <span class="op">-</span> demand)</span>
 <span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    w <span class="op">=</span> w <span class="op">-</span> rate <span class="op">*</span> slope</span>
 <span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(step <span class="op">+</span> <span class="dv">1</span>, w, <span class="bu">round</span>(loss(w), <span class="dv">3</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><img src="figures/output-25.svg" alt="Example output. 1 2.0 6.667 / 2 3.0 3.667 / 3 3.5 2.917 / 4 3.75 2.729 / 5 3.875 2.682" style="width:100%;max-width:820px;height:auto;margin:0.5rem auto 1rem;display:block"></p>
 <p>The guesses are 2, 3, 3.5, 3.75 and 3.875. Each step halves the gap to 4. The loss stays above zero because one number cannot equal three different observations.</p>
 </section>
 <section id="your-turn" class="level2">

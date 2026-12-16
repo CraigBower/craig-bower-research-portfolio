@@ -241,6 +241,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="cf">await</span> sequential())</span>
 <span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(perf_counter() <span class="op">-</span> start)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://raw.githubusercontent.com/CraigBower/craig-bower-research-portfolio/main/python-after-50/figures/concept-32.svg" class="img-fluid figure-img"></p>
+<figcaption>Two asynchronous waits. Task A — 60 ms · Task B — 20 ms · Together — About 60 ms.</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://raw.githubusercontent.com/CraigBower/craig-bower-research-portfolio/main/python-after-50/figures/output-32.svg" class="img-fluid figure-img"></p>
+<figcaption>Example output. [‘A’, ‘B’] / 0.08053796700005478 Your elapsed times will differ.</figcaption>
+</figure>
+</div>
 </section>
 <section id="how-it-works" class="level2">
 <h2 class="anchored" data-anchor-id="how-it-works">How it works</h2>
