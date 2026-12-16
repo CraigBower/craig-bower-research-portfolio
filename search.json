@@ -21,137 +21,102 @@
     "text": "Planned research notes\n\nWhen a scientifically plausible transfer model fails\nWhat does it mean for a machine-learning model to “learn” a physical parameter?\nWhat is a scientific computation worth?\nDetecting change when you cannot monitor everything"
   },
   {
-    "objectID": "python-after-50/notebooks/episode-02.html",
-    "href": "python-after-50/notebooks/episode-02.html",
-    "title": "Python After 50 · Episode 2",
+    "objectID": "python-after-50/notebooks/episode-03.html",
+    "href": "python-after-50/notebooks/episode-03.html",
+    "title": "Episode 3 · Numbers and calculations",
     "section": "",
-    "text": "Dr Craig Bower · Stage 1 · 25–35 minutes\nOpen a copy in your own Google Drive. Read each explanation, predict the output, run the cell, then explain it. Use the play button at the left of a cell. Work in order. No packages or installations required.\nCourse website"
+    "text": "Python After 50 · Stage 1 · 25–35 minutes"
   },
   {
-    "objectID": "python-after-50/notebooks/episode-02.html#variables-and-values",
-    "href": "python-after-50/notebooks/episode-02.html#variables-and-values",
-    "title": "Python After 50 · Episode 2",
+    "objectID": "python-after-50/notebooks/episode-03.html#who-pays-for-the-parking",
+    "href": "python-after-50/notebooks/episode-03.html#who-pays-for-the-parking",
+    "title": "Episode 3 · Numbers and calculations",
+    "section": "1. Who pays for the parking?",
+    "text": "1. Who pays for the parking?\nFour friends are going to an exhibition. Tickets cost £12.50 each. Parking costs £6 for the whole car. How much should each friend pay?\nBefore touching the keyboard, make an estimate. Each person pays for one ticket and a share of the parking. Should the answer be closer to £14 or £19?\nIn Colab, save a copy in Drive. Run each code cell with Shift + Enter. Pause before each one and predict what it will print.\n\npeople = 4ticket = 12.50parking = 6tickets_total = people * ticketgroup_total = tickets_total + parkingprint(tickets_total)print(group_total)\n\nYou should see 50.0 and 56.0. Python uses * for multiplication. We multiply the ticket price by four and add parking once. Python displays £12.50 as 12.5 because the last zero doesn’t change the value.\n\neach = group_total / peopleprint(each)print(each * people)\n\nThe slash means division. Each friend pays £14. Multiplying back gives £56, so the four payments cover the bill.## 2. Spot the expensive mistakeBoth lines run. Only one shares the whole bill. Which one?\n\nprint(tickets_total + parking / people)print((tickets_total + parking) / people)\n\nThe first line gives 51.5. Python divides £6 by four first, then adds the entire £50 ticket bill. The second gives 14.0 because the brackets tell Python to add first.Multiplication and division come before addition and subtraction. Within either pair, work from left to right. Use brackets to show what belongs together.Try it. Change people to 3 in the first cell. Run all three cells again. The group pays £43.50 and each person pays £14.50. Why did the individual price go up? The same £6 is now shared by fewer people.## 3. Can we afford lunch?Each friend has £20 for the day. A sandwich costs £4.75. Keep three friends for this calculation.\n\npeople = 3each = (people * ticket + parking) / peoplebudget = 20lunch = 4.75left = budget - each - lunchprint(left)print(f\"Money left per person: £{left:.2f}\")\n\nThe answer is £0.75. The f before the quotation marks lets Python insert a value inside braces. The :.2f displays two decimal places. Try changing lunch to 5.50. What does £0.00 mean here?## 4. When the split isn’t exactThree people share a £10 taxi. Predict what happens if everyone pays £3.33.\n\nshare = 10 / 3print(share)print(f\"Displayed share: £{share:.2f}\")print(333 * 3)\n\nThe display rounds the share. Three payments of 333 pence total 999 pence, leaving a penny unpaid. For exact penny amounts, work in whole pence.\n\nfare_pence = 1000riders = 3print(fare_pence // riders)print(fare_pence % riders)\n\nHere // gives the number of whole pennies per rider and % gives the remainder. Two riders pay 333p and one pays 334p. Check this by running print(333 + 333 + 334).## 5. Your turnExercise A. Predict the two results on paper. Run the cell and explain why they differ.\n\nprint(20 - 4 * 3)print((20 - 4) * 3)\n\nExercise B. Five walkers each buy a £7.80 return ticket. They share a £12 taxi and each buys a £3.25 coffee. Each has £15. Write a program that prints the group cost including coffees, the cost per walker and the money left per walker. Then change the group size to four and run it again. Which cost changes per person?\n\n# Write your solution here. Start with the five given values."
+  },
+  {
+    "objectID": "python-after-50/notebooks/episode-03.html#worked-answersa.-the-first-expression-gives-8-because-four-lots-of-three-are-subtracted-from-20.-the-second-gives-48-because-the-brackets-leave-16-to-multiply-by-three.b.-count-tickets-and-coffees-once-per-walker.-count-the-taxi-once-for-the-group.",
+    "href": "python-after-50/notebooks/episode-03.html#worked-answersa.-the-first-expression-gives-8-because-four-lots-of-three-are-subtracted-from-20.-the-second-gives-48-because-the-brackets-leave-16-to-multiply-by-three.b.-count-tickets-and-coffees-once-per-walker.-count-the-taxi-once-for-the-group.",
+    "title": "Episode 3 · Numbers and calculations",
+    "section": "6. Worked answersA. The first expression gives 8 because four lots of three are subtracted from 20. The second gives 48 because the brackets leave 16 to multiply by three.B. Count tickets and coffees once per walker. Count the taxi once for the group.",
+    "text": "6. Worked answersA. The first expression gives 8 because four lots of three are subtracted from 20. The second gives 48 because the brackets leave 16 to multiply by three.B. Count tickets and coffees once per walker. Count the taxi once for the group.\n\nwalkers = 5return_ticket = 7.80taxi = 12coffee = 3.25allowance = 15total = walkers * (return_ticket + coffee) + taxiper_walker = total / walkersremaining = allowance - per_walkerprint(f\"Group: £{total:.2f}\")print(f\"Each: £{per_walker:.2f}\")print(f\"Left each: £{remaining:.2f}\")\n\nFive walkers spend £67.25 in total, £13.45 each, leaving £1.55 each. Four spend £56.20 in total, £14.05 each, leaving £0.95 each. The taxi share rises from £2.40 to £3.00. That explains the 60p difference.## 7. If something goes wrong- NameError means Python cannot find a name. Check its spelling and run the cell that defines it.- ZeroDivisionError can occur when the group size is zero. Use at least one person.- Unexpected total? Check whether you multiplied a shared expense by the number of people. Write prices as 7.80 without a pound sign or quotes.## 8. Optional AI tutor&gt; Give me one new problem involving a shared cost and an individual cost. Ask for my estimate first. Wait for my code, then give me one hint at a time. Let me explain my brackets before showing a solution.## Before moving onCan you explain why a smaller group can pay less overall while each person pays more? Can you show where the missing penny went in the taxi example?Next time we’ll work with text and build messages from the values in our programs."
+  },
+  {
+    "objectID": "python-after-50/notebooks/episode-01.html",
+    "href": "python-after-50/notebooks/episode-01.html",
+    "title": "Craig Bower",
     "section": "",
-    "text": "Dr Craig Bower · Stage 1 · 25–35 minutes\nOpen a copy in your own Google Drive. Read each explanation, predict the output, run the cell, then explain it. Use the play button at the left of a cell. Work in order. No packages or installations required.\nCourse website"
+    "text": "print(\"Hello World!\")\n\nHello World!\n\n\n\nprint(\"I am learning Python\")\n\nI am learning Python"
   },
   {
-    "objectID": "python-after-50/notebooks/episode-02.html#recap",
-    "href": "python-after-50/notebooks/episode-02.html#recap",
-    "title": "Python After 50 · Episode 2",
-    "section": "1. Recap",
-    "text": "1. Recap\nIn Episode 1, we displayed a message.\n\nprint(\"Hello World!\")\n\nHello World!"
-  },
-  {
-    "objectID": "python-after-50/notebooks/episode-02.html#a-name-for-a-value",
-    "href": "python-after-50/notebooks/episode-02.html#a-name-for-a-value",
-    "title": "Python After 50 · Episode 2",
-    "section": "2. A name for a value",
-    "text": "2. A name for a value\nA variable is a name that refers to a value. = evaluates the right-hand side and assigns the value to the name. Predict both lines. Why are they different?\n\nhobby = \"gardening\"\nprint(hobby)\nprint(\"hobby\")\n\ngardening\nhobby\n\n\nChange the hobby and rerun. The quotes make \"hobby\" literal text."
-  },
-  {
-    "objectID": "python-after-50/notebooks/episode-02.html#types-of-values",
-    "href": "python-after-50/notebooks/episode-02.html#types-of-values",
-    "title": "Python After 50 · Episode 2",
-    "section": "3. Types of values",
-    "text": "3. Types of values\nint is a whole number, float is a decimal number, and str is text. type() tells us what kind of value we have.\n\ntrips = 3\ndistance = 2.5\ndestination = \"York\"\nprint(type(trips))\nprint(type(distance))\nprint(type(destination))\n\n&lt;class 'int'&gt;\n&lt;class 'float'&gt;\n&lt;class 'str'&gt;"
-  },
-  {
-    "objectID": "python-after-50/notebooks/episode-02.html#a-day-out",
-    "href": "python-after-50/notebooks/episode-02.html#a-day-out",
-    "title": "Python After 50 · Episode 2",
-    "section": "4. A day out",
-    "text": "4. A day out\nA £60 budget, £24 food, £12 travel. Predict the spent and remaining amounts. The comma in print() separates the label and value. We use whole pounds here.\n\nbudget = 60\nfood = 24\ntravel = 12\nspent = food + travel\nremaining = budget - spent\nprint(\"Spent (£):\", spent)\nprint(\"Remaining (£):\", remaining)\n\nSpent (£): 36\nRemaining (£): 24\n\n\nTry changing food to £30. Predict the new remaining amount (£18), rerun and explain. Restore the original amounts."
-  },
-  {
-    "objectID": "python-after-50/notebooks/episode-02.html#update-a-value",
-    "href": "python-after-50/notebooks/episode-02.html#update-a-value",
-    "title": "Python After 50 · Episode 2",
-    "section": "5. Update a value",
-    "text": "5. Update a value\nRead the old value, add £5, assign the new value. Recompute the remaining amount; Python does not automatically update earlier calculations.\n\nbudget = 60\nspent = 36\nspent = spent + 5\nremaining = budget - spent\nprint(spent)\nprint(remaining)\n\n41\n19"
-  },
-  {
-    "objectID": "python-after-50/notebooks/episode-02.html#numbers-versus-text",
-    "href": "python-after-50/notebooks/episode-02.html#numbers-versus-text",
-    "title": "Python After 50 · Episode 2",
-    "section": "6. Numbers versus text",
-    "text": "6. Numbers versus text\nPredict both outputs. Adding strings joins them; adding numbers performs arithmetic.\n\nprint(20 + 5)\nprint(\"20\" + \"5\")\n\n25\n205"
-  },
-  {
-    "objectID": "python-after-50/notebooks/episode-02.html#debugging",
-    "href": "python-after-50/notebooks/episode-02.html#debugging",
-    "title": "Python After 50 · Episode 2",
-    "section": "7. Debugging",
-    "text": "7. Debugging\nTry each incorrect example in its own new cell if you wish: print(holiday_budget) (NameError unless defined); print(\"20\" + 5) (TypeError); 2trips = 3 (SyntaxError); trip_count = 3 then print(Trip_count) (NameError). Fix the cause rather than deleting the line. These examples are not executed in the supplied notebook so Run all succeeds."
-  },
-  {
-    "objectID": "python-after-50/notebooks/episode-02.html#independent-practice",
-    "href": "python-after-50/notebooks/episode-02.html#independent-practice",
-    "title": "Python After 50 · Episode 2",
-    "section": "8. Independent practice",
-    "text": "8. Independent practice\nDo not scroll to the solutions yet. ### A — Remember information Assign your hobby to hobby and a whole number to sessions. Print both.\n\n# Write your solution to A here.\n\n\nB — Day out\nBudget £100; tickets £28; food £22. Calculate spent and remaining, then print the remaining amount.\n\n# Write your solution to B here.\n\n\n\nC — Change the plan\nStart with the same £100 budget, £28 tickets and £22 food. Spend another £15, update spent, recompute and print both spent and remaining.\n\n# Write your solution to C here.\n\n\n\nOptional challenge\nBudget £75; three tickets at £12 each. Use * to multiply and calculate the remaining amount.\n\n# Write your optional challenge here."
-  },
-  {
-    "objectID": "python-after-50/notebooks/episode-02.html#solutions",
-    "href": "python-after-50/notebooks/episode-02.html#solutions",
-    "title": "Python After 50 · Episode 2",
-    "section": "9. Solutions",
-    "text": "9. Solutions\nCompare with your own work only after attempting each exercise. There can be more than one correct solution. ### A\n\nhobby = \"walking\"\nsessions = 4\nprint(hobby)\nprint(sessions)\n\nwalking\n4\n\n\n\nB\n\nbudget = 100\ntickets = 28\nfood = 22\nspent = tickets + food\nremaining = budget - spent\nprint(\"Remaining (£):\", remaining)\n\nRemaining (£): 50\n\n\n\n\nC\n\nbudget = 100\ntickets = 28\nfood = 22\nspent = tickets + food\nspent = spent + 15\nremaining = budget - spent\nprint(\"Spent (£):\", spent)\nprint(\"Remaining (£):\", remaining)\n\nSpent (£): 65\nRemaining (£): 35\n\n\n\n\nChallenge\n\nbudget = 75\nprice_per_ticket = 12\nnumber_of_tickets = 3\nspent = price_per_ticket * number_of_tickets\nremaining = budget - spent\nprint(\"Spent (£):\", spent)\nprint(\"Remaining (£):\", remaining)\n\nSpent (£): 36\nRemaining (£): 39"
-  },
-  {
-    "objectID": "python-after-50/notebooks/episode-02.html#ai-as-a-tutor",
-    "href": "python-after-50/notebooks/episode-02.html#ai-as-a-tutor",
-    "title": "Python After 50 · Episode 2",
-    "section": "10. AI as a tutor",
-    "text": "10. AI as a tutor\nAfter attempting the exercises, paste this into ChatGPT or Claude. Never share personal or financial details.\n\nI have completed a beginner Python lesson on variables, assignment, integers, floats and strings. Ask me one question at a time. Start with predicting the output of a short example, then ask me to explain why. Do not give me the solution before I try. If I make a mistake, give me a hint. Finish by asking me to adapt a simple shopping or travel budget. Use only variables, print, type and basic arithmetic."
-  },
-  {
-    "objectID": "python-after-50/notebooks/episode-02.html#recap-1",
-    "href": "python-after-50/notebooks/episode-02.html#recap-1",
-    "title": "Python After 50 · Episode 2",
-    "section": "Recap",
-    "text": "Recap\nExplain assignment, the three types, updating a value and the difference between numbers and strings. Next: numbers and calculations."
-  },
-  {
-    "objectID": "python-after-50/index.html",
-    "href": "python-after-50/index.html",
-    "title": "Python After 50",
+    "objectID": "python-after-50/episode-03.html",
+    "href": "python-after-50/episode-03.html",
+    "title": "Episode 3 · Numbers and calculations",
     "section": "",
-    "text": "Free course · No prior experience needed\n\n\n\nWhether you are changing career, approaching retirement, returning to study or simply curious about technology, this course is for you. We will learn Python from scratch and gradually build towards data analysis, artificial intelligence and more advanced programming.\nNo expensive software. No assumed programming experience. No advanced mathematics required to get started.\nStart Episode 1 →"
+    "text": "← Episode 2 · Course home\nTime: 25–35 minutes · Prerequisites: Episode 2 (variables and values).\nOpen Episode 3 in Google Colab\nDownload the notebook from GitHub (save a copy in Colab or download the file, then upload it)."
   },
   {
-    "objectID": "python-after-50/index.html#learning-something-new-has-no-age-limit.",
-    "href": "python-after-50/index.html#learning-something-new-has-no-age-limit.",
-    "title": "Python After 50",
-    "section": "",
-    "text": "Whether you are changing career, approaching retirement, returning to study or simply curious about technology, this course is for you. We will learn Python from scratch and gradually build towards data analysis, artificial intelligence and more advanced programming.\nNo expensive software. No assumed programming experience. No advanced mathematics required to get started.\nStart Episode 1 →"
+    "objectID": "python-after-50/episode-03.html#who-pays-for-the-parking",
+    "href": "python-after-50/episode-03.html#who-pays-for-the-parking",
+    "title": "Episode 3 · Numbers and calculations",
+    "section": "1. Who pays for the parking?",
+    "text": "1. Who pays for the parking?\nFour friends are going to an exhibition. Tickets cost £12.50 each. Parking costs £6 for the whole car. How much should each friend pay?\nBefore touching the keyboard, make an estimate. Each person pays for one ticket and a share of the parking. Should the answer be closer to £14 or £19?\nIn Colab, save a copy in Drive. Run each code cell with Shift + Enter. Pause before each one and predict what it will print.\npeople = 4\nticket = 12.50\nparking = 6\ntickets_total = people * ticket\ngroup_total = tickets_total + parking\nprint(tickets_total)\nprint(group_total)\nYou should see 50.0 and 56.0. Python uses * for multiplication. We multiply the ticket price by four and add parking once. Python displays £12.50 as 12.5 because the last zero doesn’t change the value.\neach = group_total / people\nprint(each)\nprint(each * people)\nThe slash means division. Each friend pays £14. Multiplying back gives £56, so the four payments cover the bill."
   },
   {
-    "objectID": "python-after-50/index.html#why-i-started-this-course",
-    "href": "python-after-50/index.html#why-i-started-this-course",
-    "title": "Python After 50",
-    "section": "Why I started this course",
-    "text": "Why I started this course\nI’m Craig Bower. Before working in artificial intelligence research, I served in signals intelligence in the Royal Corps of Signals, taught mathematics for ten years and completed a PhD working on the Large Hadron Collider at CERN.\n\n\n\n\n\nRoyal Corps of Signals\n\n\nMilitary service\nSignals intelligence in the Royal Corps of Signals.\n\n\n\n\n\nGraduation\n\n\nEducation\nFrom mathematics teaching to doctoral research.\n\n\n\n\n\nCERN\n\n\nScientific research\nWorking on the Large Hadron Collider at CERN.\n\n\nAt 50, I failed a coding task. It made me realise something: with artificial intelligence changing how we write computer programs, perhaps we need to change how we learn programming too.\nI want to help adults learn to use Python and AI with confidence, drawing on the experience they already have. We will use ChatGPT and Claude as learning partners, but understanding, testing and explaining our own code will always be the goal."
+    "objectID": "python-after-50/episode-03.html#spot-the-expensive-mistake",
+    "href": "python-after-50/episode-03.html#spot-the-expensive-mistake",
+    "title": "Episode 3 · Numbers and calculations",
+    "section": "2. Spot the expensive mistake",
+    "text": "2. Spot the expensive mistake\nBoth lines run. Only one shares the whole bill. Which one?\nprint(tickets_total + parking / people)\nprint((tickets_total + parking) / people)\nThe first line gives 51.5. Python divides £6 by four first, then adds the entire £50 ticket bill. The second gives 14.0 because the brackets tell Python to add first.\nMultiplication and division come before addition and subtraction. Within either pair, work from left to right. Use brackets to show what belongs together.\nTry it. Change people to 3 in the first cell. Run all three cells again. The group pays £43.50 and each person pays £14.50. Why did the individual price go up? The same £6 is now shared by fewer people."
   },
   {
-    "objectID": "python-after-50/index.html#start-learning",
-    "href": "python-after-50/index.html#start-learning",
-    "title": "Python After 50",
-    "section": "Start learning",
-    "text": "Start learning\n\n\nEpisode 1 · Your first Python program\nSet up a free Google Colab notebook, write a line of Python and run it. Includes a notebook, independent exercise, worked answers and prompts for learning with AI.\nAvailable · Complete beginner\n\n\nEpisode 2 · Variables and values\nGive information a name, work with numbers and text, and build your first useful calculation: a day-out budget. Includes a runnable Colab notebook, worked answers and an AI tutor prompt.\nAvailable · Complete beginner\n\n\nEpisode 3 · Numbers and calculations\nUse arithmetic to solve everyday problems, work with decimal values and understand the order of operations.\n\nPlanned next lesson."
+    "objectID": "python-after-50/episode-03.html#can-we-afford-lunch",
+    "href": "python-after-50/episode-03.html#can-we-afford-lunch",
+    "title": "Episode 3 · Numbers and calculations",
+    "section": "3. Can we afford lunch?",
+    "text": "3. Can we afford lunch?\nEach friend has £20 for the day. A sandwich costs £4.75. Keep three friends for this calculation.\npeople = 3\neach = (people * ticket + parking) / people\nbudget = 20\nlunch = 4.75\nleft = budget - each - lunch\nprint(left)\nprint(f\"Money left per person: £{left:.2f}\")\nThe answer is £0.75. The f before the quotation marks lets Python insert a value inside braces. The :.2f displays two decimal places. Try changing lunch to 5.50. What does £0.00 mean here?"
   },
   {
-    "objectID": "python-after-50/index.html#course-roadmap",
-    "href": "python-after-50/index.html#course-roadmap",
-    "title": "Python After 50",
-    "section": "Course roadmap",
-    "text": "Course roadmap\nThe course is planned as six progressive stages, with one new lesson each week. This is a roadmap rather than a fixed release guarantee.\n\n\n\n\n\n\n\nStage\nTopics\n\n\n\n\n1 · Getting started\nColab, variables, numbers, text, decisions, lists and loops\n\n\n2 · Thinking like a programmer\nFunctions, dictionaries, breaking problems down, handling errors and working with files\n\n\n3 · Writing better programs\nClasses, objects, modules, testing, debugging and Git\n\n\n4 · Working with data\nNumPy, pandas, charts, statistics and practical data projects\n\n\n5 · Artificial intelligence\nMachine learning, gradient descent, PyTorch, neural networks and training\n\n\n6 · Advanced Python\nPerformance, multithreading, multiprocessing, asynchronous programming and a practical final project"
+    "objectID": "python-after-50/episode-03.html#when-the-split-isnt-exact",
+    "href": "python-after-50/episode-03.html#when-the-split-isnt-exact",
+    "title": "Episode 3 · Numbers and calculations",
+    "section": "4. When the split isn’t exact",
+    "text": "4. When the split isn’t exact\nThree people share a £10 taxi. Predict what happens if everyone pays £3.33.\nshare = 10 / 3\nprint(share)\nprint(f\"Displayed share: £{share:.2f}\")\nprint(333 * 3)\nThe display rounds the share. Three payments of 333 pence total 999 pence, leaving a penny unpaid. For exact penny amounts, work in whole pence.\nfare_pence = 1000\nriders = 3\nprint(fare_pence // riders)\nprint(fare_pence % riders)\nHere // gives the number of whole pennies per rider and % gives the remainder. Two riders pay 333p and one pays 334p. Check this by running print(333 + 333 + 334)."
   },
   {
-    "objectID": "python-after-50/index.html#how-we-will-learn",
-    "href": "python-after-50/index.html#how-we-will-learn",
-    "title": "Python After 50",
-    "section": "How we will learn",
-    "text": "How we will learn\nEvery episode has a worked example, a small exercise to try independently, an explanation of common mistakes, and an optional AI tutor prompt. Use Google Colab in your browser and take the course at your own pace. Examples will include everyday tasks such as household budgeting, travel planning, energy use and organising information.\nPredict → Write → Run → Explain. Before asking AI to fix or extend your program, try to predict what it will do. Then test the answer yourself.\nThe lessons are free to read and download. Videos will complement selected lessons when available; they are not required to complete the course."
+    "objectID": "python-after-50/episode-03.html#your-turn",
+    "href": "python-after-50/episode-03.html#your-turn",
+    "title": "Episode 3 · Numbers and calculations",
+    "section": "5. Your turn",
+    "text": "5. Your turn\nExercise A. Predict the two results on paper. Run the cell and explain why they differ.\nprint(20 - 4 * 3)\nprint((20 - 4) * 3)\nExercise B. Five walkers each buy a £7.80 return ticket. They share a £12 taxi and each buys a £3.25 coffee. Each has £15. Write a program that prints the group cost including coffees, the cost per walker and the money left per walker. Then change the group size to four and run it again. Which cost changes per person?\n# Write your solution here. Start with the five given values."
+  },
+  {
+    "objectID": "python-after-50/episode-03.html#worked-answers",
+    "href": "python-after-50/episode-03.html#worked-answers",
+    "title": "Episode 3 · Numbers and calculations",
+    "section": "6. Worked answers",
+    "text": "6. Worked answers\nA. The first expression gives 8 because four lots of three are subtracted from 20. The second gives 48 because the brackets leave 16 to multiply by three.\nB. Count tickets and coffees once per walker. Count the taxi once for the group.\nwalkers = 5\nreturn_ticket = 7.80\ntaxi = 12\ncoffee = 3.25\nallowance = 15\n\ntotal = walkers * (return_ticket + coffee) + taxi\nper_walker = total / walkers\nremaining = allowance - per_walker\nprint(f\"Group: £{total:.2f}\")\nprint(f\"Each: £{per_walker:.2f}\")\nprint(f\"Left each: £{remaining:.2f}\")\nFive walkers spend £67.25 in total, £13.45 each, leaving £1.55 each. Four spend £56.20 in total, £14.05 each, leaving £0.95 each. The taxi share rises from £2.40 to £3.00. That explains the 60p difference."
+  },
+  {
+    "objectID": "python-after-50/episode-03.html#if-something-goes-wrong",
+    "href": "python-after-50/episode-03.html#if-something-goes-wrong",
+    "title": "Episode 3 · Numbers and calculations",
+    "section": "7. If something goes wrong",
+    "text": "7. If something goes wrong\n\nNameError means Python cannot find a name. Check its spelling and run the cell that defines it.\nZeroDivisionError can occur when the group size is zero. Use at least one person.\nUnexpected total? Check whether you multiplied a shared expense by the number of people. Write prices as 7.80 without a pound sign or quotes."
+  },
+  {
+    "objectID": "python-after-50/episode-03.html#optional-ai-tutor",
+    "href": "python-after-50/episode-03.html#optional-ai-tutor",
+    "title": "Episode 3 · Numbers and calculations",
+    "section": "8. Optional AI tutor",
+    "text": "8. Optional AI tutor\n\nGive me one new problem involving a shared cost and an individual cost. Ask for my estimate first. Wait for my code, then give me one hint at a time. Let me explain my brackets before showing a solution."
+  },
+  {
+    "objectID": "python-after-50/episode-03.html#before-moving-on",
+    "href": "python-after-50/episode-03.html#before-moving-on",
+    "title": "Episode 3 · Numbers and calculations",
+    "section": "Before moving on",
+    "text": "Before moving on\nCan you explain why a smaller group can pay less overall while each person pays more? Can you show where the missing penny went in the taxi example?\nNext time we’ll work with text and build messages from the values in our programs.\n← Episode 2 · Course home"
   },
   {
     "objectID": "python-after-50/episode-02-assets/production.html",
@@ -1022,11 +987,137 @@
     "text": "9. Before moving on\nCan you explain, in your own words:\n\nWhy print(hobby) and print(\"hobby\") can produce different results?\nWhy 20 + 5 and \"20\" + \"5\" are different?\nWhat the equals sign does in Python?\nWhy changing a variable does not automatically recalculate an earlier result?\n\nIf you can answer these and complete Exercise B independently, you are ready for the next lesson.\nNext episode: Numbers and calculations — using arithmetic to solve everyday problems.\n← Episode 1 · Course home"
   },
   {
-    "objectID": "python-after-50/notebooks/episode-01.html",
-    "href": "python-after-50/notebooks/episode-01.html",
-    "title": "Craig Bower",
+    "objectID": "python-after-50/index.html",
+    "href": "python-after-50/index.html",
+    "title": "Python After 50",
     "section": "",
-    "text": "print(\"Hello World!\")\n\nHello World!\n\n\n\nprint(\"I am learning Python\")\n\nI am learning Python"
+    "text": "Free course · No prior experience needed\n\n\n\nWhether you are changing career, approaching retirement, returning to study or simply curious about technology, this course is for you. We will learn Python from scratch and gradually build towards data analysis, artificial intelligence and more advanced programming.\nNo expensive software. No assumed programming experience. No advanced mathematics required to get started.\nStart Episode 1 →"
+  },
+  {
+    "objectID": "python-after-50/index.html#learning-something-new-has-no-age-limit.",
+    "href": "python-after-50/index.html#learning-something-new-has-no-age-limit.",
+    "title": "Python After 50",
+    "section": "",
+    "text": "Whether you are changing career, approaching retirement, returning to study or simply curious about technology, this course is for you. We will learn Python from scratch and gradually build towards data analysis, artificial intelligence and more advanced programming.\nNo expensive software. No assumed programming experience. No advanced mathematics required to get started.\nStart Episode 1 →"
+  },
+  {
+    "objectID": "python-after-50/index.html#why-i-started-this-course",
+    "href": "python-after-50/index.html#why-i-started-this-course",
+    "title": "Python After 50",
+    "section": "Why I started this course",
+    "text": "Why I started this course\nI’m Craig Bower. Before working in artificial intelligence research, I served in signals intelligence in the Royal Corps of Signals, taught mathematics for ten years and completed a PhD working on the Large Hadron Collider at CERN.\n\n\n\n\n\nRoyal Corps of Signals\n\n\nMilitary service\nSignals intelligence in the Royal Corps of Signals.\n\n\n\n\n\nGraduation\n\n\nEducation\nFrom mathematics teaching to doctoral research.\n\n\n\n\n\nCERN\n\n\nScientific research\nWorking on the Large Hadron Collider at CERN.\n\n\nAt 50, I failed a coding task. It made me realise something: with artificial intelligence changing how we write computer programs, perhaps we need to change how we learn programming too.\nI want to help adults learn to use Python and AI with confidence, drawing on the experience they already have. We will use ChatGPT and Claude as learning partners, but understanding, testing and explaining our own code will always be the goal."
+  },
+  {
+    "objectID": "python-after-50/index.html#start-learning",
+    "href": "python-after-50/index.html#start-learning",
+    "title": "Python After 50",
+    "section": "Start learning",
+    "text": "Start learning\n\n\nEpisode 1 · Your first Python program\nSet up a free Google Colab notebook, write a line of Python and run it. Includes a notebook, independent exercise, worked answers and prompts for learning with AI.\nAvailable · Complete beginner\n\n\nEpisode 2 · Variables and values\nGive information a name, work with numbers and text, and build your first useful calculation: a day-out budget. Includes a runnable Colab notebook, worked answers and an AI tutor prompt.\nAvailable · Complete beginner\n\n\nEpisode 3 · Numbers and calculations\nUse arithmetic to solve everyday problems, work with decimal values and understand the order of operations.\nSplit a day-out bill, find a missing penny and try an independent exercise in Colab.\nAvailable · Complete beginner"
+  },
+  {
+    "objectID": "python-after-50/index.html#course-roadmap",
+    "href": "python-after-50/index.html#course-roadmap",
+    "title": "Python After 50",
+    "section": "Course roadmap",
+    "text": "Course roadmap\nThe course is planned as six progressive stages, with one new lesson each week. This is a roadmap rather than a fixed release guarantee.\n\n\n\n\n\n\n\nStage\nTopics\n\n\n\n\n1 · Getting started\nColab, variables, numbers, text, decisions, lists and loops\n\n\n2 · Thinking like a programmer\nFunctions, dictionaries, breaking problems down, handling errors and working with files\n\n\n3 · Writing better programs\nClasses, objects, modules, testing, debugging and Git\n\n\n4 · Working with data\nNumPy, pandas, charts, statistics and practical data projects\n\n\n5 · Artificial intelligence\nMachine learning, gradient descent, PyTorch, neural networks and training\n\n\n6 · Advanced Python\nPerformance, multithreading, multiprocessing, asynchronous programming and a practical final project"
+  },
+  {
+    "objectID": "python-after-50/index.html#how-we-will-learn",
+    "href": "python-after-50/index.html#how-we-will-learn",
+    "title": "Python After 50",
+    "section": "How we will learn",
+    "text": "How we will learn\nEvery episode has a worked example, a small exercise to try independently, an explanation of common mistakes, and an optional AI tutor prompt. Use Google Colab in your browser and take the course at your own pace. Examples will include everyday tasks such as household budgeting, travel planning, energy use and organising information.\nPredict → Write → Run → Explain. Before asking AI to fix or extend your program, try to predict what it will do. Then test the answer yourself.\nThe lessons are free to read and download. Videos will complement selected lessons when available; they are not required to complete the course."
+  },
+  {
+    "objectID": "python-after-50/notebooks/episode-02.html",
+    "href": "python-after-50/notebooks/episode-02.html",
+    "title": "Python After 50 · Episode 2",
+    "section": "",
+    "text": "Dr Craig Bower · Stage 1 · 25–35 minutes\nOpen a copy in your own Google Drive. Read each explanation, predict the output, run the cell, then explain it. Use the play button at the left of a cell. Work in order. No packages or installations required.\nCourse website"
+  },
+  {
+    "objectID": "python-after-50/notebooks/episode-02.html#variables-and-values",
+    "href": "python-after-50/notebooks/episode-02.html#variables-and-values",
+    "title": "Python After 50 · Episode 2",
+    "section": "",
+    "text": "Dr Craig Bower · Stage 1 · 25–35 minutes\nOpen a copy in your own Google Drive. Read each explanation, predict the output, run the cell, then explain it. Use the play button at the left of a cell. Work in order. No packages or installations required.\nCourse website"
+  },
+  {
+    "objectID": "python-after-50/notebooks/episode-02.html#recap",
+    "href": "python-after-50/notebooks/episode-02.html#recap",
+    "title": "Python After 50 · Episode 2",
+    "section": "1. Recap",
+    "text": "1. Recap\nIn Episode 1, we displayed a message.\n\nprint(\"Hello World!\")\n\nHello World!"
+  },
+  {
+    "objectID": "python-after-50/notebooks/episode-02.html#a-name-for-a-value",
+    "href": "python-after-50/notebooks/episode-02.html#a-name-for-a-value",
+    "title": "Python After 50 · Episode 2",
+    "section": "2. A name for a value",
+    "text": "2. A name for a value\nA variable is a name that refers to a value. = evaluates the right-hand side and assigns the value to the name. Predict both lines. Why are they different?\n\nhobby = \"gardening\"\nprint(hobby)\nprint(\"hobby\")\n\ngardening\nhobby\n\n\nChange the hobby and rerun. The quotes make \"hobby\" literal text."
+  },
+  {
+    "objectID": "python-after-50/notebooks/episode-02.html#types-of-values",
+    "href": "python-after-50/notebooks/episode-02.html#types-of-values",
+    "title": "Python After 50 · Episode 2",
+    "section": "3. Types of values",
+    "text": "3. Types of values\nint is a whole number, float is a decimal number, and str is text. type() tells us what kind of value we have.\n\ntrips = 3\ndistance = 2.5\ndestination = \"York\"\nprint(type(trips))\nprint(type(distance))\nprint(type(destination))\n\n&lt;class 'int'&gt;\n&lt;class 'float'&gt;\n&lt;class 'str'&gt;"
+  },
+  {
+    "objectID": "python-after-50/notebooks/episode-02.html#a-day-out",
+    "href": "python-after-50/notebooks/episode-02.html#a-day-out",
+    "title": "Python After 50 · Episode 2",
+    "section": "4. A day out",
+    "text": "4. A day out\nA £60 budget, £24 food, £12 travel. Predict the spent and remaining amounts. The comma in print() separates the label and value. We use whole pounds here.\n\nbudget = 60\nfood = 24\ntravel = 12\nspent = food + travel\nremaining = budget - spent\nprint(\"Spent (£):\", spent)\nprint(\"Remaining (£):\", remaining)\n\nSpent (£): 36\nRemaining (£): 24\n\n\nTry changing food to £30. Predict the new remaining amount (£18), rerun and explain. Restore the original amounts."
+  },
+  {
+    "objectID": "python-after-50/notebooks/episode-02.html#update-a-value",
+    "href": "python-after-50/notebooks/episode-02.html#update-a-value",
+    "title": "Python After 50 · Episode 2",
+    "section": "5. Update a value",
+    "text": "5. Update a value\nRead the old value, add £5, assign the new value. Recompute the remaining amount; Python does not automatically update earlier calculations.\n\nbudget = 60\nspent = 36\nspent = spent + 5\nremaining = budget - spent\nprint(spent)\nprint(remaining)\n\n41\n19"
+  },
+  {
+    "objectID": "python-after-50/notebooks/episode-02.html#numbers-versus-text",
+    "href": "python-after-50/notebooks/episode-02.html#numbers-versus-text",
+    "title": "Python After 50 · Episode 2",
+    "section": "6. Numbers versus text",
+    "text": "6. Numbers versus text\nPredict both outputs. Adding strings joins them; adding numbers performs arithmetic.\n\nprint(20 + 5)\nprint(\"20\" + \"5\")\n\n25\n205"
+  },
+  {
+    "objectID": "python-after-50/notebooks/episode-02.html#debugging",
+    "href": "python-after-50/notebooks/episode-02.html#debugging",
+    "title": "Python After 50 · Episode 2",
+    "section": "7. Debugging",
+    "text": "7. Debugging\nTry each incorrect example in its own new cell if you wish: print(holiday_budget) (NameError unless defined); print(\"20\" + 5) (TypeError); 2trips = 3 (SyntaxError); trip_count = 3 then print(Trip_count) (NameError). Fix the cause rather than deleting the line. These examples are not executed in the supplied notebook so Run all succeeds."
+  },
+  {
+    "objectID": "python-after-50/notebooks/episode-02.html#independent-practice",
+    "href": "python-after-50/notebooks/episode-02.html#independent-practice",
+    "title": "Python After 50 · Episode 2",
+    "section": "8. Independent practice",
+    "text": "8. Independent practice\nDo not scroll to the solutions yet. ### A — Remember information Assign your hobby to hobby and a whole number to sessions. Print both.\n\n# Write your solution to A here.\n\n\nB — Day out\nBudget £100; tickets £28; food £22. Calculate spent and remaining, then print the remaining amount.\n\n# Write your solution to B here.\n\n\n\nC — Change the plan\nStart with the same £100 budget, £28 tickets and £22 food. Spend another £15, update spent, recompute and print both spent and remaining.\n\n# Write your solution to C here.\n\n\n\nOptional challenge\nBudget £75; three tickets at £12 each. Use * to multiply and calculate the remaining amount.\n\n# Write your optional challenge here."
+  },
+  {
+    "objectID": "python-after-50/notebooks/episode-02.html#solutions",
+    "href": "python-after-50/notebooks/episode-02.html#solutions",
+    "title": "Python After 50 · Episode 2",
+    "section": "9. Solutions",
+    "text": "9. Solutions\nCompare with your own work only after attempting each exercise. There can be more than one correct solution. ### A\n\nhobby = \"walking\"\nsessions = 4\nprint(hobby)\nprint(sessions)\n\nwalking\n4\n\n\n\nB\n\nbudget = 100\ntickets = 28\nfood = 22\nspent = tickets + food\nremaining = budget - spent\nprint(\"Remaining (£):\", remaining)\n\nRemaining (£): 50\n\n\n\n\nC\n\nbudget = 100\ntickets = 28\nfood = 22\nspent = tickets + food\nspent = spent + 15\nremaining = budget - spent\nprint(\"Spent (£):\", spent)\nprint(\"Remaining (£):\", remaining)\n\nSpent (£): 65\nRemaining (£): 35\n\n\n\n\nChallenge\n\nbudget = 75\nprice_per_ticket = 12\nnumber_of_tickets = 3\nspent = price_per_ticket * number_of_tickets\nremaining = budget - spent\nprint(\"Spent (£):\", spent)\nprint(\"Remaining (£):\", remaining)\n\nSpent (£): 36\nRemaining (£): 39"
+  },
+  {
+    "objectID": "python-after-50/notebooks/episode-02.html#ai-as-a-tutor",
+    "href": "python-after-50/notebooks/episode-02.html#ai-as-a-tutor",
+    "title": "Python After 50 · Episode 2",
+    "section": "10. AI as a tutor",
+    "text": "10. AI as a tutor\nAfter attempting the exercises, paste this into ChatGPT or Claude. Never share personal or financial details.\n\nI have completed a beginner Python lesson on variables, assignment, integers, floats and strings. Ask me one question at a time. Start with predicting the output of a short example, then ask me to explain why. Do not give me the solution before I try. If I make a mistake, give me a hint. Finish by asking me to adapt a simple shopping or travel budget. Use only variables, print, type and basic arithmetic."
+  },
+  {
+    "objectID": "python-after-50/notebooks/episode-02.html#recap-1",
+    "href": "python-after-50/notebooks/episode-02.html#recap-1",
+    "title": "Python After 50 · Episode 2",
+    "section": "Recap",
+    "text": "Recap\nExplain assignment, the three types, updating a value and the difference between numbers and strings. Next: numbers and calculations."
   },
   {
     "objectID": "research.html",
