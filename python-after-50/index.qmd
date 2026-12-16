@@ -73,11 +73,13 @@ Give information a name, work with numbers and text, and build your first useful
 :::
 
 ::: {.project-card}
-### Episode 3 · Numbers and calculations
+### [Episode 3 · Numbers and calculations](episode-03.qmd)
 
 Use arithmetic to solve everyday problems, work with decimal values and understand the order of operations.
 
-<div class="status">Planned next lesson.</div>
+Split a day-out bill, find a missing penny and try an independent exercise in Colab.
+
+**Available · Complete beginner**
 :::
 :::
 

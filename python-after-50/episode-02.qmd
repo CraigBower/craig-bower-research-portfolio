@@ -302,6 +302,6 @@ Can you explain, in your own words:
 
 If you can answer these and complete Exercise B independently, you are ready for the next lesson.
 
-**Next episode:** Numbers and calculations — using arithmetic to solve everyday problems.
+**Next episode:** [Numbers and calculations](episode-03.qmd) — using arithmetic to solve everyday problems.
 
 [← Episode 1](episode-01.qmd) · [Course home](index.qmd)
