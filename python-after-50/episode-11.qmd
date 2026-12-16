@@ -1,0 +1,96 @@
+---
+title: "Episode 11 · Handling errors"
+subtitle: "Python After 50 — Stage 2"
+toc: true
+---
+
+[← Episode 10](episode-10.qmd) · [Course home](index.qmd) · [Episode 12 →](episode-12.qmd)
+
+**Stage 2 · Thinking like a programmer** · 20–30 minutes
+
+Keep valid readings and report the entries you could not use.
+
+[Open Episode 11 in Google Colab](https://colab.research.google.com/github/CraigBower/craig-bower-research-portfolio/blob/main/python-after-50/notebooks/episode-11.ipynb){.btn .btn-primary} · [Download notebook](https://raw.githubusercontent.com/CraigBower/craig-bower-research-portfolio/main/python-after-50/notebooks/episode-11.ipynb)
+
+## Predict
+
+A volunteer records distances as text. One entry says "unknown". Should that stop the whole report?
+
+Save a copy in Colab. Run the cells in order with **Shift + Enter**. Predict each result before running it.
+
+## First experiment
+
+float converts numeric text into a number. Text it cannot convert raises `ValueError`. Put the conversion in try and handle that specific exception in except.
+
+```python
+def read_distance(text):
+    try:
+        value = float(text)
+    except ValueError:
+        return None
+    if value < 0:
+        return None
+    return value
+
+print(read_distance("2.5"), read_distance("unknown"))
+```
+
+## How it works
+
+`None` signals a missing result. A negative distance converts successfully, so it needs a separate check. For this exercise assume ordinary finite numbers or simple text.
+
+```python
+valid = []
+rejected = []
+for entry in ["0", "bad", "-2", "3.5"]:
+    value = read_distance(entry)
+    if value is None:
+        rejected.append(entry)
+    else:
+        valid.append(value)
+print(valid, rejected)
+```
+
+Zero stays in the valid list. The rejected entries are bad and -2. Keeping the original text makes follow-up possible.
+
+## Your turn
+
+Read a whole number of seats from text using int. Accept 1 through 8 inclusive. Try "0", "1", "8", "9", "2.5" and an empty string.
+
+```python
+# Try your solution here before reading on.
+```
+
+## Worked answer
+
+```python
+def seats(text):
+    try:
+        number = int(text)
+    except ValueError:
+        return None
+    if 1 <= number <= 8:
+        return number
+    return None
+
+for entry in ["0", "1", "8", "9", "2.5", ""]:
+    print(entry, seats(entry))
+```
+
+Only 1 and 8 pass. int applied directly to the string "2.5" raises `ValueError`.
+
+## Common mistake
+
+A bare except can hide mistakes elsewhere in the program. Keep the try block small and name the exception.
+
+## Explain it in your own words
+
+How do the checks for invalid text and out-of-range numbers differ?
+
+**Optional AI tutor prompt**
+
+> I am learning handling errors. Ask me this question first. How do the checks for invalid text and out-of-range numbers differ? Wait for my answer, then give me a similar exercise with different values. Offer one hint at a time and let me write the code.
+
+---
+
+[← Episode 10](episode-10.qmd) · [Course home](index.qmd) · [Episode 12 →](episode-12.qmd)

@@ -1,0 +1,87 @@
+---
+title: "Episode 15 · Modules and imports"
+subtitle: "Python After 50 — Stage 3"
+toc: true
+---
+
+[← Episode 14](episode-14.qmd) · [Course home](index.qmd) · [Episode 16 →](episode-16.qmd)
+
+**Stage 3 · Writing better programs** · 20–30 minutes
+
+Put reusable calculations in a separate Python file.
+
+[Open Episode 15 in Google Colab](https://colab.research.google.com/github/CraigBower/craig-bower-research-portfolio/blob/main/python-after-50/notebooks/episode-15.ipynb){.btn .btn-primary} · [Download notebook](https://raw.githubusercontent.com/CraigBower/craig-bower-research-portfolio/main/python-after-50/notebooks/episode-15.ipynb)
+
+## Predict
+
+A journey calculator and a walking report both need the same conversion. How can you keep one definition?
+
+Save a copy in Colab. Run the cells in order with **Shift + Enter**. Predict each result before running it.
+
+## First experiment
+
+A module is a file containing Python code you can import. Start with the built-in math module. hypot computes the straight-line distance from two perpendicular distances.
+
+```python
+import math
+print(math.hypot(3, 4))
+```
+
+## How it works
+
+The result is 5.0. Now write your own module. We use a temporary folder and briefly put it on Python's search path. The triple quotes hold several lines of source code.
+
+```python
+import sys
+from pathlib import Path
+from tempfile import mkdtemp
+
+folder = Path(mkdtemp())
+source = """def miles(km):
+    return km / 1.609344
+"""
+(folder / "pa50_distance.py").write_text(source, encoding="utf-8")
+sys.path.insert(0, str(folder))
+import pa50_distance
+print(pa50_distance.miles(1.609344))
+sys.path.pop(0)
+```
+
+The result is 1 mile. Python looks for the module by name without the .py suffix. The last line removes the temporary search location. Colab may echo the path.
+
+## Your turn
+
+Write a second module called pa50_time with a function that converts minutes to hours. Import just that function and try 90 minutes.
+
+```python
+# Try your solution here before reading on.
+```
+
+## Worked answer
+
+```python
+code = "def hours(minutes):\n    return minutes / 60\n"
+(folder / "pa50_time.py").write_text(code, encoding="utf-8")
+sys.path.insert(0, str(folder))
+from pa50_time import hours
+print(hours(90))
+sys.path.pop(0)
+```
+
+You should see 1.5. The direct import lets you call hours by itself. A module prefix helps distinguish similar names.
+
+## Common mistake
+
+Python caches imported modules. After editing a module in Colab, restart the session and run the notebook from the top to load the new definition.
+
+## Explain it in your own words
+
+Which file must travel with a program that imports pa50_time?
+
+**Optional AI tutor prompt**
+
+> I am learning modules and imports. Ask me this question first. Which file must travel with a program that imports pa50_time? Wait for my answer, then give me a similar exercise with different values. Offer one hint at a time and let me write the code.
+
+---
+
+[← Episode 14](episode-14.qmd) · [Course home](index.qmd) · [Episode 16 →](episode-16.qmd)

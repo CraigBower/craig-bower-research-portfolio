@@ -1,0 +1,101 @@
+---
+title: "Episode 31 · Multiprocessing with a standalone script"
+subtitle: "Python After 50 — Stage 6"
+toc: true
+---
+
+[← Episode 30](episode-30.qmd) · [Course home](index.qmd) · [Episode 32 →](episode-32.qmd)
+
+**Stage 6 · Advanced Python** · 30–45 minutes
+
+Send independent calculations to separate Python processes.
+
+[Open Episode 31 in Google Colab](https://colab.research.google.com/github/CraigBower/craig-bower-research-portfolio/blob/main/python-after-50/notebooks/episode-31.ipynb){.btn .btn-primary} · [Download notebook](https://raw.githubusercontent.com/CraigBower/craig-bower-research-portfolio/main/python-after-50/notebooks/episode-31.ipynb)
+
+## Predict
+
+What changes when each worker has its own memory? We will calculate several sums of squares and compare with one process.
+
+Save a copy in Colab. Run the cells in order with **Shift + Enter**. Predict each result before running it.
+
+## First experiment
+
+Separate processes can run Python calculations in parallel. They need an importable worker function and a clear entry point. Write a standalone script from Colab so each worker can import its code. The guard at the bottom runs the main routine only in the original script.
+
+```python
+from pathlib import Path
+from tempfile import mkdtemp
+import subprocess
+import sys
+script = Path(mkdtemp()) / "squares.py"
+source = """from concurrent.futures import ProcessPoolExecutor
+from multiprocessing import get_context
+import sys
+
+def work(n):
+    return sum(i * i for i in range(n))
+
+def main():
+    jobs = [int(value) for value in sys.argv[1:]]
+    expected = [work(n) for n in jobs]
+    with ProcessPoolExecutor(max_workers=2, mp_context=get_context("spawn")) as pool:
+        results = list(pool.map(work, jobs))
+    assert results == expected
+    print(results)
+
+if __name__ == "__main__":
+    main()
+"""
+script.write_text(source, encoding="utf-8")
+print(script.name)
+```
+
+## How it works
+
+The triple-quoted text becomes a .py file. sys.argv holds the script name and its arguments. spawn starts a fresh interpreter. Each job receives one number and returns one total.
+
+```python
+def run_jobs(*sizes):
+    args = [sys.executable, str(script)] + [str(n) for n in sizes]
+    result = subprocess.run(args, capture_output=True, text=True, timeout=60)
+    if result.returncode != 0:
+        raise RuntimeError(result.stderr)
+    print(result.stdout.strip())
+
+run_jobs(3, 4, 5)
+```
+
+Expect [5, 14, 30]. The first value is zero squared plus one squared plus two squared. Process startup and copying data can cost more than these tiny calculations.
+
+## Your turn
+
+Predict the outputs for sizes 0, 1 and 10. Then run larger jobs. Explain what the assertion inside the script checks.
+
+```python
+# Try your solution here before reading on.
+```
+
+## Worked answer
+
+```python
+run_jobs(0, 1, 10)
+run_jobs(10000, 20000)
+```
+
+The first list is [0, 0, 285]. The second totals are 333283335000 and 2666466670000. Both methods must agree. The script runs both methods so its total runtime is not a speed comparison.
+
+## Common mistake
+
+Starting the pool at the top level can make workers start more workers on import. Keep the main guard in the script.
+
+## Explain it in your own words
+
+Why might passing a single size be cheaper than sending a list of every integer?
+
+**Optional AI tutor prompt**
+
+> I am learning multiprocessing with a standalone script. Ask me this question first. Why might passing a single size be cheaper than sending a list of every integer? Wait for my answer, then give me a similar exercise with different values. Offer one hint at a time and let me write the code.
+
+---
+
+[← Episode 30](episode-30.qmd) · [Course home](index.qmd) · [Episode 32 →](episode-32.qmd)

@@ -1,0 +1,91 @@
+---
+title: "Episode 23 · Data project · A community café"
+subtitle: "Python After 50 — Stage 4"
+toc: true
+---
+
+[← Episode 22](episode-22.qmd) · [Course home](index.qmd) · [Episode 24 →](episode-24.qmd)
+
+**Stage 4 · Working with data** · 30–45 minutes
+
+Clean a small sales diary and write a defensible finding.
+
+[Open Episode 23 in Google Colab](https://colab.research.google.com/github/CraigBower/craig-bower-research-portfolio/blob/main/python-after-50/notebooks/episode-23.ipynb){.btn .btn-primary} · [Download notebook](https://raw.githubusercontent.com/CraigBower/craig-bower-research-portfolio/main/python-after-50/notebooks/episode-23.ipynb)
+
+## Predict
+
+The café wants to know which weekday sold more drinks. What if one count is missing?
+
+Save a copy in Colab. Run the cells in order with **Shift + Enter**. Predict each result before running it.
+
+## First experiment
+
+This invented CSV has one row per session. A CSV separates fields with commas. StringIO lets pandas read the example as if it were a file. Inspect the missing entries before calculating anything.
+
+```python
+from io import StringIO
+import pandas as pd
+import matplotlib.pyplot as plt
+csv = """day,session,cups
+Mon,AM,12
+Mon,PM,18
+Tue,AM,21
+Tue,PM,
+Wed,AM,15
+Wed,PM,19
+"""
+sales = pd.read_csv(StringIO(csv))
+print(sales)
+print(sales.isna().sum())
+```
+
+## How it works
+
+Tuesday afternoon is missing. Count recorded sessions alongside each sum. A group with only one observation cannot be compared fairly with a full day here.
+
+```python
+daily = sales.groupby("day")["cups"].agg(["count", "sum"])
+complete = daily.loc[daily["count"] == 2, "sum"]
+print(daily)
+print(complete)
+```
+
+Monday sold 30 cups and Wednesday 34. Tuesday recorded 21 in the morning and has an unknown total. This check assumes each day has one row per session and no duplicates.
+
+## Your turn
+
+Compare mornings only across all three days. Plot the counts and write one sentence about what can be concluded. Check for duplicate day and session pairs first.
+
+```python
+# Try your solution here before reading on.
+```
+
+## Worked answer
+
+```python
+assert not sales.duplicated(["day", "session"]).any()
+morning = sales.loc[sales["session"] == "AM"]
+ax = morning.plot.bar(x="day", y="cups", legend=False, rot=0, color="#176357")
+ax.set(xlabel="Day", ylabel="Cups", title="Morning sales only")
+plt.tight_layout()
+plt.show()
+print(morning[["day", "cups"]])
+```
+
+Tuesday had the most morning sales at 21 cups. Wednesday led the two complete days. We cannot rank all three full days. Keep these two findings separate in your report.
+
+## Common mistake
+
+Filling a missing entry with zero assumes the café sold nothing. Record that assumption only if you have evidence.
+
+## Explain it in your own words
+
+How many cups would Tuesday afternoon need to beat Wednesday's total?
+
+**Optional AI tutor prompt**
+
+> I am learning data project · a community café. Ask me this question first. How many cups would Tuesday afternoon need to beat Wednesday's total? Wait for my answer, then give me a similar exercise with different values. Offer one hint at a time and let me write the code.
+
+---
+
+[← Episode 22](episode-22.qmd) · [Course home](index.qmd) · [Episode 24 →](episode-24.qmd)

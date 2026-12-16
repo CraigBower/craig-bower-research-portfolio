@@ -1,0 +1,84 @@
+---
+title: "Episode 14 · Objects and shared references"
+subtitle: "Python After 50 — Stage 3"
+toc: true
+---
+
+[← Episode 13](episode-13.qmd) · [Course home](index.qmd) · [Episode 15 →](episode-15.qmd)
+
+**Stage 3 · Writing better programs** · 20–30 minutes
+
+Tell the difference between a second object and a second name.
+
+[Open Episode 14 in Google Colab](https://colab.research.google.com/github/CraigBower/craig-bower-research-portfolio/blob/main/python-after-50/notebooks/episode-14.ipynb){.btn .btn-primary} · [Download notebook](https://raw.githubusercontent.com/CraigBower/craig-bower-research-portfolio/main/python-after-50/notebooks/episode-14.ipynb)
+
+## Predict
+
+Two walkers want independent logs. Would copying the name of a log create a second one?
+
+Save a copy in Colab. Run the cells in order with **Shift + Enter**. Predict each result before running it.
+
+## First experiment
+
+Calling a class creates an instance. Assigning that instance to another variable gives you another way to reach the same object. The is operator checks identity.
+
+```python
+class Walker:
+    def __init__(self, name):
+        self.name = name
+        self.walks = []
+
+pat = Walker("Pat")
+alias = pat
+sam = Walker("Sam")
+print(alias is pat, sam is pat)
+```
+
+## How it works
+
+The answers are `True` and `False`. Predict which lists will change when you append a walk through the alias.
+
+```python
+alias.walks.append(4)
+print(pat.walks, sam.walks)
+group = [pat, sam]
+for member in group:
+    print(member.name, sum(member.walks))
+```
+
+Pat has 4 km. Sam has none. Each call to the constructor created a fresh list. Both names for Pat still lead to one list.
+
+## Your turn
+
+Create a new walker called Jo. Copy Pat's current distances with .`copy()` and add a 2 km walk for Jo only. Print both histories.
+
+```python
+# Try your solution here before reading on.
+```
+
+## Worked answer
+
+```python
+jo = Walker("Jo")
+jo.walks = pat.walks.copy()
+jo.walks.append(2)
+print(pat.walks, jo.walks)
+```
+
+Pat keeps [4] while Jo has [4, 2]. A shallow copy is enough here because each entry is a number.
+
+## Common mistake
+
+Putting one mutable list directly on the class can cause all instances to share it. Create it inside `__init__` for independent histories.
+
+## Explain it in your own words
+
+What would change if you removed .copy()?
+
+**Optional AI tutor prompt**
+
+> I am learning objects and shared references. Ask me this question first. What would change if you removed .copy()? Wait for my answer, then give me a similar exercise with different values. Offer one hint at a time and let me write the code.
+
+---
+
+[← Episode 13](episode-13.qmd) · [Course home](index.qmd) · [Episode 15 →](episode-15.qmd)

@@ -53,39 +53,9 @@ At 50, I failed a coding task. It made me realise something: with artificial int
 
 I want to help adults learn to use Python and AI with confidence, drawing on the experience they already have. We will use ChatGPT and Claude as learning partners, but understanding, testing and explaining our own code will always be the goal.
 
-## Start learning
-
-::: {.project-grid}
-::: {.project-card}
-### [Episode 1 · Your first Python program](episode-01.qmd)
-
-Set up a free Google Colab notebook, write a line of Python and run it. Includes a notebook, independent exercise, worked answers and prompts for learning with AI.
-
-**Available · Complete beginner**
-:::
-
-::: {.project-card}
-### [Episode 2 · Variables and values](episode-02.qmd)
-
-Give information a name, work with numbers and text, and build your first useful calculation: a day-out budget. Includes a runnable Colab notebook, worked answers and an AI tutor prompt.
-
-**Available · Complete beginner**
-:::
-
-::: {.project-card}
-### [Episode 3 · Numbers and calculations](episode-03.qmd)
-
-Use arithmetic to solve everyday problems, work with decimal values and understand the order of operations.
-
-Split a day-out bill, find a missing penny and try an independent exercise in Colab.
-
-**Available · Complete beginner**
-:::
-:::
-
 ## Course roadmap
 
-The course is planned as six progressive stages, with one new lesson each week. This is a roadmap rather than a fixed release guarantee.
+Work through the 33 episodes at your own pace. At one episode a week, the course takes 33 weeks. Each stage builds on the earlier ones.
 
 | Stage | Topics |
 |---|---|
@@ -96,6 +66,59 @@ The course is planned as six progressive stages, with one new lesson each week. 
 | 5 · Artificial intelligence | Machine learning, gradient descent, PyTorch, neural networks and training |
 | 6 · Advanced Python | Performance, multithreading, multiprocessing, asynchronous programming and a practical final project |
 
+## Episode guide
+
+### Stage 1 · Getting started
+
+- **[01 · Your first Python program](episode-01.qmd)** — Run your first instruction in Google Colab.
+- **[02 · Variables and values](episode-02.qmd)** — Use named values to build a day-out budget.
+- **[03 · Numbers and calculations](episode-03.qmd)** — Split a day-out bill and check the result.
+- **[04 · Working with text](episode-04.qmd)** — Turn a name and a number into a personalised message.
+- **[05 · Decisions with if, elif and else](episode-05.qmd)** — Choose a delivery charge at a price boundary.
+- **[06 · Lists and positions](episode-06.qmd)** — Keep a week's readings in order and correct one entry.
+- **[07 · Loops and running totals](episode-07.qmd)** — Count days above a goal and track a running total.
+
+### Stage 2 · Thinking like a programmer
+
+- **[08 · Functions and return values](episode-08.qmd)** — Write a reusable fare calculator.
+- **[09 · Dictionaries and named values](episode-09.qmd)** — Look up prices by name and build a bill.
+- **[10 · Breaking a problem into steps](episode-10.qmd)** — Separate a calculation from the way you present it.
+- **[11 · Handling errors](episode-11.qmd)** — Keep valid readings and report the entries you could not use.
+- **[12 · Working with files](episode-12.qmd)** — Save a small walking log and read it back.
+
+### Stage 3 · Writing better programs
+
+- **[13 · Classes and methods](episode-13.qmd)** — Define a walking log that remembers its own entries.
+- **[14 · Objects and shared references](episode-14.qmd)** — Tell the difference between a second object and a second name.
+- **[15 · Modules and imports](episode-15.qmd)** — Put reusable calculations in a separate Python file.
+- **[16 · Testing with assertions](episode-16.qmd)** — Turn a written rule into repeatable checks.
+- **[17 · Debugging a running total](episode-17.qmd)** — Find the first point where a program goes wrong.
+- **[18 · Git and local version history](episode-18.qmd)** — Save two versions of a Python file and inspect the change.
+
+### Stage 4 · Working with data
+
+- **[19 · NumPy arrays](episode-19.qmd)** — Convert a whole series of readings in one calculation.
+- **[20 · Tables with pandas](episode-20.qmd)** — Filter journey records and compare groups.
+- **[21 · Charts that answer a question](episode-21.qmd)** — Choose a line chart or bar chart and label it clearly.
+- **[22 · Statistics and unusual values](episode-22.qmd)** — Compare the mean, median and spread of a small sample.
+- **[23 · Data project · A community café](episode-23.qmd)** — Clean a small sales diary and write a defensible finding.
+
+### Stage 5 · Artificial intelligence
+
+- **[24 · Machine learning and a baseline](episode-24.qmd)** — Predict an unseen value and measure the error.
+- **[25 · Gradient descent by hand](episode-25.qmd)** — Improve a prediction one small step at a time.
+- **[26 · PyTorch tensors and automatic gradients](episode-26.qmd)** — Check a hand calculation against PyTorch.
+- **[27 · Inside a neural network](episode-27.qmd)** — Trace one prediction through two hidden units.
+- **[28 · Training and evaluating a network](episode-28.qmd)** — Learn a curved relationship and compare it with a simple baseline.
+
+### Stage 6 · Advanced Python
+
+- **[29 · Measuring performance](episode-29.qmd)** — Compare two implementations without changing the answer.
+- **[30 · Multithreading and waiting](episode-30.qmd)** — Overlap independent waits and preserve the order of results.
+- **[31 · Multiprocessing with a standalone script](episode-31.qmd)** — Send independent calculations to separate Python processes.
+- **[32 · Asynchronous programming](episode-32.qmd)** — Schedule several waits on a single event loop.
+- **[33 · Final project · Planning a café shift](episode-33.qmd)** — Build a reproducible forecast, test it and write a short recommendation.
+
 ## How we will learn
 
 Every episode has a worked example, a small exercise to try independently, an explanation of common mistakes, and an optional AI tutor prompt. Use Google Colab in your browser and take the course at your own pace. Examples will include everyday tasks such as household budgeting, travel planning, energy use and organising information.
@@ -103,3 +126,4 @@ Every episode has a worked example, a small exercise to try independently, an ex
 **Predict → Write → Run → Explain.** Before asking AI to fix or extend your program, try to predict what it will do. Then test the answer yourself.
 
 The lessons are free to read and download. Videos will complement selected lessons when available; they are not required to complete the course.
+

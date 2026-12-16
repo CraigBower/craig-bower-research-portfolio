@@ -1,0 +1,79 @@
+---
+title: "Episode 20 · Tables with pandas"
+subtitle: "Python After 50 — Stage 4"
+toc: true
+---
+
+[← Episode 19](episode-19.qmd) · [Course home](index.qmd) · [Episode 21 →](episode-21.qmd)
+
+**Stage 4 · Working with data** · 30–45 minutes
+
+Filter journey records and compare groups.
+
+[Open Episode 20 in Google Colab](https://colab.research.google.com/github/CraigBower/craig-bower-research-portfolio/blob/main/python-after-50/notebooks/episode-20.ipynb){.btn .btn-primary} · [Download notebook](https://raw.githubusercontent.com/CraigBower/craig-bower-research-portfolio/main/python-after-50/notebooks/episode-20.ipynb)
+
+## Predict
+
+Which type of transport has the shortest average journey in a small travel diary?
+
+Save a copy in Colab. Run the cells in order with **Shift + Enter**. Predict each result before running it.
+
+## First experiment
+
+A pandas DataFrame is a table. A dictionary supplies the column names and each list supplies the rows. Each row here describes one journey.
+
+```python
+import pandas as pd
+trips = pd.DataFrame({
+    "mode": ["bus", "walk", "bus", "walk"],
+    "minutes": [20, 12, 30, 18]
+})
+print(trips)
+print(trips.loc[trips["minutes"] >= 20, "mode"])
+```
+
+## How it works
+
+The two journeys of at least 20 minutes are bus trips. loc selects rows then columns. groupby splits the rows into groups before a calculation.
+
+```python
+means = trips.groupby("mode")["minutes"].mean()
+print(means)
+print(means.loc["bus"] - means.loc["walk"])
+```
+
+The bus average is 25 minutes and the walking average is 15. These journeys may have different destinations, so the difference tells us little about which mode is faster on the same route.
+
+## Your turn
+
+Add a column called hours, then calculate total hours per mode. Which mode accounts for more time?
+
+```python
+# Try your solution here before reading on.
+```
+
+## Worked answer
+
+```python
+trips["hours"] = trips["minutes"] / 60
+totals = trips.groupby("mode")["hours"].sum()
+print(totals.round(2))
+```
+
+Bus journeys take about 0.83 hours in total and walking takes 0.50 hours. Round after adding to limit rounding error.
+
+## Common mistake
+
+Column names are case sensitive. Print trips.columns if a lookup fails.
+
+## Explain it in your own words
+
+What question does the sum answer that the mean cannot?
+
+**Optional AI tutor prompt**
+
+> I am learning tables with pandas. Ask me this question first. What question does the sum answer that the mean cannot? Wait for my answer, then give me a similar exercise with different values. Offer one hint at a time and let me write the code.
+
+---
+
+[← Episode 19](episode-19.qmd) · [Course home](index.qmd) · [Episode 21 →](episode-21.qmd)

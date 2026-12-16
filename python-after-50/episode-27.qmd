@@ -1,0 +1,84 @@
+---
+title: "Episode 27 · Inside a neural network"
+subtitle: "Python After 50 — Stage 5"
+toc: true
+---
+
+[← Episode 26](episode-26.qmd) · [Course home](index.qmd) · [Episode 28 →](episode-28.qmd)
+
+**Stage 5 · Artificial intelligence** · 30–45 minutes
+
+Trace one prediction through two hidden units.
+
+[Open Episode 27 in Google Colab](https://colab.research.google.com/github/CraigBower/craig-bower-research-portfolio/blob/main/python-after-50/notebooks/episode-27.ipynb){.btn .btn-primary} · [Download notebook](https://raw.githubusercontent.com/CraigBower/craig-bower-research-portfolio/main/python-after-50/notebooks/episode-27.ipynb)
+
+## Predict
+
+Can a single straight line produce a high output at both ends and a low one in the middle? Try the inputs -2, 0 and 2 with desired outputs 2, 0 and 2.
+
+Save a copy in Colab. Run the cells in order with **Shift + Enter**. Predict each result before running it.
+
+## First experiment
+
+A linear layer multiplies inputs by weights and can add a bias. ReLU keeps positive values and replaces negative ones with zero. Give two hidden units opposite weights so they respond to opposite signs.
+
+```python
+import torch
+from torch import nn
+x = torch.tensor([[-2.], [0.], [2.]])
+hidden = nn.Linear(1, 2, bias=False)
+with torch.no_grad():
+    hidden.weight.copy_(torch.tensor([[1.], [-1.]]))
+print(hidden(x))
+print(torch.relu(hidden(x)))
+```
+
+## How it works
+
+Each row is one example. ReLU changes the first row from [-2, 2] to [0, 2]. A final layer adds the two columns. Sequential passes the output of each layer to the next.
+
+```python
+output = nn.Linear(2, 1, bias=False)
+with torch.no_grad():
+    output.weight.fill_(1.)
+model = nn.Sequential(hidden, nn.ReLU(), output)
+with torch.no_grad():
+    print(model(x))
+```
+
+The network computes absolute value. Its weights were chosen by hand. The change of direction at zero comes from ReLU between the layers.
+
+## Your turn
+
+Predict the outputs for -3.5 and 1.5. Compare the network with a version where you leave out ReLU.
+
+```python
+# Try your solution here before reading on.
+```
+
+## Worked answer
+
+```python
+probe = torch.tensor([[-3.5], [1.5]])
+with torch.no_grad():
+    print(model(probe))
+    print(output(hidden(probe)))
+```
+
+The network gives 3.5 and 1.5. Without ReLU the opposite values cancel, giving zero twice.
+
+## Common mistake
+
+A batch of three single-feature examples has shape (3, 1). A flat row of three numbers can be interpreted as three features instead.
+
+## Explain it in your own words
+
+Why can combining two straight-line layers without an activation still give a straight line?
+
+**Optional AI tutor prompt**
+
+> I am learning inside a neural network. Ask me this question first. Why can combining two straight-line layers without an activation still give a straight line? Wait for my answer, then give me a similar exercise with different values. Offer one hint at a time and let me write the code.
+
+---
+
+[← Episode 26](episode-26.qmd) · [Course home](index.qmd) · [Episode 28 →](episode-28.qmd)

@@ -1,0 +1,87 @@
+---
+title: "Episode 7 · Loops and running totals"
+subtitle: "Python After 50 — Stage 1"
+toc: true
+---
+
+[← Episode 6](episode-06.qmd) · [Course home](index.qmd) · [Episode 8 →](episode-08.qmd)
+
+**Stage 1 · Getting started** · 20–30 minutes
+
+Count days above a goal and track a running total.
+
+[Open Episode 7 in Google Colab](https://colab.research.google.com/github/CraigBower/craig-bower-research-portfolio/blob/main/python-after-50/notebooks/episode-07.ipynb){.btn .btn-primary} · [Download notebook](https://raw.githubusercontent.com/CraigBower/craig-bower-research-portfolio/main/python-after-50/notebooks/episode-07.ipynb)
+
+## Predict
+
+How many days reached 5000 steps? Decide by eye before asking Python.
+
+Save a copy in Colab. Run the cells in order with **Shift + Enter**. Predict each result before running it.
+
+## First experiment
+
+A for loop takes each item in turn. Initialise a counter once before the loop. Indent everything you want to repeat.
+
+```python
+steps = [4800, 5000, 6100, 3000]
+hits = 0
+for count in steps:
+    if count >= 5000:
+        hits = hits + 1
+    print(count, hits)
+print(f"Days on target: {hits}")
+```
+
+## How it works
+
+The counter goes 0, 1, 2, 2. A while loop is useful when a condition determines when to stop. How many £7 deposits do you need to reach at least £30?
+
+```python
+saved = 0
+weeks = 0
+while saved < 30:
+    saved = saved + 7
+    weeks = weeks + 1
+print(weeks, saved)
+```
+
+Four deposits give £28, so the loop runs five times and stops at £35. The balance must move towards the stopping condition.
+
+## Your turn
+
+For journey times of 18, 25, 20 and 32 minutes, calculate the total and count journeys strictly longer than 20 minutes. Use one loop.
+
+```python
+# Try your solution here before reading on.
+```
+
+## Worked answer
+
+```python
+minutes = [18, 25, 20, 32]
+total = 0
+long_trips = 0
+for trip in minutes:
+    total += trip
+    if trip > 20:
+        long_trips += 1
+print(total, long_trips)
+```
+
+Expect 95 minutes and two journeys. The shorthand total += trip means total = total + trip. Try an empty list and check both counters stay zero.
+
+## Common mistake
+
+Resetting the counter inside the loop loses the previous result. If a while loop never stops, press the square stop button in Colab.
+
+## Explain it in your own words
+
+Why is the final print outside the loop?
+
+**Optional AI tutor prompt**
+
+> I am learning loops and running totals. Ask me this question first. Why is the final print outside the loop? Wait for my answer, then give me a similar exercise with different values. Offer one hint at a time and let me write the code.
+
+---
+
+[← Episode 6](episode-06.qmd) · [Course home](index.qmd) · [Episode 8 →](episode-08.qmd)

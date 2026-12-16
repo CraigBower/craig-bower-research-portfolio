@@ -1,0 +1,80 @@
+---
+title: "Episode 19 · NumPy arrays"
+subtitle: "Python After 50 — Stage 4"
+toc: true
+---
+
+[← Episode 18](episode-18.qmd) · [Course home](index.qmd) · [Episode 20 →](episode-20.qmd)
+
+**Stage 4 · Working with data** · 30–45 minutes
+
+Convert a whole series of readings in one calculation.
+
+[Open Episode 19 in Google Colab](https://colab.research.google.com/github/CraigBower/craig-bower-research-portfolio/blob/main/python-after-50/notebooks/episode-19.ipynb){.btn .btn-primary} · [Download notebook](https://raw.githubusercontent.com/CraigBower/craig-bower-research-portfolio/main/python-after-50/notebooks/episode-19.ipynb)
+
+## Predict
+
+Four trips are recorded in metres. What does multiplying a Python list by two do?
+
+Save a copy in Colab. Run the cells in order with **Shift + Enter**. Predict each result before running it.
+
+## First experiment
+
+NumPy is a library for numerical arrays. An array groups values of a common type and applies arithmetic to each element. The short name np is a widely used convention.
+
+```python
+import numpy as np
+metres = [500, 1200, 800, 1500]
+data = np.array(metres)
+print(metres * 2)
+print(data * 2)
+print(data.shape)
+```
+
+## How it works
+
+The list repeats, the array doubles each distance and the shape (4,) means four entries along one axis. Divide all four by 1000 and make a mask, a set of `True` or `False` choices.
+
+```python
+km = data / 1000
+mask = km >= 1
+print(km)
+print(mask)
+print(km[mask])
+```
+
+Only 1.2 and 1.5 km pass the test. The mask selects entries in their original order.
+
+## Your turn
+
+Convert 15, 30, 45 and 90 minutes to hours. Select journeys lasting at least half an hour and sum their durations.
+
+```python
+# Try your solution here before reading on.
+```
+
+## Worked answer
+
+```python
+hours = np.array([15, 30, 45, 90]) / 60
+selected = hours[hours >= 0.5]
+print(selected, selected.sum())
+```
+
+The selected values are 0.5, 0.75 and 1.5 hours. Their sum is 2.75 hours, or 2 hours 45 minutes.
+
+## Common mistake
+
+An ordinary list cannot be divided by 60. Convert to an array before doing element-by-element arithmetic.
+
+## Explain it in your own words
+
+Which comparison would exclude exactly 30 minutes?
+
+**Optional AI tutor prompt**
+
+> I am learning numpy arrays. Ask me this question first. Which comparison would exclude exactly 30 minutes? Wait for my answer, then give me a similar exercise with different values. Offer one hint at a time and let me write the code.
+
+---
+
+[← Episode 18](episode-18.qmd) · [Course home](index.qmd) · [Episode 20 →](episode-20.qmd)

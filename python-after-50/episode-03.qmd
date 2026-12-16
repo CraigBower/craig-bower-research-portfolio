@@ -4,152 +4,77 @@ subtitle: "Python After 50 — Stage 1"
 toc: true
 ---
 
-[← Episode 2](episode-02.qmd) · [Course home](index.qmd)
+[← Episode 2](episode-02.qmd) · [Course home](index.qmd) · [Episode 4 →](episode-04.qmd)
 
-**Time:** 25–35 minutes · **Prerequisites:** [Episode 2](episode-02.qmd) (variables and values).
+**Stage 1 · Getting started** · 20–30 minutes
 
-::: {.callout-note}
-## Today's goal
-Calculate a fair share of a day out, check the answer and account for every penny.
-:::
+Split a day-out bill and check the result.
 
-[Open Episode 3 in Google Colab](https://colab.research.google.com/github/CraigBower/craig-bower-research-portfolio/blob/main/python-after-50/notebooks/episode-03.ipynb){.btn .btn-primary}
+[Open Episode 3 in Google Colab](https://colab.research.google.com/github/CraigBower/craig-bower-research-portfolio/blob/main/python-after-50/notebooks/episode-03.ipynb){.btn .btn-primary} · [Download notebook](https://raw.githubusercontent.com/CraigBower/craig-bower-research-portfolio/main/python-after-50/notebooks/episode-03.ipynb)
 
-[Download the notebook from GitHub](https://raw.githubusercontent.com/CraigBower/craig-bower-research-portfolio/main/python-after-50/notebooks/episode-03.ipynb) (save a copy in Colab or download the file, then upload it).
+## Predict
 
-## 1. Who pays for the parking?
+Four friends buy tickets at £12.50 each. Parking costs £6 for the car. Estimate one person's share. Should it be closer to £14 or £19?
 
-Four friends are going to an exhibition. Tickets cost £12.50 each. Parking costs £6 for the whole car. How much should each friend pay?
+Save a copy in Colab. Run the cells in order with **Shift + Enter**. Predict each result before running it.
 
-Before touching the keyboard, make an estimate. Each person pays for one ticket and a share of the parking. Should the answer be closer to £14 or £19?
+## First experiment
 
-In Colab, save a copy in Drive. Run each code cell with **Shift + Enter**. Pause before each one and predict what it will print.
+An integer (int) represents a whole number. A float represents a number with a decimal point and can be approximate. Python uses * to multiply and / to divide.
 
 ```python
 people = 4
 ticket = 12.50
 parking = 6
-tickets_total = people * ticket
-group_total = tickets_total + parking
-print(tickets_total)
-print(group_total)
+tickets = people * ticket
+print(tickets)
+print(tickets + parking / people)
 ```
 
-You should see `50.0` and `56.0`. Python uses `*` for multiplication. We multiply the ticket price by four and add parking once. Python displays £12.50 as `12.5` because the last zero doesn't change the value.
+## How it works
+
+The tickets cost £50. The second line of output is 51.5 because division happens before addition. It charges one person for all four tickets and a quarter of the parking. Put brackets around the amount you want to share.
 
 ```python
-each = group_total / people
+each = (tickets + parking) / people
 print(each)
 print(each * people)
+print(20 - each)
 ```
 
-The slash means division. Each friend pays £14. Multiplying back gives £56, so the four payments cover the bill.
+The share is £14, the check gives £56 and £6 remains from £20. Python displays 14.0 even though the answer is a whole number. Try three people and rerun both cells.
 
-## 2. Spot the expensive mistake
+## Your turn
 
-Both lines run. Only one shares the whole bill. Which one?
+Five walkers each buy a £7.80 ticket and a £3.25 coffee. They share a £12 taxi. Find the total, individual cost and change from £15. Work in pence to keep the amounts exact.
 
 ```python
-print(tickets_total + parking / people)
-print((tickets_total + parking) / people)
+# Try your solution here before reading on.
 ```
 
-The first line gives `51.5`. Python divides £6 by four first, then adds the entire £50 ticket bill. The second gives `14.0` because the brackets tell Python to add first.
-
-Multiplication and division come before addition and subtraction. Within either pair, work from left to right. Use brackets to show what belongs together.
-
-**Try it.** Change `people` to 3 in the first cell. Run all three cells again. The group pays £43.50 and each person pays £14.50. Why did the individual price go up? The same £6 is now shared by fewer people.
-
-## 3. Can we afford lunch?
-
-Each friend has £20 for the day. A sandwich costs £4.75. Keep three friends for this calculation.
-
-```python
-people = 3
-each = (people * ticket + parking) / people
-budget = 20
-lunch = 4.75
-left = budget - each - lunch
-print(left)
-print(f"Money left per person: £{left:.2f}")
-```
-
-The answer is £0.75. The `f` before the quotation marks lets Python insert a value inside braces. The `:.2f` displays two decimal places. Try changing lunch to `5.50`. What does £0.00 mean here?
-
-## 4. When the split isn't exact
-
-Three people share a £10 taxi. Predict what happens if everyone pays £3.33.
-
-```python
-share = 10 / 3
-print(share)
-print(f"Displayed share: £{share:.2f}")
-print(333 * 3)
-```
-
-The display rounds the share. Three payments of 333 pence total 999 pence, leaving a penny unpaid. For exact penny amounts, work in whole pence.
-
-```python
-fare_pence = 1000
-riders = 3
-print(fare_pence // riders)
-print(fare_pence % riders)
-```
-
-Here `//` gives the number of whole pennies per rider and `%` gives the remainder. Two riders pay 333p and one pays 334p. Check this by running `print(333 + 333 + 334)`.
-
-## 5. Your turn
-
-**Exercise A.** Predict the two results on paper. Run the cell and explain why they differ.
-
-```python
-print(20 - 4 * 3)
-print((20 - 4) * 3)
-```
-
-**Exercise B.** Five walkers each buy a £7.80 return ticket. They share a £12 taxi and each buys a £3.25 coffee. Each has £15. Write a program that prints the group cost including coffees, the cost per walker and the money left per walker. Then change the group size to four and run it again. Which cost changes per person?
-
-```python
-# Write your solution here. Start with the five given values.
-```
-
-## 6. Worked answers
-
-**A.** The first expression gives 8 because four lots of three are subtracted from 20. The second gives 48 because the brackets leave 16 to multiply by three.
-
-**B.** Count tickets and coffees once per walker. Count the taxi once for the group.
+## Worked answer
 
 ```python
 walkers = 5
-return_ticket = 7.80
-taxi = 12
-coffee = 3.25
-allowance = 15
-
-total = walkers * (return_ticket + coffee) + taxi
-per_walker = total / walkers
-remaining = allowance - per_walker
-print(f"Group: £{total:.2f}")
-print(f"Each: £{per_walker:.2f}")
-print(f"Left each: £{remaining:.2f}")
+total = walkers * (780 + 325) + 1200
+share = total / walkers
+print(total, share, 1500 - share)
 ```
 
-Five walkers spend £67.25 in total, £13.45 each, leaving £1.55 each. Four spend £56.20 in total, £14.05 each, leaving £0.95 each. The taxi share rises from £2.40 to £3.00. That explains the 60p difference.
+Expect 6725, 1345.0 and 155.0 pence. With four walkers the share rises to 1405p because each pays 60p more for the taxi.
 
-## 7. If something goes wrong
+## Common mistake
 
-- **NameError** means Python cannot find a name. Check its spelling and run the cell that defines it.
-- **ZeroDivisionError** can occur when the group size is zero. Use at least one person.
-- **Unexpected total?** Check whether you multiplied a shared expense by the number of people. Write prices as `7.80` without a pound sign or quotes.
+Multiplying the taxi fare by the group size counts the same ride several times. Circle the costs that belong to one person.
 
-## 8. Optional AI tutor
+## Explain it in your own words
 
-> Give me one new problem involving a shared cost and an individual cost. Ask for my estimate first. Wait for my code, then give me one hint at a time. Let me explain my brackets before showing a solution.
+Which calculation must happen before the division?
 
-## Before moving on
+**Optional AI tutor prompt**
 
-Can you explain why a smaller group can pay less overall while each person pays more? Can you show where the missing penny went in the taxi example?
+> I am learning numbers and calculations. Ask me this question first. Which calculation must happen before the division? Wait for my answer, then give me a similar exercise with different values. Offer one hint at a time and let me write the code.
 
-Next time we'll work with text and build messages from the values in our programs.
+---
 
-[← Episode 2](episode-02.qmd) · [Course home](index.qmd)
+[← Episode 2](episode-02.qmd) · [Course home](index.qmd) · [Episode 4 →](episode-04.qmd)

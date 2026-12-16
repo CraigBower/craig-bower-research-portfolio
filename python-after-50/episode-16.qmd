@@ -1,0 +1,87 @@
+---
+title: "Episode 16 · Testing with assertions"
+subtitle: "Python After 50 — Stage 3"
+toc: true
+---
+
+[← Episode 15](episode-15.qmd) · [Course home](index.qmd) · [Episode 17 →](episode-17.qmd)
+
+**Stage 3 · Writing better programs** · 20–30 minutes
+
+Turn a written rule into repeatable checks.
+
+[Open Episode 16 in Google Colab](https://colab.research.google.com/github/CraigBower/craig-bower-research-portfolio/blob/main/python-after-50/notebooks/episode-16.ipynb){.btn .btn-primary} · [Download notebook](https://raw.githubusercontent.com/CraigBower/craig-bower-research-portfolio/main/python-after-50/notebooks/episode-16.ipynb)
+
+## Predict
+
+A venue charges £5 per person but caps each booking at £20. Which group sizes would expose a mistake at the cap?
+
+Save a copy in Colab. Run the cells in order with **Shift + Enter**. Predict each result before running it.
+
+## First experiment
+
+An assertion checks a claim. Python normally stops with `AssertionError` if the claim is false. Work out the expected results independently before testing the function.
+
+```python
+def price(people):
+    return min(5 * people, 20)
+
+assert price(1) == 5
+assert price(4) == 20
+assert price(5) == 20
+print("Three checks passed")
+```
+
+## How it works
+
+min chooses the smaller value. Four people reach the limit. Five test whether the limit actually holds. Now make the cases easy to extend.
+
+```python
+cases = {0: 0, 3: 15, 4: 20, 5: 20}
+for people, expected in cases.items():
+    actual = price(people)
+    assert actual == expected, f"{people} people gave {actual}"
+print(len(cases), "cases passed")
+```
+
+Try changing the cap to 21. The case for five people should fail. Restore 20 and run both cells again. This deliberate mistake shows what your tests can detect.
+
+## Your turn
+
+Write three tests for a free ticket for children under 12 and a £6 ticket otherwise. Test ages immediately below, at and above the boundary.
+
+```python
+# Try your solution here before reading on.
+```
+
+## Worked answer
+
+```python
+def admission(age):
+    if age < 12:
+        return 0
+    return 6
+
+assert admission(11) == 0
+assert admission(12) == 6
+assert admission(13) == 6
+print("Boundary checks passed")
+```
+
+Age 12 belongs to the paying group. Replacing < with <= makes the middle check fail.
+
+## Common mistake
+
+Copying the calculation into the expected result can repeat the same bug. Use examples you can check by hand.
+
+## Explain it in your own words
+
+What behaviour is still unspecified for a negative group size?
+
+**Optional AI tutor prompt**
+
+> I am learning testing with assertions. Ask me this question first. What behaviour is still unspecified for a negative group size? Wait for my answer, then give me a similar exercise with different values. Offer one hint at a time and let me write the code.
+
+---
+
+[← Episode 15](episode-15.qmd) · [Course home](index.qmd) · [Episode 17 →](episode-17.qmd)

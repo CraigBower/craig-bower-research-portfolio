@@ -1,0 +1,74 @@
+---
+title: "Episode 22 · Statistics and unusual values"
+subtitle: "Python After 50 — Stage 4"
+toc: true
+---
+
+[← Episode 21](episode-21.qmd) · [Course home](index.qmd) · [Episode 23 →](episode-23.qmd)
+
+**Stage 4 · Working with data** · 30–45 minutes
+
+Compare the mean, median and spread of a small sample.
+
+[Open Episode 22 in Google Colab](https://colab.research.google.com/github/CraigBower/craig-bower-research-portfolio/blob/main/python-after-50/notebooks/episode-22.ipynb){.btn .btn-primary} · [Download notebook](https://raw.githubusercontent.com/CraigBower/craig-bower-research-portfolio/main/python-after-50/notebooks/episode-22.ipynb)
+
+## Predict
+
+Five morning journeys take 18, 19, 20, 21 and 72 minutes. What would you call a typical journey?
+
+Save a copy in Colab. Run the cells in order with **Shift + Enter**. Predict each result before running it.
+
+## First experiment
+
+The mean shares the total equally. The median is the middle value after sorting. The range measures the gap between the largest and smallest observations.
+
+```python
+import numpy as np
+times = np.array([18, 19, 20, 21, 72])
+print(times.mean(), np.median(times), np.ptp(times))
+```
+
+## How it works
+
+The mean is 30 minutes, the median 20 and the range 54. The long delay matters if you are estimating total travel time. How much does it affect each summary?
+
+```python
+for delay in [22, 72, 122]:
+    sample = np.array([18, 19, 20, 21, delay])
+    print(delay, sample.mean(), np.median(sample))
+```
+
+The means are 20, 30 and 40. The median stays at 20. This comparison changes one observation deliberately and keeps the other four fixed.
+
+## Your turn
+
+Two routes take [19, 20, 21] and [10, 20, 30] minutes. Compare means and ranges. Which was more predictable in this sample?
+
+```python
+# Try your solution here before reading on.
+```
+
+## Worked answer
+
+```python
+for route in [[19, 20, 21], [10, 20, 30]]:
+    print(np.mean(route), np.ptp(route))
+```
+
+Both means are 20 minutes. The first range is 2 minutes and the second is 20. Three journeys per route are too few to promise the same pattern tomorrow.
+
+## Common mistake
+
+Deleting a genuine delay changes the question. Investigate unusual values and explain any exclusions.
+
+## Explain it in your own words
+
+Which measure would you use to estimate total time spent over many similar trips?
+
+**Optional AI tutor prompt**
+
+> I am learning statistics and unusual values. Ask me this question first. Which measure would you use to estimate total time spent over many similar trips? Wait for my answer, then give me a similar exercise with different values. Offer one hint at a time and let me write the code.
+
+---
+
+[← Episode 21](episode-21.qmd) · [Course home](index.qmd) · [Episode 23 →](episode-23.qmd)

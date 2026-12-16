@@ -1,0 +1,89 @@
+---
+title: "Episode 28 · Training and evaluating a network"
+subtitle: "Python After 50 — Stage 5"
+toc: true
+---
+
+[← Episode 27](episode-27.qmd) · [Course home](index.qmd) · [Episode 29 →](episode-29.qmd)
+
+**Stage 5 · Artificial intelligence** · 30–45 minutes
+
+Learn a curved relationship and compare it with a simple baseline.
+
+[Open Episode 28 in Google Colab](https://colab.research.google.com/github/CraigBower/craig-bower-research-portfolio/blob/main/python-after-50/notebooks/episode-28.ipynb){.btn .btn-primary} · [Download notebook](https://raw.githubusercontent.com/CraigBower/craig-bower-research-portfolio/main/python-after-50/notebooks/episode-28.ipynb)
+
+## Predict
+
+Can a small network learn absolute value without being given the weights? We know the correct rule, so we can check its mistakes directly.
+
+Save a copy in Colab. Run the cells in order with **Shift + Enter**. Predict each result before running it.
+
+## First experiment
+
+Use even-spaced training inputs and reserve the midpoints for testing. unsqueeze adds a feature column. A seed makes the starting weights repeatable in this environment. The hidden layer gives the model eight adjustable units.
+
+```python
+import torch
+from torch import nn
+torch.manual_seed(7)
+x = torch.linspace(-1, 1, 21).unsqueeze(1)
+y = x.abs()
+test = (x[:-1] + x[1:]) / 2
+net = nn.Sequential(nn.Linear(1, 8), nn.ReLU(), nn.Linear(8, 1))
+optimizer = torch.optim.Adam(net.parameters(), lr=0.02)
+print(x.shape, test.shape)
+```
+
+## How it works
+
+There are 21 training rows and 20 held-out rows. Adam adjusts the step for each parameter using past gradients. Each pass clears gradients, predicts, measures loss, computes gradients and updates weights.
+
+```python
+net.train()
+for step in range(301):
+    optimizer.zero_grad()
+    loss = ((net(x) - y) ** 2).mean()
+    loss.backward()
+    optimizer.step()
+    if step % 100 == 0:
+        print(step, round(loss.item(), 6))
+```
+
+The percent sign gives the remainder, so you see every hundredth step. A falling training loss says how well the model fits the examples it saw. Evaluate separately with the weights fixed.
+
+## Your turn
+
+Calculate test MAE for the network and for a constant equal to the training mean. Then probe -2 and 2, outside the training interval.
+
+```python
+# Try your solution here before reading on.
+```
+
+## Worked answer
+
+```python
+net.eval()
+with torch.no_grad():
+    actual = test.abs()
+    print("Network", (net(test) - actual).abs().mean().item())
+    print("Constant", (y.mean() - actual).abs().mean().item())
+    print("Outside", net(torch.tensor([[-2.], [2.]])))
+```
+
+The constant misses by about 0.25 on average. Compare the network result with that number. Both outside targets are 2. Good midpoint performance alone gives no guarantee beyond the training interval.
+
+## Common mistake
+
+Using test targets to decide when to stop makes the test part of training decisions. Use a separate validation set when tuning.
+
+## Explain it in your own words
+
+Why is this an interpolation test and what would be a harder evaluation?
+
+**Optional AI tutor prompt**
+
+> I am learning training and evaluating a network. Ask me this question first. Why is this an interpolation test and what would be a harder evaluation? Wait for my answer, then give me a similar exercise with different values. Offer one hint at a time and let me write the code.
+
+---
+
+[← Episode 27](episode-27.qmd) · [Course home](index.qmd) · [Episode 29 →](episode-29.qmd)

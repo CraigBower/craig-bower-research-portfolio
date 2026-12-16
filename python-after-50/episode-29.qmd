@@ -1,0 +1,94 @@
+---
+title: "Episode 29 · Measuring performance"
+subtitle: "Python After 50 — Stage 6"
+toc: true
+---
+
+[← Episode 28](episode-28.qmd) · [Course home](index.qmd) · [Episode 30 →](episode-30.qmd)
+
+**Stage 6 · Advanced Python** · 30–45 minutes
+
+Compare two implementations without changing the answer.
+
+[Open Episode 29 in Google Colab](https://colab.research.google.com/github/CraigBower/craig-bower-research-portfolio/blob/main/python-after-50/notebooks/episode-29.ipynb){.btn .btn-primary} · [Download notebook](https://raw.githubusercontent.com/CraigBower/craig-bower-research-portfolio/main/python-after-50/notebooks/episode-29.ipynb)
+
+## Predict
+
+Would switching to NumPy speed up a calculation you run every morning? Decide what should count as part of the timed work.
+
+Save a copy in Colab. Run the cells in order with **Shift + Enter**. Predict each result before running it.
+
+## First experiment
+
+Compare identical inputs first. This example adds the squares of whole numbers from zero to 9999. NumPy uses fixed-width integers here, so we keep the example small enough to avoid overflow.
+
+```python
+import numpy as np
+from timeit import repeat
+values = list(range(10000))
+array = np.array(values, dtype=np.int64)
+def by_loop():
+    total = 0
+    for value in values:
+        total += value * value
+    return total
+
+def by_array():
+    return int((array * array).sum())
+
+assert by_loop() == by_array()
+print(by_loop())
+```
+
+## How it works
+
+Both results should be 333283335000. The array already exists. Time five batches of 20 calls and report the median seconds per call in milliseconds.
+
+```python
+from statistics import median
+def measure(function):
+    samples = repeat(function, repeat=5, number=20)
+    return 1000 * median(samples) / 20
+
+print("Loop ms", measure(by_loop))
+print("Array ms", measure(by_array))
+```
+
+Results depend on the machine. The timings answer a question about repeated work on prepared data. A user who starts with a list each time also pays conversion costs.
+
+## Your turn
+
+Measure a version that constructs a new array inside every call. Check the answer first. Compare all three methods on your runtime.
+
+```python
+# Try your solution here before reading on.
+```
+
+## Worked answer
+
+```python
+def with_conversion():
+    fresh = np.array(values, dtype=np.int64)
+    return int((fresh * fresh).sum())
+
+assert with_conversion() == by_loop()
+print("Including conversion ms", measure(with_conversion))
+```
+
+The new timing includes allocation and conversion. Write down the three results and which input format your own application starts with.
+
+## Common mistake
+
+Timing a print statement can measure the notebook interface more than the calculation. Print only after the timed region.
+
+## Explain it in your own words
+
+Which setup cost could be shared across hundreds of calls?
+
+**Optional AI tutor prompt**
+
+> I am learning measuring performance. Ask me this question first. Which setup cost could be shared across hundreds of calls? Wait for my answer, then give me a similar exercise with different values. Offer one hint at a time and let me write the code.
+
+---
+
+[← Episode 28](episode-28.qmd) · [Course home](index.qmd) · [Episode 30 →](episode-30.qmd)

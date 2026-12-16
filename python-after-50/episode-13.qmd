@@ -1,0 +1,94 @@
+---
+title: "Episode 13 · Classes and methods"
+subtitle: "Python After 50 — Stage 3"
+toc: true
+---
+
+[← Episode 12](episode-12.qmd) · [Course home](index.qmd) · [Episode 14 →](episode-14.qmd)
+
+**Stage 3 · Writing better programs** · 20–30 minutes
+
+Define a walking log that remembers its own entries.
+
+[Open Episode 13 in Google Colab](https://colab.research.google.com/github/CraigBower/craig-bower-research-portfolio/blob/main/python-after-50/notebooks/episode-13.ipynb){.btn .btn-primary} · [Download notebook](https://raw.githubusercontent.com/CraigBower/craig-bower-research-portfolio/main/python-after-50/notebooks/episode-13.ipynb)
+
+## Predict
+
+A list holds distances. Can we give the list a clear set of rules about how to update it?
+
+Save a copy in Colab. Run the cells in order with **Shift + Enter**. Predict each result before running it.
+
+## First experiment
+
+A class describes how to create and use a kind of object. Python calls `__init__` when setting up a new instance. self refers to the particular instance receiving a method call.
+
+```python
+class WalkLog:
+    def __init__(self, name):
+        self.name = name
+        self.distances = []
+
+    def add(self, km):
+        self.distances.append(km)
+
+    def total(self):
+        return sum(self.distances)
+
+log = WalkLog("Pat")
+print(log.name, log.total())
+```
+
+## How it works
+
+The empty log belongs to Pat and totals zero. The name and distances are attributes. Calling log.add(3) passes log as self automatically.
+
+```python
+log.add(3)
+log.add(2.5)
+print(log.distances)
+print(log.total())
+```
+
+The list contains two entries and totals 5.5. add changes the object, while total reads its current state.
+
+## Your turn
+
+Define a class called Counter. Give it a starting value of zero and a method called click that adds one. Click twice and print the value.
+
+```python
+# Try your solution here before reading on.
+```
+
+## Worked answer
+
+```python
+class Counter:
+    def __init__(self):
+        self.value = 0
+
+    def click(self):
+        self.value += 1
+
+counter = Counter()
+counter.click()
+counter.click()
+print(counter.value)
+```
+
+You should see 2. Creating another Counter starts a new count at zero.
+
+## Common mistake
+
+A variable called value inside a method is local to that call. Use `self.value` for information the object must remember.
+
+## Explain it in your own words
+
+Which line determines the initial state of each new log?
+
+**Optional AI tutor prompt**
+
+> I am learning classes and methods. Ask me this question first. Which line determines the initial state of each new log? Wait for my answer, then give me a similar exercise with different values. Offer one hint at a time and let me write the code.
+
+---
+
+[← Episode 12](episode-12.qmd) · [Course home](index.qmd) · [Episode 14 →](episode-14.qmd)

@@ -1,0 +1,85 @@
+---
+title: "Episode 12 · Working with files"
+subtitle: "Python After 50 — Stage 2"
+toc: true
+---
+
+[← Episode 11](episode-11.qmd) · [Course home](index.qmd) · [Episode 13 →](episode-13.qmd)
+
+**Stage 2 · Thinking like a programmer** · 20–30 minutes
+
+Save a small walking log and read it back.
+
+[Open Episode 12 in Google Colab](https://colab.research.google.com/github/CraigBower/craig-bower-research-portfolio/blob/main/python-after-50/notebooks/episode-12.ipynb){.btn .btn-primary} · [Download notebook](https://raw.githubusercontent.com/CraigBower/craig-bower-research-portfolio/main/python-after-50/notebooks/episode-12.ipynb)
+
+## Predict
+
+What survives after you close a program? A file can hold the values you want to use next time.
+
+Save a copy in Colab. Run the cells in order with **Shift + Enter**. Predict each result before running it.
+
+## First experiment
+
+These examples create practice files in a fresh temporary directory. import brings in existing tools. Path handles file locations and the / operator joins a directory to a filename.
+
+```python
+from pathlib import Path
+from tempfile import mkdtemp
+
+folder = Path(mkdtemp())
+log = folder / "walks.txt"
+log.write_text("2.5\n3.0\n", encoding="utf-8")
+print(log.read_text(encoding="utf-8"))
+```
+
+## How it works
+
+Each backslash-n starts a new line. write_text replaces the file contents. Open in append mode to add one entry. The with block closes the file automatically.
+
+```python
+with log.open("a", encoding="utf-8") as stream:
+    stream.write("1.5\n")
+
+lines = log.read_text(encoding="utf-8").splitlines()
+total = 0
+for line in lines:
+    total += float(line)
+print(total)
+```
+
+The total is 7 km. Rerunning only the append cell adds another 1.5 km. Rerun the first cell to start fresh. Download anything you want to keep before the Colab runtime disappears.
+
+## Your turn
+
+Write the count and total to a separate summary file. Read it back and check the original log still contains three entries.
+
+```python
+# Try your solution here before reading on.
+```
+
+## Worked answer
+
+```python
+summary = folder / "summary.txt"
+summary.write_text(f"{len(lines)} walks, {total} km", encoding="utf-8")
+print(summary.read_text(encoding="utf-8"))
+print(log.read_text(encoding="utf-8").splitlines())
+```
+
+The summary says 3 walks, 7.0 km. The three source lines remain separate.
+
+## Common mistake
+
+A file path is different from its contents. Printing log shows the location. Call read_text to see the data.
+
+## Explain it in your own words
+
+When would appending make a repeated calculation wrong?
+
+**Optional AI tutor prompt**
+
+> I am learning working with files. Ask me this question first. When would appending make a repeated calculation wrong? Wait for my answer, then give me a similar exercise with different values. Offer one hint at a time and let me write the code.
+
+---
+
+[← Episode 11](episode-11.qmd) · [Course home](index.qmd) · [Episode 13 →](episode-13.qmd)

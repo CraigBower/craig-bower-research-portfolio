@@ -1,0 +1,77 @@
+---
+title: "Episode 4 · Working with text"
+subtitle: "Python After 50 — Stage 1"
+toc: true
+---
+
+[← Episode 3](episode-03.qmd) · [Course home](index.qmd) · [Episode 5 →](episode-05.qmd)
+
+**Stage 1 · Getting started** · 20–30 minutes
+
+Turn a name and a number into a personalised message.
+
+[Open Episode 4 in Google Colab](https://colab.research.google.com/github/CraigBower/craig-bower-research-portfolio/blob/main/python-after-50/notebooks/episode-04.ipynb){.btn .btn-primary} · [Download notebook](https://raw.githubusercontent.com/CraigBower/craig-bower-research-portfolio/main/python-after-50/notebooks/episode-04.ipynb)
+
+## Predict
+
+A booking form stores a name with extra spaces. How would you make a tidy greeting without changing the original entry?
+
+Save a copy in Colab. Run the cells in order with **Shift + Enter**. Predict each result before running it.
+
+## First experiment
+
+Python calls text a string. Quotes mark its boundaries. A method is an operation attached to a value. The dot selects it and the brackets ask Python to run it.
+
+```python
+name = "  Pat  "
+clean = name.strip()
+print("Hello, " + clean + "!")
+print(len(name), len(clean))
+```
+
+## How it works
+
+The greeting reads Hello, Pat! The lengths are 7 and 3 because spaces count. `strip()` returns a new string. Now insert a number using an f-string. The f tells Python to evaluate the parts inside braces.
+
+```python
+seats = 3
+price = 7.5
+print(f"{clean} booked {seats} seats.")
+print(f"Total £{seats * price:.2f}")
+```
+
+The total displays as £22.50. The part after the colon asks for two decimal places. Remove the f and predict what will appear.
+
+## Your turn
+
+Clean the destination "  York " and print a return journey message for two fares of £9.50 each. Show the total to two decimal places.
+
+```python
+# Try your solution here before reading on.
+```
+
+## Worked answer
+
+```python
+destination = "  York ".strip()
+fares = 2
+print(f"Return to {destination} costs £{fares * 9.50:.2f}")
+```
+
+The message ends with £19.00. Change fares to 3 and check for £28.50.
+
+## Common mistake
+
+Adding text directly to a number with + raises `TypeError`. Put the number inside braces in an f-string.
+
+## Explain it in your own words
+
+What happens to the original name after strip()?
+
+**Optional AI tutor prompt**
+
+> I am learning working with text. Ask me this question first. What happens to the original name after strip()? Wait for my answer, then give me a similar exercise with different values. Offer one hint at a time and let me write the code.
+
+---
+
+[← Episode 3](episode-03.qmd) · [Course home](index.qmd) · [Episode 5 →](episode-05.qmd)

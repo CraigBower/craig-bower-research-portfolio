@@ -1,0 +1,77 @@
+---
+title: "Episode 6 · Lists and positions"
+subtitle: "Python After 50 — Stage 1"
+toc: true
+---
+
+[← Episode 5](episode-05.qmd) · [Course home](index.qmd) · [Episode 7 →](episode-07.qmd)
+
+**Stage 1 · Getting started** · 20–30 minutes
+
+Keep a week's readings in order and correct one entry.
+
+[Open Episode 6 in Google Colab](https://colab.research.google.com/github/CraigBower/craig-bower-research-portfolio/blob/main/python-after-50/notebooks/episode-06.ipynb){.btn .btn-primary} · [Download notebook](https://raw.githubusercontent.com/CraigBower/craig-bower-research-portfolio/main/python-after-50/notebooks/episode-06.ipynb)
+
+## Predict
+
+You have four daily step counts. How can you change Wednesday without typing the other days again?
+
+Save a copy in Colab. Run the cells in order with **Shift + Enter**. Predict each result before running it.
+
+## First experiment
+
+A list keeps values in order inside square brackets. The first position, called an index, is 0. A negative index counts back from the end.
+
+```python
+steps = [3200, 4500, 510, 4800]
+print(steps[0], steps[-1])
+print(len(steps))
+```
+
+## How it works
+
+The first and last readings are 3200 and 4800. There are four entries. Wednesday is at index 2. Correct it and append Friday to the end.
+
+```python
+steps[2] = 5100
+steps.append(6000)
+print(steps)
+print(steps[1:4])
+```
+
+The slice takes positions 1, 2 and 3. It stops before 4, giving Tuesday through Thursday. Rerun both cells together to start from the original list.
+
+## Your turn
+
+Start with bus fares of 210, 180 and 250 pence. Correct the second to 190, add a fourth fare of 200 and print just the last two fares.
+
+```python
+# Try your solution here before reading on.
+```
+
+## Worked answer
+
+```python
+fares = [210, 180, 250]
+fares[1] = 190
+fares.append(200)
+print(fares[-2:])
+```
+
+The result is [250, 200]. Leaving the end blank takes everything up to the end.
+
+## Common mistake
+
+A list of four items ends at index 3. Asking for index 4 raises `IndexError`.
+
+## Explain it in your own words
+
+How would you get the first two entries in a list of any length?
+
+**Optional AI tutor prompt**
+
+> I am learning lists and positions. Ask me this question first. How would you get the first two entries in a list of any length? Wait for my answer, then give me a similar exercise with different values. Offer one hint at a time and let me write the code.
+
+---
+
+[← Episode 5](episode-05.qmd) · [Course home](index.qmd) · [Episode 7 →](episode-07.qmd)

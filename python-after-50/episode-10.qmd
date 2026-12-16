@@ -1,0 +1,83 @@
+---
+title: "Episode 10 · Breaking a problem into steps"
+subtitle: "Python After 50 — Stage 2"
+toc: true
+---
+
+[← Episode 9](episode-09.qmd) · [Course home](index.qmd) · [Episode 11 →](episode-11.qmd)
+
+**Stage 2 · Thinking like a programmer** · 20–30 minutes
+
+Separate a calculation from the way you present it.
+
+[Open Episode 10 in Google Colab](https://colab.research.google.com/github/CraigBower/craig-bower-research-portfolio/blob/main/python-after-50/notebooks/episode-10.ipynb){.btn .btn-primary} · [Download notebook](https://raw.githubusercontent.com/CraigBower/craig-bower-research-portfolio/main/python-after-50/notebooks/episode-10.ipynb)
+
+## Predict
+
+A walking group wants a weekly report. Which part would you change if the group asked for miles instead of kilometres?
+
+Save a copy in Colab. Run the cells in order with **Shift + Enter**. Predict each result before running it.
+
+## First experiment
+
+Start with the inputs and the desired output. Give each step one job. A list of distances goes in, a summary comes out, then a separate function writes a sentence.
+
+```python
+def summarise(distances):
+    return {"trips": len(distances), "km": sum(distances)}
+
+report = summarise([2, 5, 3])
+print(report)
+```
+
+## How it works
+
+sum adds the numbers. The dictionary gives names to the two results. Decide how to present them only after checking those values.
+
+```python
+def describe(report):
+    return f"{report['trips']} walks covering {report['km']} km"
+
+print(describe(report))
+print(describe(summarise([])))
+```
+
+The two messages show three walks covering 10 km and zero walks covering 0 km. Read the nested calls from the inside out.
+
+## Your turn
+
+Add a function that converts a list of distances in metres to kilometres. Feed its result to the original two functions for walks of 800 m and 1200 m.
+
+```python
+# Try your solution here before reading on.
+```
+
+## Worked answer
+
+```python
+def to_km(metres):
+    distances = []
+    for value in metres:
+        distances.append(value / 1000)
+    return distances
+
+print(describe(summarise(to_km([800, 1200]))))
+```
+
+The report shows two walks and 2.0 km. Print the intermediate list to check the conversion independently.
+
+## Common mistake
+
+Mixing metres and kilometres produces a plausible-looking number in the wrong unit. Put units in names.
+
+## Explain it in your own words
+
+Which function needs changing if you only want a different sentence?
+
+**Optional AI tutor prompt**
+
+> I am learning breaking a problem into steps. Ask me this question first. Which function needs changing if you only want a different sentence? Wait for my answer, then give me a similar exercise with different values. Offer one hint at a time and let me write the code.
+
+---
+
+[← Episode 9](episode-09.qmd) · [Course home](index.qmd) · [Episode 11 →](episode-11.qmd)

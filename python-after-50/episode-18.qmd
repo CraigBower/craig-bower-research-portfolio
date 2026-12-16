@@ -1,0 +1,91 @@
+---
+title: "Episode 18 · Git and local version history"
+subtitle: "Python After 50 — Stage 3"
+toc: true
+---
+
+[← Episode 17](episode-17.qmd) · [Course home](index.qmd) · [Episode 19 →](episode-19.qmd)
+
+**Stage 3 · Writing better programs** · 30–45 minutes
+
+Save two versions of a Python file and inspect the change.
+
+[Open Episode 18 in Google Colab](https://colab.research.google.com/github/CraigBower/craig-bower-research-portfolio/blob/main/python-after-50/notebooks/episode-18.ipynb){.btn .btn-primary} · [Download notebook](https://raw.githubusercontent.com/CraigBower/craig-bower-research-portfolio/main/python-after-50/notebooks/episode-18.ipynb)
+
+## Predict
+
+You changed a calculation yesterday. How can you see exactly what changed without keeping multiple copies by hand?
+
+Save a copy in Colab. Run the cells in order with **Shift + Enter**. Predict each result before running it.
+
+## First experiment
+
+Git records snapshots called commits. This exercise runs Git through Python inside a fresh temporary repository in Colab. The helper passes each argument separately. check=`True` stops if Git reports a failure. All settings stay local to this practice repository.
+
+```python
+from pathlib import Path
+from tempfile import mkdtemp
+import subprocess
+
+repo = Path(mkdtemp())
+def git(*args):
+    result = subprocess.run(["git", *args], cwd=repo,
+                            capture_output=True, text=True, check=True)
+    print(result.stdout.strip())
+
+git("init", "-q")
+git("config", "user.name", "Course learner")
+git("config", "user.email", "learner@example.invalid")
+script = repo / "fare.py"
+script.write_text("fare = 2\n", encoding="utf-8")
+git("status", "--short")
+```
+
+## How it works
+
+Two question marks mean Git sees an untracked file. add stages the contents for the next snapshot. commit records those staged contents with a message.
+
+```python
+git("add", "fare.py")
+git("commit", "-q", "-m", "Set initial fare")
+script.write_text("fare = 3\n", encoding="utf-8")
+git("diff")
+```
+
+Look for a minus line with 2 and a plus line with 3. The working file has changed since the first commit. Nothing has been uploaded.
+
+## Your turn
+
+Stage the new fare, inspect the staged change with git diff --cached, record it and check the last two messages using git log --oneline.
+
+```python
+# Try your solution here before reading on.
+```
+
+## Worked answer
+
+```python
+git("add", "fare.py")
+git("diff", "--cached")
+git("commit", "-q", "-m", "Raise fare to three")
+git("log", "--oneline", "-2")
+git("status", "--short")
+```
+
+The newer message appears first. A blank final status means there are no pending changes. The temporary history disappears with the runtime.
+
+## Common mistake
+
+After staging, ordinary git diff may be empty. Use --cached to inspect what the next commit will contain. Rerun from the first cell for a fresh exercise.
+
+## Explain it in your own words
+
+What happens if you edit a file again after staging it?
+
+**Optional AI tutor prompt**
+
+> I am learning git and local version history. Ask me this question first. What happens if you edit a file again after staging it? Wait for my answer, then give me a similar exercise with different values. Offer one hint at a time and let me write the code.
+
+---
+
+[← Episode 17](episode-17.qmd) · [Course home](index.qmd) · [Episode 19 →](episode-19.qmd)

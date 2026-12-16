@@ -1,0 +1,89 @@
+---
+title: "Episode 32 · Asynchronous programming"
+subtitle: "Python After 50 — Stage 6"
+toc: true
+---
+
+[← Episode 31](episode-31.qmd) · [Course home](index.qmd) · [Episode 33 →](episode-33.qmd)
+
+**Stage 6 · Advanced Python** · 30–45 minutes
+
+Schedule several waits on a single event loop.
+
+[Open Episode 32 in Google Colab](https://colab.research.google.com/github/CraigBower/craig-bower-research-portfolio/blob/main/python-after-50/notebooks/episode-32.ipynb){.btn .btn-primary} · [Download notebook](https://raw.githubusercontent.com/CraigBower/craig-bower-research-portfolio/main/python-after-50/notebooks/episode-32.ipynb)
+
+## Predict
+
+A dashboard needs three independent updates. Can one thread make progress while a task is waiting?
+
+Save a copy in Colab. Run the cells in order with **Shift + Enter**. Predict each result before running it.
+
+## First experiment
+
+An async function produces a coroutine when called. await lets the event loop handle other ready work during a cooperative wait. In Colab use await directly in a cell. A regular script would typically start the loop with asyncio.run.
+
+```python
+import asyncio
+from time import perf_counter
+async def read_branch(name, delay):
+    await asyncio.sleep(delay)
+    return name
+
+async def sequential():
+    first = await read_branch("A", 0.06)
+    second = await read_branch("B", 0.02)
+    return [first, second]
+
+start = perf_counter()
+print(await sequential())
+print(perf_counter() - start)
+```
+
+## How it works
+
+Awaiting the first result before starting the next makes the waits add up. Pass both coroutines to gather to schedule them together.
+
+```python
+start = perf_counter()
+results = await asyncio.gather(read_branch("A", 0.06), read_branch("B", 0.02))
+print(results, perf_counter() - start)
+```
+
+Both versions return A then B. The shorter wait can finish first, but gather returns values in input order. Compare roughly 0.08 seconds sequentially with 0.06 seconds together, allowing for overhead.
+
+## Your turn
+
+Add branch C with a wait of 0.04 seconds. Predict the combined waiting time and check all three values.
+
+```python
+# Try your solution here before reading on.
+```
+
+## Worked answer
+
+```python
+start = perf_counter()
+answers = await asyncio.gather(read_branch("A", 0.06),
+                               read_branch("B", 0.02),
+                               read_branch("C", 0.04))
+print(answers, perf_counter() - start)
+assert answers == ["A", "B", "C"]
+```
+
+The longest wait is still 0.06 seconds. In the sequential version the three waits would add up to 0.12 seconds. This is a simulation of waiting, not a benchmark of real services.
+
+## Common mistake
+
+Ordinary time.sleep blocks the event loop. Use await asyncio.sleep for this exercise. Calling asyncio.run inside Colab's active loop can raise RuntimeError.
+
+## Explain it in your own words
+
+What might happen to other tasks if one coroutine spends a minute doing arithmetic without yielding?
+
+**Optional AI tutor prompt**
+
+> I am learning asynchronous programming. Ask me this question first. What might happen to other tasks if one coroutine spends a minute doing arithmetic without yielding? Wait for my answer, then give me a similar exercise with different values. Offer one hint at a time and let me write the code.
+
+---
+
+[← Episode 31](episode-31.qmd) · [Course home](index.qmd) · [Episode 33 →](episode-33.qmd)

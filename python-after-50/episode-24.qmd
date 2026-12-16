@@ -1,0 +1,82 @@
+---
+title: "Episode 24 · Machine learning and a baseline"
+subtitle: "Python After 50 — Stage 5"
+toc: true
+---
+
+[← Episode 23](episode-23.qmd) · [Course home](index.qmd) · [Episode 25 →](episode-25.qmd)
+
+**Stage 5 · Artificial intelligence** · 30–45 minutes
+
+Predict an unseen value and measure the error.
+
+[Open Episode 24 in Google Colab](https://colab.research.google.com/github/CraigBower/craig-bower-research-portfolio/blob/main/python-after-50/notebooks/episode-24.ipynb){.btn .btn-primary} · [Download notebook](https://raw.githubusercontent.com/CraigBower/craig-bower-research-portfolio/main/python-after-50/notebooks/episode-24.ipynb)
+
+## Predict
+
+Can the number of people booked into a café help predict how many drinks to prepare? Start with a simple prediction that ignores bookings.
+
+Save a copy in Colab. Run the cells in order with **Shift + Enter**. Predict each result before running it.
+
+## First experiment
+
+Machine learning uses examples to choose a rule. An input such as bookings is a feature. The number of drinks is the target. Keep later examples aside to test a rule chosen using earlier examples. All counts here are invented.
+
+```python
+import numpy as np
+bookings = np.array([8, 10, 12, 14, 16, 18])
+cups = np.array([10, 12, 14, 16, 19, 19])
+x_train, x_test = bookings[:4], bookings[4:]
+y_train, y_test = cups[:4], cups[4:]
+baseline = y_train.mean()
+print(baseline, y_test)
+```
+
+## How it works
+
+The baseline always predicts 13. The two later counts are 19 and 19. Mean absolute error (MAE) averages the sizes of the misses, so underestimates and overestimates cannot cancel.
+
+```python
+def mae(actual, predicted):
+    return np.abs(actual - predicted).mean()
+
+extra = (y_train - x_train).mean()
+predicted = x_test + extra
+print(extra, predicted)
+print(mae(y_test, baseline), mae(y_test, predicted))
+```
+
+The learned extra is two drinks. Predictions of 18 and 20 each miss by one. MAE falls from six cups to one on these two examples. That is very little evidence about future days.
+
+## Your turn
+
+Compare a rule that simply predicts the booking count with the two previous rules. Calculate the errors by hand first.
+
+```python
+# Try your solution here before reading on.
+```
+
+## Worked answer
+
+```python
+print(y_test - x_test)
+print(mae(y_test, x_test))
+```
+
+The misses are 3 and 1, averaging 2 cups. Using bookings alone beats the constant here. A fresh test set would be needed after choosing between rules using these results.
+
+## Common mistake
+
+Learning the extra from all six rows lets test answers influence the rule. Keep the split visible.
+
+## Explain it in your own words
+
+What information would be available at the moment the café makes its prediction?
+
+**Optional AI tutor prompt**
+
+> I am learning machine learning and a baseline. Ask me this question first. What information would be available at the moment the café makes its prediction? Wait for my answer, then give me a similar exercise with different values. Offer one hint at a time and let me write the code.
+
+---
+
+[← Episode 23](episode-23.qmd) · [Course home](index.qmd) · [Episode 25 →](episode-25.qmd)

@@ -1,0 +1,81 @@
+---
+title: "Episode 9 · Dictionaries and named values"
+subtitle: "Python After 50 — Stage 2"
+toc: true
+---
+
+[← Episode 8](episode-08.qmd) · [Course home](index.qmd) · [Episode 10 →](episode-10.qmd)
+
+**Stage 2 · Thinking like a programmer** · 20–30 minutes
+
+Look up prices by name and build a bill.
+
+[Open Episode 9 in Google Colab](https://colab.research.google.com/github/CraigBower/craig-bower-research-portfolio/blob/main/python-after-50/notebooks/episode-09.ipynb){.btn .btn-primary} · [Download notebook](https://raw.githubusercontent.com/CraigBower/craig-bower-research-portfolio/main/python-after-50/notebooks/episode-09.ipynb)
+
+## Predict
+
+You know the name of a drink. Should you have to memorise its position on a menu?
+
+Save a copy in Colab. Run the cells in order with **Shift + Enter**. Predict each result before running it.
+
+## First experiment
+
+A dictionary pairs each unique key with a value. Here the keys are strings and the values are prices in pence. Square brackets look up an exact key.
+
+```python
+prices = {"tea": 180, "coffee": 250}
+prices["tea"] = 190
+prices["juice"] = 210
+print(prices["tea"])
+print(prices.get("water", "Ask at counter"))
+```
+
+## How it works
+
+Updating tea replaces its old price. get supplies a fallback for a missing key. A second dictionary can hold quantities. `items()` gives a key and a value on each pass.
+
+```python
+order = {"tea": 2, "juice": 1}
+total = 0
+for drink, quantity in order.items():
+    total += prices[drink] * quantity
+print(total)
+```
+
+Two teas and a juice cost 590p. Try changing the order to include one coffee.
+
+## Your turn
+
+Count votes in the list below. Start with an empty dictionary. For each name, look up the running count and add one. What should the first count start from?
+
+```python
+# Try your solution here before reading on.
+```
+
+## Worked answer
+
+```python
+votes = ["York", "Bath", "York", "Leeds", "Bath", "York"]
+counts = {}
+for city in votes:
+    counts[city] = counts.get(city, 0) + 1
+print(counts)
+```
+
+York has three votes, Bath two and Leeds one. The fallback of zero applies only to names seen for the first time.
+
+## Common mistake
+
+Using prices[drink] with an unknown drink raises `KeyError`. Check spelling and capitalisation before assuming a price.
+
+## Explain it in your own words
+
+Why would a fallback price of zero be risky on a real bill?
+
+**Optional AI tutor prompt**
+
+> I am learning dictionaries and named values. Ask me this question first. Why would a fallback price of zero be risky on a real bill? Wait for my answer, then give me a similar exercise with different values. Offer one hint at a time and let me write the code.
+
+---
+
+[← Episode 8](episode-08.qmd) · [Course home](index.qmd) · [Episode 10 →](episode-10.qmd)

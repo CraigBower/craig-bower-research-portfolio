@@ -1,0 +1,83 @@
+---
+title: "Episode 25 · Gradient descent by hand"
+subtitle: "Python After 50 — Stage 5"
+toc: true
+---
+
+[← Episode 24](episode-24.qmd) · [Course home](index.qmd) · [Episode 26 →](episode-26.qmd)
+
+**Stage 5 · Artificial intelligence** · 30–45 minutes
+
+Improve a prediction one small step at a time.
+
+[Open Episode 25 in Google Colab](https://colab.research.google.com/github/CraigBower/craig-bower-research-portfolio/blob/main/python-after-50/notebooks/episode-25.ipynb){.btn .btn-primary} · [Download notebook](https://raw.githubusercontent.com/CraigBower/craig-bower-research-portfolio/main/python-after-50/notebooks/episode-25.ipynb)
+
+## Predict
+
+Suppose a café must choose one preparation quantity for days with demand of 2, 4 and 6 trays. Which constant makes the squared misses smallest?
+
+Save a copy in Colab. Run the cells in order with **Shift + Enter**. Predict each result before running it.
+
+## First experiment
+
+A loss measures prediction error. Square each miss and take the mean. For a constant guess w, the slope of this loss is twice the average of w minus the observed values. A positive slope means increasing w locally increases loss. Subtract a fraction of the slope to move downhill.
+
+```python
+import numpy as np
+demand = np.array([2., 4., 6.])
+def loss(w):
+    return np.mean((w - demand) ** 2)
+
+print(loss(0), loss(4), loss(8))
+```
+
+## How it works
+
+The loss at 4 is about 2.67. The other two losses are both about 18.67. Starting at zero, the slope is -8. A learning rate of 0.25 gives a first step of +2.
+
+```python
+w = 0.0
+rate = 0.25
+for step in range(5):
+    slope = 2 * np.mean(w - demand)
+    w = w - rate * slope
+    print(step + 1, w, round(loss(w), 3))
+```
+
+The guesses are 2, 3, 3.5, 3.75 and 3.875. Each step halves the gap to 4. The loss stays above zero because one number cannot equal three different observations.
+
+## Your turn
+
+Restart at zero with learning rates 0.5 and 1.0. Run four updates for each. Explain why the larger rate fails to settle.
+
+```python
+# Try your solution here before reading on.
+```
+
+## Worked answer
+
+```python
+for rate in [0.5, 1.0]:
+    w = 0.0
+    for step in range(4):
+        w -= rate * 2 * np.mean(w - demand)
+        print(rate, w, round(loss(w), 3))
+```
+
+The first rate reaches 4 immediately. The second alternates between 8 and 0. These rates depend on the particular loss and units used here.
+
+## Common mistake
+
+Adding the slope instead of subtracting it reverses the direction. Check the sign of the first update.
+
+## Explain it in your own words
+
+How could a loss stop changing even when the parameter is still moving?
+
+**Optional AI tutor prompt**
+
+> I am learning gradient descent by hand. Ask me this question first. How could a loss stop changing even when the parameter is still moving? Wait for my answer, then give me a similar exercise with different values. Offer one hint at a time and let me write the code.
+
+---
+
+[← Episode 24](episode-24.qmd) · [Course home](index.qmd) · [Episode 26 →](episode-26.qmd)

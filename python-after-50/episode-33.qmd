@@ -1,0 +1,133 @@
+---
+title: "Episode 33 · Final project · Planning a café shift"
+subtitle: "Python After 50 — Stage 6"
+toc: true
+---
+
+[← Episode 32](episode-32.qmd) · [Course home](index.qmd)
+
+**Stage 6 · Advanced Python** · 60–90 minutes
+
+Build a reproducible forecast, test it and write a short recommendation.
+
+[Open Episode 33 in Google Colab](https://colab.research.google.com/github/CraigBower/craig-bower-research-portfolio/blob/main/python-after-50/notebooks/episode-33.ipynb){.btn .btn-primary} · [Download notebook](https://raw.githubusercontent.com/CraigBower/craig-bower-research-portfolio/main/python-after-50/notebooks/episode-33.ipynb)
+
+## Predict
+
+A volunteer café knows tomorrow's bookings. Can bookings improve its estimate of cups needed? Deliver a checked table, a chart, a comparison with a baseline and a short recommendation for 21 bookings.
+
+Save a copy in Colab. Run the cells in order with **Shift + Enter**. Predict each result before running it.
+
+## First experiment
+
+Use the invented diary below. Days 1–6 are for fitting, 7–9 for a single evaluation. Decide before looking at the scores to use the bookings rule only if its mean absolute error is lower. Check the file for missing, duplicate or negative entries. Keep this small calculation sequential because there are only nine rows.
+
+```python
+from pathlib import Path
+from tempfile import mkdtemp
+import pandas as pd
+import matplotlib.pyplot as plt
+folder = Path(mkdtemp())
+diary = folder / "diary.csv"
+diary.write_text("""day,bookings,cups
+1,10,12
+2,14,17
+3,11,12
+4,16,18
+5,15,18
+6,18,19
+7,17,18
+8,20,23
+9,19,21
+""", encoding="utf-8")
+
+def load_diary(path):
+    table = pd.read_csv(path)
+    if table.isna().any().any() or table.day.duplicated().any():
+        raise ValueError("Check missing values and duplicate days")
+    if (table[["bookings", "cups"]] < 0).any().any():
+        raise ValueError("Check negative counts")
+    return table.sort_values("day")
+
+data = load_diary(diary)
+assert data.day.tolist() == list(range(1, 10))
+print(data)
+```
+
+## How it works
+
+Before continuing, sketch three functions on paper for loading, predicting and scoring. The baseline is the training mean. The alternative adds the average historical difference between cups and bookings. Only the training rows determine both rules.
+
+```python
+train = data.loc[data.day <= 6]
+test = data.loc[data.day > 6].copy()
+baseline = train.cups.mean()
+extra = (train.cups - train.bookings).mean()
+
+def predict(bookings, offset):
+    return bookings + offset
+
+def mae(actual, estimates):
+    return (actual - estimates).abs().mean()
+
+assert predict(10, 2) == 12
+assert mae(pd.Series([1, 3]), pd.Series([2, 2])) == 1
+test["baseline"] = baseline
+test["forecast"] = predict(test.bookings, extra)
+print(test)
+```
+
+Check day 7 by hand. A booking count of 17 gives a prediction of 19. Before opening the solution, score both rules, save the table with to_csv, plot all three series and write down your decision. Add a test showing that a negative count is rejected.
+
+## Your turn
+
+Produce the four deliverables. Label the axes, save the chart with savefig and explain the limits of a three-day comparison. As an extension, record the program in Git and describe when concurrent file loading might be worth testing.
+
+```python
+# Try your solution here before reading on.
+```
+
+## Worked answer
+
+```python
+bad = data.copy()
+bad.loc[0, "cups"] = -1
+bad.to_csv(folder / "bad.csv", index=False)
+try:
+    load_diary(folder / "bad.csv")
+except ValueError:
+    print("Negative count rejected")
+else:
+    raise AssertionError("Negative count accepted")
+
+base_error = mae(test.cups, test.baseline)
+rule_error = mae(test.cups, test.forecast)
+print("MAE in cups", base_error, rule_error)
+choice = predict(21, extra) if rule_error < base_error else baseline
+print("Estimated cups", choice)
+test.to_csv(folder / "evaluation.csv", index=False)
+ax = test.plot(x="day", y=["cups", "baseline", "forecast"], marker="o")
+ax.set(xticks=[7, 8, 9], xlabel="Day", ylabel="Cups", title="Three held-out shifts")
+plt.tight_layout()
+plt.savefig(folder / "comparison.png", dpi=150)
+plt.show()
+print(folder)
+```
+
+The baseline MAE is about 4.67 cups and the bookings rule misses by 0.67 cups on average. For 21 bookings I would plan for about 23 cups and record the next actual count. This is one booking beyond the highest observed count. Three shifts cannot establish reliability. Download `evaluation.csv` and `comparison.png` from the printed folder before leaving Colab.
+
+## Common mistake
+
+Choosing a rule on these three days makes their score part of the decision. Keep fresh days for an independent check. Changing the original diary during the rejection test would also contaminate the comparison.
+
+## Explain it in your own words
+
+What would you measure differently if running out of cups mattered more than preparing too many?
+
+**Optional AI tutor prompt**
+
+> I am learning final project · planning a café shift. Ask me this question first. What would you measure differently if running out of cups mattered more than preparing too many? Wait for my answer, then give me a similar exercise with different values. Offer one hint at a time and let me write the code.
+
+---
+
+[← Episode 32](episode-32.qmd) · [Course home](index.qmd)

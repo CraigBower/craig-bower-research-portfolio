@@ -1,0 +1,80 @@
+---
+title: "Episode 8 · Functions and return values"
+subtitle: "Python After 50 — Stage 2"
+toc: true
+---
+
+[← Episode 7](episode-07.qmd) · [Course home](index.qmd) · [Episode 9 →](episode-09.qmd)
+
+**Stage 2 · Thinking like a programmer** · 20–30 minutes
+
+Write a reusable fare calculator.
+
+[Open Episode 8 in Google Colab](https://colab.research.google.com/github/CraigBower/craig-bower-research-portfolio/blob/main/python-after-50/notebooks/episode-08.ipynb){.btn .btn-primary} · [Download notebook](https://raw.githubusercontent.com/CraigBower/craig-bower-research-portfolio/main/python-after-50/notebooks/episode-08.ipynb)
+
+## Predict
+
+Two clubs take different numbers of people on a coach. Which parts of the calculation stay the same?
+
+Save a copy in Colab. Run the cells in order with **Shift + Enter**. Predict each result before running it.
+
+## First experiment
+
+A function gives a calculation a name. def introduces it. The names in brackets are parameters, which receive values when you call the function. return sends a result back.
+
+```python
+def trip_cost(people, fare):
+    return people * fare
+
+print(trip_cost(4, 8))
+print(trip_cost(6, 5))
+```
+
+## How it works
+
+The results are 32 and 30. A returned value can feed another calculation. Give the booking fee a default so callers can leave it out.
+
+```python
+def invoice(people, fare, fee=0):
+    return trip_cost(people, fare) + fee
+
+print(invoice(4, 8))
+print(invoice(4, 8, fee=3))
+```
+
+The fee is added once, giving £32 and £35. A default applies only when the argument is omitted.
+
+## Your turn
+
+Write a function that returns minutes from hours and extra minutes. Allow the extra minutes to be omitted. Add two journey durations together.
+
+```python
+# Try your solution here before reading on.
+```
+
+## Worked answer
+
+```python
+def duration(hours, minutes=0):
+    return hours * 60 + minutes
+
+print(duration(1, 15) + duration(2))
+```
+
+The sum is 75 + 120 = 195 minutes. Try duration(0, 45) as a separate check.
+
+## Common mistake
+
+A function that only prints a result returns `None` by default. Use return if the caller needs the number.
+
+## Explain it in your own words
+
+Why can two calls use the same parameter names with different values?
+
+**Optional AI tutor prompt**
+
+> I am learning functions and return values. Ask me this question first. Why can two calls use the same parameter names with different values? Wait for my answer, then give me a similar exercise with different values. Offer one hint at a time and let me write the code.
+
+---
+
+[← Episode 7](episode-07.qmd) · [Course home](index.qmd) · [Episode 9 →](episode-09.qmd)

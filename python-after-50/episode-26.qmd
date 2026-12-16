@@ -1,0 +1,84 @@
+---
+title: "Episode 26 · PyTorch tensors and automatic gradients"
+subtitle: "Python After 50 — Stage 5"
+toc: true
+---
+
+[← Episode 25](episode-25.qmd) · [Course home](index.qmd) · [Episode 27 →](episode-27.qmd)
+
+**Stage 5 · Artificial intelligence** · 30–45 minutes
+
+Check a hand calculation against PyTorch.
+
+[Open Episode 26 in Google Colab](https://colab.research.google.com/github/CraigBower/craig-bower-research-portfolio/blob/main/python-after-50/notebooks/episode-26.ipynb){.btn .btn-primary} · [Download notebook](https://raw.githubusercontent.com/CraigBower/craig-bower-research-portfolio/main/python-after-50/notebooks/episode-26.ipynb)
+
+## Predict
+
+Can Python calculate the slope from the previous episode for us? Predict its sign at zero before running the cell.
+
+Save a copy in Colab. Run the cells in order with **Shift + Enter**. Predict each result before running it.
+
+## First experiment
+
+A tensor is a collection of numbers which can also hold a single scalar. PyTorch can track the operations on a floating-point tensor when `requires_grad` is enabled. Calling backward works back through those operations to compute derivatives.
+
+```python
+import torch
+observed = torch.tensor([2., 4., 6.])
+w = torch.tensor(0., requires_grad=True)
+loss = ((w - observed) ** 2).mean()
+loss.backward()
+print(loss.item(), w.grad.item())
+```
+
+## How it works
+
+The loss is about 18.67 and the gradient is -8. The method `item()` extracts a single Python number. Apply the update without recording it as part of the next derivative.
+
+```python
+with torch.no_grad():
+    w -= 0.25 * w.grad
+w.grad = None
+new_loss = ((w - observed) ** 2).mean()
+new_loss.backward()
+print(w.item(), new_loss.item(), w.grad.item())
+```
+
+The guess is 2, the loss is about 6.67 and the new slope is -4. Clearing the old gradient matters because PyTorch adds gradients across backward calls.
+
+## Your turn
+
+Create a fresh scalar at 5. Compute its gradient and verify the formula from Episode 25. Which direction should it move?
+
+```python
+# Try your solution here before reading on.
+```
+
+## Worked answer
+
+```python
+guess = torch.tensor(5., requires_grad=True)
+error = ((guess - observed) ** 2).mean()
+error.backward()
+manual = 2 * (guess.detach() - observed).mean()
+print(guess.grad.item(), manual.item())
+assert torch.allclose(guess.grad, manual)
+```
+
+Both slopes equal 2, so the next guess should be smaller. detach gives a value without its gradient history. allclose allows small numerical differences.
+
+## Common mistake
+
+Use 5.0 for a trainable scalar. An integer tensor cannot track these gradients.
+
+## Explain it in your own words
+
+Why do we calculate a fresh loss after changing the parameter?
+
+**Optional AI tutor prompt**
+
+> I am learning pytorch tensors and automatic gradients. Ask me this question first. Why do we calculate a fresh loss after changing the parameter? Wait for my answer, then give me a similar exercise with different values. Offer one hint at a time and let me write the code.
+
+---
+
+[← Episode 25](episode-25.qmd) · [Course home](index.qmd) · [Episode 27 →](episode-27.qmd)

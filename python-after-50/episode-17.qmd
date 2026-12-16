@@ -1,0 +1,91 @@
+---
+title: "Episode 17 · Debugging a running total"
+subtitle: "Python After 50 — Stage 3"
+toc: true
+---
+
+[← Episode 16](episode-16.qmd) · [Course home](index.qmd) · [Episode 18 →](episode-18.qmd)
+
+**Stage 3 · Writing better programs** · 20–30 minutes
+
+Find the first point where a program goes wrong.
+
+[Open Episode 17 in Google Colab](https://colab.research.google.com/github/CraigBower/craig-bower-research-portfolio/blob/main/python-after-50/notebooks/episode-17.ipynb){.btn .btn-primary} · [Download notebook](https://raw.githubusercontent.com/CraigBower/craig-bower-research-portfolio/main/python-after-50/notebooks/episode-17.ipynb)
+
+## Predict
+
+Three fares of £2, £3 and £4 should total £9. The program runs without an exception. Can you spot where it forgets the earlier fares?
+
+Save a copy in Colab. Run the cells in order with **Shift + Enter**. Predict each result before running it.
+
+## First experiment
+
+Debugging starts by reproducing a small failure. Write down the expected running totals 2, 5 and 9. Add a temporary print inside the loop.
+
+```python
+def faulty_total(fares):
+    total = 0
+    for fare in fares:
+        total = +fare
+        print(fare, total)
+    return total
+
+print(faulty_total([2, 3, 4]))
+```
+
+## How it works
+
+The first disagreement is on the second pass. The expression +fare is just the positive-signed value. Assignment replaces the total. The order of the two symbols matters.
+
+```python
+def fare_total(fares):
+    total = 0
+    for fare in fares:
+        total += fare
+    return total
+
+assert fare_total([2, 3, 4]) == 9
+assert fare_total([]) == 0
+print("Fixed")
+```
+
+The fix adds to the previous total. Keep the original failing case as a regression test so the same mistake is easier to catch later.
+
+## Your turn
+
+A colleague calculates an average with sum(values) / (len(values) + 1). Trace the result for [4, 8]. Correct the denominator and return `None` for an empty list.
+
+```python
+# Try your solution here before reading on.
+```
+
+## Worked answer
+
+```python
+def average(values):
+    if len(values) == 0:
+        return None
+    return sum(values) / len(values)
+
+assert average([4, 8]) == 6
+assert average([]) is None
+print(average([4, 8]))
+```
+
+The faulty expression gives 12 divided by 3. There are only two entries, so the answer is 6.
+
+## Common mistake
+
+A single-fare test passes even with the original bug. Include at least one example where earlier state matters.
+
+## Explain it in your own words
+
+Which intermediate output ruled out the first iteration as the source of the error?
+
+**Optional AI tutor prompt**
+
+> I am learning debugging a running total. Ask me this question first. Which intermediate output ruled out the first iteration as the source of the error? Wait for my answer, then give me a similar exercise with different values. Offer one hint at a time and let me write the code.
+
+---
+
+[← Episode 16](episode-16.qmd) · [Course home](index.qmd) · [Episode 18 →](episode-18.qmd)

@@ -1,0 +1,87 @@
+---
+title: "Episode 5 · Decisions with if, elif and else"
+subtitle: "Python After 50 — Stage 1"
+toc: true
+---
+
+[← Episode 4](episode-04.qmd) · [Course home](index.qmd) · [Episode 6 →](episode-06.qmd)
+
+**Stage 1 · Getting started** · 20–30 minutes
+
+Choose a delivery charge at a price boundary.
+
+[Open Episode 5 in Google Colab](https://colab.research.google.com/github/CraigBower/craig-bower-research-portfolio/blob/main/python-after-50/notebooks/episode-05.ipynb){.btn .btn-primary} · [Download notebook](https://raw.githubusercontent.com/CraigBower/craig-bower-research-portfolio/main/python-after-50/notebooks/episode-05.ipynb)
+
+## Predict
+
+Delivery is free on orders of £30 or more. Would an order of exactly £30 qualify?
+
+Save a copy in Colab. Run the cells in order with **Shift + Enter**. Predict each result before running it.
+
+## First experiment
+
+A comparison gives `True` or `False`. The symbol >= includes equality. An if statement runs its indented lines only when its condition is true.
+
+```python
+order = 30
+print(order >= 30)
+if order >= 30:
+    print("Free delivery")
+else:
+    print("Delivery costs £4")
+```
+
+## How it works
+
+You get `True` and free delivery. Change the order to 29. Now add a middle band. Python checks the conditions in order and stops at the first match.
+
+```python
+order = 25
+if order >= 30:
+    charge = 0
+elif order >= 20:
+    charge = 2
+else:
+    charge = 4
+print(order + charge)
+```
+
+The first test fails, the second passes and the total is £27. Try 19, 20, 29 and 30. The totals should be 23, 22, 31 and 30.
+
+## Your turn
+
+A library allows 14 days. Print "Overdue" above 14, "Due today" at 14 and "On loan" below 14. Test 13, 14 and 15.
+
+```python
+# Try your solution here before reading on.
+```
+
+## Worked answer
+
+```python
+days = 14
+if days > 14:
+    print("Overdue")
+elif days == 14:
+    print("Due today")
+else:
+    print("On loan")
+```
+
+The three cases give On loan, Due today and Overdue. A single = assigns a value. Two equals signs compare values.
+
+## Common mistake
+
+Putting the £20 test first catches £30 orders too. Start with the highest threshold when checking minimum spends.
+
+## Explain it in your own words
+
+Which input would reveal an accidental > instead of >=?
+
+**Optional AI tutor prompt**
+
+> I am learning decisions with if, elif and else. Ask me this question first. Which input would reveal an accidental > instead of >=? Wait for my answer, then give me a similar exercise with different values. Offer one hint at a time and let me write the code.
+
+---
+
+[← Episode 4](episode-04.qmd) · [Course home](index.qmd) · [Episode 6 →](episode-06.qmd)

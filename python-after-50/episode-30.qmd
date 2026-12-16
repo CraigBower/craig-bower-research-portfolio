@@ -1,0 +1,87 @@
+---
+title: "Episode 30 · Multithreading and waiting"
+subtitle: "Python After 50 — Stage 6"
+toc: true
+---
+
+[← Episode 29](episode-29.qmd) · [Course home](index.qmd) · [Episode 31 →](episode-31.qmd)
+
+**Stage 6 · Advanced Python** · 30–45 minutes
+
+Overlap independent waits and preserve the order of results.
+
+[Open Episode 30 in Google Colab](https://colab.research.google.com/github/CraigBower/craig-bower-research-portfolio/blob/main/python-after-50/notebooks/episode-30.ipynb){.btn .btn-primary} · [Download notebook](https://raw.githubusercontent.com/CraigBower/craig-bower-research-portfolio/main/python-after-50/notebooks/episode-30.ipynb)
+
+## Predict
+
+Imagine three branches reporting their daily sales. Can one program wait for all three replies at once?
+
+Save a copy in Colab. Run the cells in order with **Shift + Enter**. Predict each result before running it.
+
+## First experiment
+
+A thread is a path of execution within one process. Threads share memory. Here sleep imitates a slow reply without contacting any real service. perf_counter measures elapsed time.
+
+```python
+from time import sleep, perf_counter
+from concurrent.futures import ThreadPoolExecutor
+def fetch(branch):
+    sleep(0.05)
+    return branch.upper()
+
+branches = ["east", "west", "north"]
+start = perf_counter()
+serial = [fetch(b) for b in branches]
+print(serial, perf_counter() - start)
+```
+
+## How it works
+
+The list comprehension calls fetch once for each branch. The waits add to about 0.15 seconds plus overhead. Now use a pool with at most three threads.
+
+```python
+start = perf_counter()
+with ThreadPoolExecutor(max_workers=3) as pool:
+    parallel = list(pool.map(fetch, branches))
+print(parallel, perf_counter() - start)
+assert parallel == serial
+```
+
+map returns results in input order. The waits can overlap, so elapsed time may approach one wait. The with block shuts down the pool. These timings say little about work dominated by Python arithmetic.
+
+## Your turn
+
+Run six waits with two workers. Estimate the minimum number of batches before timing. Keep all results and verify the order.
+
+```python
+# Try your solution here before reading on.
+```
+
+## Worked answer
+
+```python
+jobs = branches * 2
+start = perf_counter()
+with ThreadPoolExecutor(max_workers=2) as pool:
+    results = list(pool.map(fetch, jobs))
+print(results, perf_counter() - start)
+assert results == serial * 2
+```
+
+Two workers handle six equal waits in roughly three batches. Other activity on the machine can add delays.
+
+## Common mistake
+
+Shared updates can interfere with each other. Here workers return individual results and the calling thread collects them.
+
+## Explain it in your own words
+
+Why might adding a seventh worker make little difference for six jobs?
+
+**Optional AI tutor prompt**
+
+> I am learning multithreading and waiting. Ask me this question first. Why might adding a seventh worker make little difference for six jobs? Wait for my answer, then give me a similar exercise with different values. Offer one hint at a time and let me write the code.
+
+---
+
+[← Episode 29](episode-29.qmd) · [Course home](index.qmd) · [Episode 31 →](episode-31.qmd)
