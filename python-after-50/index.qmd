@@ -1,25 +1,111 @@
 ---
-title: "Python After 50"
-subtitle: "From your first line of code to artificial intelligence"
+pagetitle: "AI at Work"
+description: "Use your professional judgement and a little Python to check AI-generated reports, test business rules and challenge forecasts."
+body-classes: aw-landing
 page-layout: full
 toc: false
 ---
 
-::: {.hero}
-<div class="status" style="font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#2f7d4f;">Free course · No prior experience needed</div>
+```{=html}
+<div class="aw-start">
+  <div class="aw-intro">
+    <p class="aw-kicker">AI at Work &nbsp; / &nbsp; Free practical workshops</p>
+    <h1>Would you sign off on this AI report?</h1>
+    <p>You know which figures look odd, which exceptions matter and what your colleagues will ask. That’s where we’ll start.</p>
+    <p>Use a little Python to check an AI answer and show someone else why you trust it. No coding experience needed.</p>
+    <a href="#workshops" class="aw-main">Choose a workshop ↓</a>
+    <a href="#episode-guide" class="aw-link">Browse all 42 lessons</a>
+  </div>
+  <section class="aw-case" aria-labelledby="case-heading">
+    <p class="aw-kicker">Try it here &nbsp; / &nbsp; 2 minutes</p>
+    <h2 id="case-heading">The Monday report</h2>
+    <p>Two teams handled every order last week. An AI assistant drafted this line for the meeting.</p>
+    <blockquote>“We delivered 70% of all orders on time.”</blockquote>
+    <table><caption class="visually-hidden">Last week’s orders by team</caption>
+    <thead><tr><th scope="col">Team</th><th scope="col">On time</th><th scope="col">Rate</th></tr></thead>
+    <tbody><tr><th scope="row">East</th><td>9 of 10</td><td>90%</td></tr>
+    <tr><th scope="row">West</th><td>45 of 90</td><td>50%</td></tr></tbody></table>
+    <p><strong>What would you put in the report?</strong></p>
+    <div class="aw-choices" role="group" aria-label="Choose a response">
+      <button type="button" aria-pressed="false" data-reason="mean">Keep 70%</button>
+      <button type="button" aria-pressed="false" data-reason="total">Change to 54%</button>
+      <button type="button" aria-pressed="false" data-reason="ask">Ask for more data</button>
+    </div>
+    <div class="aw-reply" role="status" aria-live="polite" aria-atomic="true"></div>
+    <noscript>54 of the 100 orders were on time. The 70% figure gives the two teams equal weight.</noscript>
+  </section>
+</div>
+<script>
+(() => {
+  const panel = document.querySelector('.aw-case');
+  const messages = {
+    mean: '70% is the mean of the two team rates. That gives East the same weight as West, even though West handled nine times as many orders.',
+    total: 'Yes. You counted orders. East delivered 9 on time and West delivered 45, giving 54 of the 100 orders.',
+    ask: 'If you only had the rates, you’d need the order counts. Here you have both, and the two teams cover every order.'
+  };
+  panel.querySelectorAll('button').forEach(btn => btn.addEventListener('click', () => {
+    panel.querySelectorAll('button').forEach(other => other.setAttribute('aria-pressed', String(btn === other)));
+    const answer = panel.querySelector('.aw-reply');
+    answer.textContent = messages[btn.dataset.reason];
+    const p = document.createElement('p');
+    p.textContent = 'The figure to report is 54 of 100 orders on time (54%). Next time you see a percentage, ask “What exactly are we counting?”';
+    answer.append(p);
+  }));
+})();
+</script>
+```
 
-## Learning something new has no age limit.
+## What would help you at work this week? {#workshops}
 
-Whether you are changing career, approaching retirement, returning to study or simply curious about technology, this course is for you. We will learn Python from scratch and gradually build towards data analysis, artificial intelligence and scientific simulations.
+Pick one workshop. Each starts with a plausible AI draft and ends with something you can use again. The examples are fictional. You can do the checks on the page or run the supplied Python in Google Colab.
 
-No expensive software. No assumed programming experience. No advanced mathematics required to get started.
+:::: {.aw-grid}
+::: {.aw-option}
+**15 minutes · Reporting**
 
-[Start Episode 1 →](episode-01.qmd){.btn .btn-primary .btn-lg}
+### [Check a headline figure](check-a-report.qmd)
+
+Work out when a convincing percentage misrepresents your results. Take away a corrected management note and a calculation you can reuse across teams or sites.
+
+[Check the figures →](check-a-report.qmd)
 :::
 
-## Why I started this course
+::: {.aw-option}
+**20 minutes · Operations**
 
-I'm Craig Bower. Before working in artificial intelligence research, I served in signals intelligence in the Royal Corps of Signals, taught mathematics for ten years and completed a PhD working on the Large Hadron Collider at CERN.
+### [Test an automated rule](test-a-rule.qmd)
+
+An AI assistant has written a rule for handling late requests. Find the case it gets wrong and leave with a set of tests for your own procedure.
+
+[Test the rule →](test-a-rule.qmd)
+:::
+
+::: {.aw-option}
+**25 minutes · Planning**
+
+### [Challenge a forecast](challenge-a-forecast.qmd)
+
+A proposed forecast could change the staff rota. Compare it with last week’s numbers and write a recommendation you can defend.
+
+[Compare forecasts →](challenge-a-forecast.qmd)
+:::
+::::
+
+## Bring a problem you know well
+
+Think of a report you review, a request you approve or a rota you prepare. What would an experienced colleague notice that someone reading the written instructions might miss? Write down one example with an answer you know. That becomes your first test.
+
+Try this prompt with a fictional version of your problem. Keep confidential information out of the example.
+
+> Before you write any Python, tell me what decision you think I’m making. List your assumptions. Ask me about one exception that could change the answer. Then give me a calculation I can check by hand and a short Python version I can run. Wait for me to check both before recommending an action.
+
+## Why I started Python After 50 {#why-i-started-this-course}
+
+At 50, I failed a coding task. I’d served in the Royal Corps of Signals, taught maths for ten years and done doctoral research on the ALICE detector at CERN. I knew how to tackle difficult problems. Writing code under time pressure was a different skill.
+
+One habit from teaching has stayed with me. When someone gives you an answer, ask them to show their working. With AI, I’d add a second question. **What example could I use to prove this answer wrong?**
+
+I called this project *Python After 50* because that’s when I started it. You can start at any age. If you’ve spent years spotting gaps in a plan or explaining why last month’s figures look unusual, bring that experience with you.
 
 ::: {.project-grid .journey-gallery}
 
@@ -49,27 +135,26 @@ Working on the Large Hadron Collider at CERN.
 
 :::
 
-At 50, I failed a coding task. It made me realise something: with artificial intelligence changing how we write computer programs, perhaps we need to change how we learn programming too.
-
-I want to help adults learn to use Python and AI with confidence, drawing on the experience they already have. We will use ChatGPT and Claude as learning partners, but understanding, testing and explaining our own code will always be the goal.
-
 ## Course roadmap
 
-Follow the 33 core lessons, then choose the nine-episode scientific machine learning extension. At one episode per week, the full course takes 42 weeks. Each stage builds on the earlier ones.
+Start with [your first Python program](episode-01.qmd) if you want to learn from scratch. If you came for a particular task, use these milestones to choose where to go next. The times above are estimates for the standalone workshops.
 
-| Stage | Topics |
-|---|---|
-| 1 · Getting started | Colab, variables, numbers, text, decisions, lists and loops |
-| 2 · Thinking like a programmer | Functions, dictionaries, breaking problems down, handling errors and working with files |
-| 3 · Writing better programs | Classes, objects, modules, testing, debugging and Git |
-| 4 · Working with data | NumPy, pandas, charts, statistics and practical data projects |
-| 5 · Artificial intelligence | Machine learning, gradient descent, PyTorch, neural networks and training |
-| 6 · Advanced Python | Performance, multithreading, multiprocessing, asynchronous programming and a practical final project |
-| 7 · Scientific machine learning | Physical models, PINNs, PID, MPC, reinforcement learning, self-learning digital twins and three final projects |
+| If you want to… | Start here | What you can take away |
+|---|---|---|
+| Check a calculation | [01–07 · Getting started](episode-01.qmd) | A budget you can change and check by hand |
+| Reuse a weekly task | [08–12 · Problem solving](episode-08.qmd) | A program that reads a log and saves a summary |
+| Check a change before relying on it | [13–18 · Writing better programs](episode-13.qmd) | Repeatable tests and a record of changes |
+| Explain a gap in a report | [19–23 · Working with data](episode-19.qmd) | A chart and a finding that accounts for missing records |
+| Judge a prediction | [24–28 · Artificial intelligence](episode-24.qmd) | An error comparison against a simple alternative |
+| Speed up routine work | [29–33 · Advanced Python](episode-29.qmd) | A timing comparison and a café shift forecast |
+| Explore how a system responds to change | [34–42 · Scientific machine learning](episode-34.qmd) | A simulation comparing controllers, testing sensors or coordinating Mars rovers |
 
 ## Episode guide
 
-### Stage 1 · Getting started
+Choose a stage to see its lessons. All 42 original episodes are available. The three workshops are independent starting points.
+
+<details class="aw-stage" id="stage-1-getting-started">
+<summary>Stage 1 · Getting started</summary>
 
 - **[01 · Your first Python program](episode-01.qmd)** — Run your first instruction in Google Colab.
 - **[02 · Variables and values](episode-02.qmd)** — Use named values to build a day-out budget.
@@ -79,7 +164,10 @@ Follow the 33 core lessons, then choose the nine-episode scientific machine lear
 - **[06 · Lists and positions](episode-06.qmd)** — Keep a week's readings in order and correct one entry.
 - **[07 · Loops and running totals](episode-07.qmd)** — Count days above a goal and track a running total.
 
-### Stage 2 · Thinking like a programmer
+</details>
+
+<details class="aw-stage" id="stage-2-thinking-like-a-programmer">
+<summary>Stage 2 · Thinking like a programmer</summary>
 
 - **[08 · Functions and return values](episode-08.qmd)** — Write a reusable fare calculator.
 - **[09 · Dictionaries and named values](episode-09.qmd)** — Look up prices by name and build a bill.
@@ -87,7 +175,10 @@ Follow the 33 core lessons, then choose the nine-episode scientific machine lear
 - **[11 · Handling errors](episode-11.qmd)** — Keep valid readings and report the entries you could not use.
 - **[12 · Working with files](episode-12.qmd)** — Save a small walking log and read it back.
 
-### Stage 3 · Writing better programs
+</details>
+
+<details class="aw-stage" id="stage-3-writing-better-programs">
+<summary>Stage 3 · Writing better programs</summary>
 
 - **[13 · Classes and methods](episode-13.qmd)** — Define a walking log that remembers its own entries.
 - **[14 · Objects and shared references](episode-14.qmd)** — Tell the difference between a second object and a second name.
@@ -96,7 +187,10 @@ Follow the 33 core lessons, then choose the nine-episode scientific machine lear
 - **[17 · Debugging a running total](episode-17.qmd)** — Find the first point where a program goes wrong.
 - **[18 · Git and local version history](episode-18.qmd)** — Save two versions of a Python file and inspect the change.
 
-### Stage 4 · Working with data
+</details>
+
+<details class="aw-stage" id="stage-4-working-with-data">
+<summary>Stage 4 · Working with data</summary>
 
 - **[19 · NumPy arrays](episode-19.qmd)** — Convert a whole series of readings in one calculation.
 - **[20 · Tables with pandas](episode-20.qmd)** — Filter journey records and compare groups.
@@ -104,7 +198,10 @@ Follow the 33 core lessons, then choose the nine-episode scientific machine lear
 - **[22 · Statistics and unusual values](episode-22.qmd)** — Compare the mean, median and spread of a small sample.
 - **[23 · Data project · A community café](episode-23.qmd)** — Clean a small sales diary and write a defensible finding.
 
-### Stage 5 · Artificial intelligence
+</details>
+
+<details class="aw-stage" id="stage-5-artificial-intelligence">
+<summary>Stage 5 · Artificial intelligence</summary>
 
 - **[24 · Machine learning and a baseline](episode-24.qmd)** — Predict an unseen value and measure the error.
 - **[25 · Gradient descent by hand](episode-25.qmd)** — Improve a prediction one small step at a time.
@@ -112,7 +209,10 @@ Follow the 33 core lessons, then choose the nine-episode scientific machine lear
 - **[27 · Inside a neural network](episode-27.qmd)** — Trace one prediction through two hidden units.
 - **[28 · Training and evaluating a network](episode-28.qmd)** — Learn a curved relationship and compare it with a simple baseline.
 
-### Stage 6 · Advanced Python
+</details>
+
+<details class="aw-stage" id="stage-6-advanced-python">
+<summary>Stage 6 · Advanced Python</summary>
 
 - **[29 · Measuring performance](episode-29.qmd)** — Compare two implementations without changing the answer.
 - **[30 · Multithreading and waiting](episode-30.qmd)** — Overlap independent waits and preserve the order of results.
@@ -120,7 +220,10 @@ Follow the 33 core lessons, then choose the nine-episode scientific machine lear
 - **[32 · Asynchronous programming](episode-32.qmd)** — Schedule several waits on a single event loop.
 - **[33 · Final project · Planning a café shift](episode-33.qmd)** — Build a reproducible forecast, test it and write a short recommendation.
 
-### Stage 7 · Scientific machine learning
+</details>
+
+<details class="aw-stage" id="stage-7-scientific-machine-learning">
+<summary>Stage 7 · Scientific machine learning</summary>
 
 Begin with Episodes 24–28 if you are new to training networks. Each notebook runs independently in a standard CPU runtime. All examples use simulations or invented readings.
 
@@ -141,11 +244,22 @@ Complete one or try all three. Each project includes a brief, starter code, evid
 
 ![The Mars mission compares three rovers exploring independently with the same team sharing a map.](figures/chart-42-6.svg)
 
+</details>
+
 ## How we will learn
 
-Every episode has a worked example, a small exercise to try independently, an explanation of common mistakes, and an optional AI tutor prompt. Use Google Colab in your browser and take the course at your own pace. Examples will include everyday tasks such as household budgeting, travel planning, energy use and organising information.
+**Predict → Run → Check → Explain.** Decide what you expect first. Run the code, try an example that could break it and explain the result to someone who has to act on it. If the answer changes your decision, keep a record of the test that convinced you.
 
-**Predict → Write → Run → Explain.** Before asking AI to fix or extend your program, try to predict what it will do. Then test the answer yourself.
-
-The lessons are free to read and download. Videos will complement selected lessons when available; they are not required to complete the course.
-
+```{=html}
+<script>
+(() => {
+ function revealStage() {
+   const target = document.getElementById(location.hash.slice(1));
+   const stage = target && target.closest('details.aw-stage');
+   if (stage) {stage.open = true; target.scrollIntoView();}
+ }
+ addEventListener('hashchange', revealStage);
+ revealStage();
+})();
+</script>
+```

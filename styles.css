@@ -111,3 +111,35 @@ blockquote {
     color: #0b2341;
     font-size: 1.2rem;
 }
+
+/* AI at Work course entrance */
+.aw-start {display:grid;grid-template-columns:1fr 1.12fr;align-items:center;gap:clamp(1.4rem,4vw,4rem);padding:1.8rem 0 1.4rem}
+.aw-intro h1 {font-size:clamp(2.2rem,4.6vw,3.85rem);line-height:1.07;letter-spacing:-.042em;margin:1.1rem 0 1.35rem;text-wrap:balance}
+.aw-intro p:not(.aw-kicker){font-size:1.13rem;line-height:1.6}
+.aw-kicker,.aw-option p:first-child {font-size:.8rem;color:#146050;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.aw-case {background:#f1f6f4;border-top:5px solid #127361;border-radius:4px 4px 14px 14px;padding:clamp(1rem,2.4vw,2rem);line-height:1.45}
+.aw-case h2 {margin:0 0 .8rem;padding:0;border:0;font-size:1.65rem}
+.aw-case blockquote {border:0;background:white;color:#132f49;font-weight:650;border-radius:8px;padding:.9rem 1rem;margin:0 0 .75rem}
+.aw-case table {width:100%;margin-bottom:1rem}
+.aw-case th,.aw-case td {padding:.34rem .2rem;text-align:right;border-bottom:1px solid #c4d6d1}
+.aw-case th:first-child {text-align:left}
+.aw-choices {display:flex;gap:.45rem;flex-wrap:wrap}
+.aw-choices button,.aw-main {font-weight:650;font-size:.94rem;line-height:1.4;border-radius:7px;padding:.65rem .8rem;color:#113d3b;background:white;border:1px solid #427269;cursor:pointer}
+.aw-main,.aw-choices button[aria-pressed=true] {display:inline-block;background:#0c6052;color:white;text-decoration:none}
+.aw-choices button:hover,.aw-main:hover {background:#0b2341;color:white}
+.aw-link {display:inline-block;font-weight:600;font-size:.94rem;margin:.9rem .6rem}
+.aw-reply:not(:empty) {border-top:1px solid #a4c6ba;padding-top:1rem;margin-top:1rem}
+.aw-reply p {margin:.6rem 0 0;font-weight:600}
+.aw-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:1.6rem 0 2rem}
+.aw-option {background:#f5f8fb;border-radius:10px;padding:1.3rem;line-height:1.55}
+.aw-option h3 {font-size:1.32rem;margin-top:.4rem}
+.aw-option h3 a {color:#0b2341;text-decoration:none}
+.aw-option h3 a:hover {text-decoration:underline}
+.aw-option p:last-child {margin:0;font-weight:600}
+.aw-stage {margin:.7rem 0;padding:.85rem 1rem;border:1px solid #c9d8e2;border-radius:8px}
+.aw-stage summary {font-size:1.1rem;color:#123d68;font-weight:700;cursor:pointer}
+.aw-stage[open] summary {margin-bottom:1rem}
+.aw-stage li {margin-bottom:.7rem}
+@media(max-width:900px){.aw-start,.aw-grid {grid-template-columns:1fr}.aw-start{padding-top:.6rem}.aw-link{margin-left:0;margin-right:1rem}.aw-main{margin-right:1rem}.aw-case table{font-size:.95rem}}
+
+.aw-landing #title-block-header {display:none}

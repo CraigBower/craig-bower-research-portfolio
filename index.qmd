@@ -24,14 +24,14 @@ A recurring question across my work is: <strong>how can an intelligent system le
 </div>
 :::
 
-## Learn Python
+## AI at Work
 
 ::: {.project-card}
-### [Python After 50](python-after-50/index.qmd)
+### [Would you sign off on this AI report?](python-after-50/index.qmd)
 
-A free, beginner-friendly course for adults learning Python and artificial intelligence. Start with your first line of code and build up to data analysis, PyTorch and advanced programming, with AI as a learning partner.
+Try a two-minute challenge using the judgement you already bring to work. Then check a report, test an automated rule or compare a forecast with your current approach. Each free workshop includes ready-to-run Python and a practical example you can adapt.
 
-[Explore the course →](python-after-50/index.qmd)
+[Try the challenge →](python-after-50/index.qmd)
 :::
 
 ## Selected research

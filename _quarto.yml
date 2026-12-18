@@ -18,7 +18,7 @@ website:
       - href: writing.qmd
         text: Writing
       - href: python-after-50/index.qmd
-        text: Python After 50
+        text: AI at Work
       - href: about.qmd
         text: About
     right:
