@@ -2590,11 +2590,11 @@
     "text": "A recurring question across my work is: how can an intelligent system learn reliably when observations are sparse, uncertainty matters and acquiring new information is costly?"
   },
   {
-    "objectID": "index.html#learn-python",
-    "href": "index.html#learn-python",
+    "objectID": "index.html#free-courses",
+    "href": "index.html#free-courses",
     "title": "\n Dr. Craig Bower\n",
-    "section": "Learn Python",
-    "text": "Learn Python\n\nPython After 50\nA free, beginner-friendly course for adults learning Python and artificial intelligence. Start with your first line of code and build up to data analysis, PyTorch and advanced programming, with AI as a learning partner.\nExplore the course →"
+    "section": "Free courses",
+    "text": "Free courses\n\n\nPython After 50\nLearn to write Python · 42 lessons\nStart with your first line of code. Build up to analysing data, training neural networks and running a cooperative Mars rover simulation.\nExplore Python After 50 →\n\n\nAI at Work\nCheck AI-generated work · 3 short workshops\nUse your professional judgement to check a report, test an automated rule and challenge a forecast. No programming experience required.\nTry the two-minute challenge →"
   },
   {
     "objectID": "index.html#selected-research",
@@ -2616,6 +2616,76 @@
     "title": "\n Dr. Craig Bower\n",
     "section": "Latest writing",
     "text": "Latest writing\n\nHyperFlux: Building a Scientific Digital Twin That Learns\nVariable-Interaction Graph Networks: learning the interactions that actually exist\nABBDA: Learning Where to Look\nPeCNO: Physics-Enforced Continuous Neural Operator"
+  },
+  {
+    "objectID": "ai-at-work/notebooks/test-a-rule.html",
+    "href": "ai-at-work/notebooks/test-a-rule.html",
+    "title": "AI at Work · Test an automated rule",
+    "section": "",
+    "text": "20 minutes · For anyone who approves requests, handles exceptions or checks a process before it goes live.\nUse the fictional records here. Before you run each block, predict what it will show. In Colab, save a copy and press Shift + Enter to run each cell in order.\nAn internal team promises to follow up after three full working days. The system supplies the number of completed working days. A closed request must never trigger a reminder. At exactly three days the request is still within the agreed window.&gt; Illustrative AI draft &gt; I’ll send a reminder on day three or later to make sure nothing slips through.## Decide on the difficult casesWrite down your expected action for an open request at two, three and four days. What if the four-day request was closed yesterday? Choose the case you think will expose a mistake.\ndef draft(days, closed):    return days &gt;= 3print(draft(3, False))print(draft(4, True))\nBoth answers are True, meaning the draft would send both reminders. In Python, the equals sign in &gt;= includes the boundary. Also notice that the draft takes a closed flag and then ignores it.## Write the acceptance testsEach row contains a day count, a closed flag and the answer you expect. Set the answers using the written rule. Ask a colleague to check the cases before changing the implementation.\ncases = [(2, False, False), (3, False, False),         (4, False, True), (4, True, False)]def check(rule):    failed = 0    for days, closed, expected in cases:        actual = rule(days, closed)        if actual != expected:            failed += 1            print(\"Review\", days, \"days, closed =\", closed)    return failedprint(\"Failed cases\", check(draft))\nCheck by hand. The draft fails two of the four cases. A single test using an open four-day request would have passed.## Make one change and test againRequire both conditions. The request must be open and the completed day count must exceed three. Add a late closed request to guard against a fix that special-cases day four.\ndef reminder(days, closed):    return not closed and days &gt; 3cases.append((10, True, False))assert check(reminder) == 0print(\"All five cases passed\")\nYour acceptance checklist&gt; Test one case just below the limit, one exactly at it, one above it and one where an exception overrides the rule. Record the expected action before running each test. Keep each example that exposed a mistake.Take it to work. Pick one process you know well. Change “after” to “on or after”. Which expected result changes? Agree the wording with the process owner. These tests assume the upstream system has already counted working days correctly.Ask AI to challenge you. “What assumption have we made about the day count? Give me an example involving a weekend or a reopened request and ask me what should happen.”"
+  },
+  {
+    "objectID": "ai-at-work/notebooks/test-a-rule.html#choose-another-workshop--check-a-headline-figure--challenge-a-forecastapply-the-checks-to-your-own-work",
+    "href": "ai-at-work/notebooks/test-a-rule.html#choose-another-workshop--check-a-headline-figure--challenge-a-forecastapply-the-checks-to-your-own-work",
+    "title": "AI at Work · Test an automated rule",
+    "section": "Choose another workshop- Check a headline figure- Challenge a forecastApply the checks to your own work",
+    "text": "Choose another workshop- Check a headline figure- Challenge a forecastApply the checks to your own work"
+  },
+  {
+    "objectID": "ai-at-work/notebooks/challenge-a-forecast.html",
+    "href": "ai-at-work/notebooks/challenge-a-forecast.html",
+    "title": "AI at Work · Challenge a forecast",
+    "section": "",
+    "text": "25 minutes · For anyone who plans capacity, staffing or supplies and has been asked to rely on a prediction.\nUse the fictional records here. Before you run each block, predict what it will show. In Colab, save a copy and press Shift + Enter to run each cell in order.\nYour team runs a weekly advice session. A supplier has proposed a new way to predict attendance. You usually plan for the previous week’s turnout. The supplier recorded its predictions before each session.&gt; Illustrative AI draft &gt; The new forecast missed by just two people on average. We should use it for next month’s rota.## Decide what would convince youWould an error of two people be good enough if last week’s attendance were already a better guide? Decide which comparison you need before you see the results. For this exercise, count an overestimate and an underestimate of the same size equally.\nactual = [20, 21, 22, 21, 23]proposed = [23, 20, 23, 21]previous_week = actual[:-1]observed = actual[1:]print(\"Actual for weeks 2 to 5\", observed)print(\"Previous-week forecast\", previous_week)\nThe first week supplies the first comparison forecast. Each value in the previous-week list was known at the time of the decision. The two methods must predict the same four weeks.## Compare the size of each missSubtract each forecast from what actually happened. The function abs removes the sign so that an overestimate cannot cancel out an underestimate. Divide the sum by the number of sessions.\ndef score(predictions, results):    if len(predictions) != len(results) or not results:        raise ValueError(\"Check the weeks match\")    misses = [abs(a - p) for a, p in zip(results, predictions)]    return misses, sum(misses) / len(misses)print(\"Supplier\", score(proposed, observed))print(\"Previous week\", score(previous_week, observed))\nCheck by hand. The supplier misses by 2, 2, 2 and 2. Your existing approach misses by 1, 1, 1 and 2. The average errors are 2 and 1.25 people respectively.## Bring your experience to the choiceWhat if an understaffed session matters more than paying for spare capacity? Try a penalty of three points per person underestimated and one per person overestimated. This is an illustrative scoring rule. Agree the real consequences with colleagues.\ndef penalty(predictions):    return sum(3 * max(a-p, 0) + max(p-a, 0)               for a, p in zip(observed, predictions))print(\"Supplier\", penalty(proposed))print(\"Previous week\", penalty(previous_week))\nYour recommendation&gt; Keep the current approach while we collect more evidence. On the same four sessions, the previous-week forecast missed by 1.25 people on average against 2 for the supplier. It also had the lower weighted penalty, 13 points against 16. We should record both forecasts in advance for the next four sessions and check again before changing the rota.Take it to work. Identify what people already do when no forecast is available. Record that comparison alongside the proposed one. Keep the dates and the time each prediction was made.Ask AI to challenge you. “What information might have leaked into these predictions? Suggest one reason the next four sessions could differ from the last four.”"
+  },
+  {
+    "objectID": "ai-at-work/notebooks/challenge-a-forecast.html#choose-another-workshop--check-a-headline-figure--test-an-automated-ruleapply-the-checks-to-your-own-work",
+    "href": "ai-at-work/notebooks/challenge-a-forecast.html#choose-another-workshop--check-a-headline-figure--test-an-automated-ruleapply-the-checks-to-your-own-work",
+    "title": "AI at Work · Challenge a forecast",
+    "section": "Choose another workshop- Check a headline figure- Test an automated ruleApply the checks to your own work",
+    "text": "Choose another workshop- Check a headline figure- Test an automated ruleApply the checks to your own work"
+  },
+  {
+    "objectID": "ai-at-work/check-a-report.html",
+    "href": "ai-at-work/check-a-report.html",
+    "title": "Check a headline figure",
+    "section": "",
+    "text": "← Back to AI at Work\n15 minutes · For anyone who prepares a monthly report or reviews someone else’s figures.\nUse the fictional records here. Before you run each block, predict what it will show. In Colab, save a copy and press Shift + Enter to run each cell in order.\nRun the example in Colab\nYou’re about to tell a client what proportion of orders arrived on time. East delivered 9 of 10 on time and West delivered 45 of 90. The teams handled separate orders and these are all the orders due that week."
+  },
+  {
+    "objectID": "ai-at-work/check-a-report.html#decide-what-counts",
+    "href": "ai-at-work/check-a-report.html#decide-what-counts",
+    "title": "Check a headline figure",
+    "section": "Decide what counts",
+    "text": "Decide what counts\nWhat did the client ask about, an average team or an individual order? Before running the calculation, write down what belongs in the denominator. If West handles most of the work, which team’s result should the overall figure be closer to?\neast = 9 / 10\nwest = 45 / 90\ndraft = (east + west) / 2\nprint(f\"Average of the two team rates: {draft:.0%}\")\nThe draft’s arithmetic works. The issue is what that arithmetic measures. Averaging team rates gives a ten-order team as much influence as a ninety-order team."
+  },
+  {
+    "objectID": "ai-at-work/check-a-report.html#reconstruct-the-figure",
+    "href": "ai-at-work/check-a-report.html#reconstruct-the-figure",
+    "title": "Check a headline figure",
+    "section": "Reconstruct the figure",
+    "text": "Reconstruct the figure\nCount the deliveries first. Then divide by the number due. The slash means division. The percentage format rounds the display to a whole percentage.\ndef delivery_note(on_time, due):\n    if len(on_time) != len(due) or not due:\n        raise ValueError(\"Supply one pair of counts per team\")\n    for ok, total in zip(on_time, due):\n        if not (0 &lt;= ok &lt;= total):\n            raise ValueError(\"Check the counts\")\n    delivered = sum(on_time)\n    orders = sum(due)\n    if orders == 0:\n        return \"No orders were due. No rate to report.\"\n    return f\"We delivered {delivered} of {orders} orders on time ({delivered/orders:.0%}).\"\n\nprint(delivery_note([9, 45], [10, 90]))\nCheck by hand. The total is 9 + 45 = 54 on-time deliveries out of 10 + 90 = 100 orders. The result lies much closer to West’s 50%."
+  },
+  {
+    "objectID": "ai-at-work/check-a-report.html#try-to-catch-a-mistake",
+    "href": "ai-at-work/check-a-report.html#try-to-catch-a-mistake",
+    "title": "Check a headline figure",
+    "section": "Try to catch a mistake",
+    "text": "Try to catch a mistake\nImagine both teams handled ten orders. East delivered nine on time and West five. The two methods now agree. Why would testing only this example give you false reassurance? Then try a week with no orders.\nprint(delivery_note([9, 5], [10, 10]))\nprint(delivery_note([0, 0], [0, 0]))\nassert delivery_note([9, 45], [10, 90]).endswith(\"(54%).\")\nYour management note\n\nWe delivered 54 of 100 orders on time (54%). The previous draft reported 70%, the unweighted average of the two team rates. We used individual orders because that is what the client asked about.\n\nTake it to work. Replace “orders” with appointments, inspections or completed cases. Write down how you handle cancellations and duplicates before adding counts. If two teams recorded the same case, resolve the overlap first.\nAsk AI to challenge you. “Give me two teams for which the two averages agree and two for which they differ sharply. Hide your answers until I’ve calculated mine.”"
+  },
+  {
+    "objectID": "ai-at-work/check-a-report.html#choose-another-workshop",
+    "href": "ai-at-work/check-a-report.html#choose-another-workshop",
+    "title": "Check a headline figure",
+    "section": "Choose another workshop",
+    "text": "Choose another workshop\n\nTest an automated rule\nChallenge a forecast\n\nApply the checks to your own work"
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "About",
+    "section": "",
+    "text": "I am a mathematician and machine-learning researcher working on scientific AI, sequential decision-making and uncertainty-aware intelligent systems.\nMy research has spanned high-energy physics, scientific machine learning, digital twins, online change detection, environmental modelling and adaptive scientific computation. Across these areas, I am particularly interested in methods that have to operate with incomplete observations, expensive data and systems whose behaviour changes through time.\nA recurring aim in my work is to connect mathematical and algorithmic ideas with real scientific problems while remaining explicit about uncertainty, assumptions and what the available evidence does — and does not — support.\nThis portfolio is designed to explain that work to both specialist and non-specialist readers."
   },
   {
     "objectID": "ABBDA_SITE_CHANGES.html",
@@ -2667,11 +2737,116 @@
     "text": "From the repository root:\nquarto preview\nCheck the ABBDA page at the local preview URL, verify figure rendering, then run:\nquarto render"
   },
   {
-    "objectID": "about.html",
-    "href": "about.html",
-    "title": "About",
+    "objectID": "ai-at-work/challenge-a-forecast.html",
+    "href": "ai-at-work/challenge-a-forecast.html",
+    "title": "Challenge a forecast",
     "section": "",
-    "text": "I am a mathematician and machine-learning researcher working on scientific AI, sequential decision-making and uncertainty-aware intelligent systems.\nMy research has spanned high-energy physics, scientific machine learning, digital twins, online change detection, environmental modelling and adaptive scientific computation. Across these areas, I am particularly interested in methods that have to operate with incomplete observations, expensive data and systems whose behaviour changes through time.\nA recurring aim in my work is to connect mathematical and algorithmic ideas with real scientific problems while remaining explicit about uncertainty, assumptions and what the available evidence does — and does not — support.\nThis portfolio is designed to explain that work to both specialist and non-specialist readers."
+    "text": "← Back to AI at Work\n25 minutes · For anyone who plans capacity, staffing or supplies and has been asked to rely on a prediction.\nUse the fictional records here. Before you run each block, predict what it will show. In Colab, save a copy and press Shift + Enter to run each cell in order.\nRun the example in Colab\nYour team runs a weekly advice session. A supplier has proposed a new way to predict attendance. You usually plan for the previous week’s turnout. The supplier recorded its predictions before each session."
+  },
+  {
+    "objectID": "ai-at-work/challenge-a-forecast.html#decide-what-would-convince-you",
+    "href": "ai-at-work/challenge-a-forecast.html#decide-what-would-convince-you",
+    "title": "Challenge a forecast",
+    "section": "Decide what would convince you",
+    "text": "Decide what would convince you\nWould an error of two people be good enough if last week’s attendance were already a better guide? Decide which comparison you need before you see the results. For this exercise, count an overestimate and an underestimate of the same size equally.\nactual = [20, 21, 22, 21, 23]\nproposed = [23, 20, 23, 21]\nprevious_week = actual[:-1]\nobserved = actual[1:]\nprint(\"Actual for weeks 2 to 5\", observed)\nprint(\"Previous-week forecast\", previous_week)\nThe first week supplies the first comparison forecast. Each value in the previous-week list was known at the time of the decision. The two methods must predict the same four weeks."
+  },
+  {
+    "objectID": "ai-at-work/challenge-a-forecast.html#compare-the-size-of-each-miss",
+    "href": "ai-at-work/challenge-a-forecast.html#compare-the-size-of-each-miss",
+    "title": "Challenge a forecast",
+    "section": "Compare the size of each miss",
+    "text": "Compare the size of each miss\nSubtract each forecast from what actually happened. The function abs removes the sign so that an overestimate cannot cancel out an underestimate. Divide the sum by the number of sessions.\ndef score(predictions, results):\n    if len(predictions) != len(results) or not results:\n        raise ValueError(\"Check the weeks match\")\n    misses = [abs(a - p) for a, p in zip(results, predictions)]\n    return misses, sum(misses) / len(misses)\n\nprint(\"Supplier\", score(proposed, observed))\nprint(\"Previous week\", score(previous_week, observed))\nCheck by hand. The supplier misses by 2, 2, 2 and 2. Your existing approach misses by 1, 1, 1 and 2. The average errors are 2 and 1.25 people respectively."
+  },
+  {
+    "objectID": "ai-at-work/challenge-a-forecast.html#bring-your-experience-to-the-choice",
+    "href": "ai-at-work/challenge-a-forecast.html#bring-your-experience-to-the-choice",
+    "title": "Challenge a forecast",
+    "section": "Bring your experience to the choice",
+    "text": "Bring your experience to the choice\nWhat if an understaffed session matters more than paying for spare capacity? Try a penalty of three points per person underestimated and one per person overestimated. This is an illustrative scoring rule. Agree the real consequences with colleagues.\ndef penalty(predictions):\n    return sum(3 * max(a-p, 0) + max(p-a, 0)\n               for a, p in zip(observed, predictions))\n\nprint(\"Supplier\", penalty(proposed))\nprint(\"Previous week\", penalty(previous_week))\nYour recommendation\n\nKeep the current approach while we collect more evidence. On the same four sessions, the previous-week forecast missed by 1.25 people on average against 2 for the supplier. It also had the lower weighted penalty, 13 points against 16. We should record both forecasts in advance for the next four sessions and check again before changing the rota.\n\nTake it to work. Identify what people already do when no forecast is available. Record that comparison alongside the proposed one. Keep the dates and the time each prediction was made.\nAsk AI to challenge you. “What information might have leaked into these predictions? Suggest one reason the next four sessions could differ from the last four.”"
+  },
+  {
+    "objectID": "ai-at-work/challenge-a-forecast.html#choose-another-workshop",
+    "href": "ai-at-work/challenge-a-forecast.html#choose-another-workshop",
+    "title": "Challenge a forecast",
+    "section": "Choose another workshop",
+    "text": "Choose another workshop\n\nCheck a headline figure\nTest an automated rule\n\nApply the checks to your own work"
+  },
+  {
+    "objectID": "ai-at-work/index.html",
+    "href": "ai-at-work/index.html",
+    "title": "Would you sign off on this AI report?",
+    "section": "",
+    "text": "AI at Work   /   Free practical workshops\n    \n    You know which figures look odd, which exceptions matter and what your colleagues will ask. That’s where we’ll start.\n    Learn to spot hidden assumptions, test an AI answer and explain your decision. The Python examples are ready to run. No coding experience needed.\n    Choose a workshop ↓\n    Try your own example\n  \n  \n    Try it here   /   2 minutes\n    \n    Two teams handled every order last week. An AI assistant drafted this line for the meeting.\n    “We delivered 70% of all orders on time.”\n    \n\nLast week’s orders by team\n\n\nTeam\nOn time\nRate\n\n\n\n\nEast\n9 of 10\n90%\n\n\nWest\n45 of 90\n50%\n\n\n\n\n    What would you put in the report?\n    \n      Keep 70%\n      Change to 54%\n      Ask for more data\n    \n    \n    54 of the 100 orders were on time. The 70% figure gives the two teams equal weight."
+  },
+  {
+    "objectID": "ai-at-work/index.html#workshops",
+    "href": "ai-at-work/index.html#workshops",
+    "title": "Would you sign off on this AI report?",
+    "section": "What would help you at work this week?",
+    "text": "What would help you at work this week?\nStart anywhere. The three workshops take about an hour in total. Each starts with a plausible AI draft and ends with something you can use again. The examples are fictional. You can do the checks on the page or run the supplied Python in Google Colab.\n\n\n15 minutes · Reporting\n\nCheck a headline figure\nWork out when a convincing percentage misrepresents your results. Take away a corrected management note and a calculation you can reuse across teams or sites.\nCheck the figures →\n\n\n\n20 minutes · Operations\n\nTest an automated rule\nAn AI assistant has written a rule for handling late requests. Find the case it gets wrong and leave with a set of tests for your own procedure.\nTest the rule →\n\n\n\n25 minutes · Planning\n\nChallenge a forecast\nA proposed forecast could change the staff rota. Compare it with last week’s numbers and write a recommendation you can defend.\nCompare forecasts →"
+  },
+  {
+    "objectID": "ai-at-work/index.html#your-check",
+    "href": "ai-at-work/index.html#your-check",
+    "title": "Would you sign off on this AI report?",
+    "section": "Bring a problem you know well",
+    "text": "Bring a problem you know well\nThink of a report you review, a request you approve or a rota you prepare. What would an experienced colleague notice that someone reading the written instructions might miss? Write down one example with an answer you know. That becomes your first test.\nTry this prompt with a fictional version of your problem. Keep confidential information out of the example.\n\nBefore you write any Python, tell me what decision you think I’m making. List your assumptions. Ask me about one exception that could change the answer. Then give me a calculation I can check by hand and a short Python version I can run. Wait for me to check both before recommending an action."
+  },
+  {
+    "objectID": "ai-at-work/index.html#your-final-task",
+    "href": "ai-at-work/index.html#your-final-task",
+    "title": "Would you sign off on this AI report?",
+    "section": "Your final task",
+    "text": "Your final task\nChoose one decision you make regularly. Prepare a short note for a colleague using these five questions.\n\nDecision. What are we being asked to approve?\nAssumption. What did the AI take for granted?\nTest. Which example from our experience might reveal a mistake?\nEvidence. What did we expect and what actually happened?\nRecommendation. Should we use the answer, change it or ask for more evidence?\n\nYou’re finished when your colleague can repeat the check and understand why you reached your decision."
+  },
+  {
+    "objectID": "ai-at-work/notebooks/check-a-report.html",
+    "href": "ai-at-work/notebooks/check-a-report.html",
+    "title": "AI at Work · Check a headline figure",
+    "section": "",
+    "text": "15 minutes · For anyone who prepares a monthly report or reviews someone else’s figures.\nUse the fictional records here. Before you run each block, predict what it will show. In Colab, save a copy and press Shift + Enter to run each cell in order.\nYou’re about to tell a client what proportion of orders arrived on time. East delivered 9 of 10 on time and West delivered 45 of 90. The teams handled separate orders and these are all the orders due that week.&gt; Illustrative AI draft &gt; The on-time delivery rate was 70%. I averaged the two teams’ performance to give both teams equal weight.## Decide what countsWhat did the client ask about, an average team or an individual order? Before running the calculation, write down what belongs in the denominator. If West handles most of the work, which team’s result should the overall figure be closer to?\neast = 9 / 10west = 45 / 90draft = (east + west) / 2print(f\"Average of the two team rates: {draft:.0%}\")\nThe draft’s arithmetic works. The issue is what that arithmetic measures. Averaging team rates gives a ten-order team as much influence as a ninety-order team.## Reconstruct the figureCount the deliveries first. Then divide by the number due. The slash means division. The percentage format rounds the display to a whole percentage.\ndef delivery_note(on_time, due):    if len(on_time) != len(due) or not due:        raise ValueError(\"Supply one pair of counts per team\")    for ok, total in zip(on_time, due):        if not (0 &lt;= ok &lt;= total):            raise ValueError(\"Check the counts\")    delivered = sum(on_time)    orders = sum(due)    if orders == 0:        return \"No orders were due. No rate to report.\"    return f\"We delivered {delivered} of {orders} orders on time ({delivered/orders:.0%}).\"print(delivery_note([9, 45], [10, 90]))\nCheck by hand. The total is 9 + 45 = 54 on-time deliveries out of 10 + 90 = 100 orders. The result lies much closer to West’s 50%.## Try to catch a mistakeImagine both teams handled ten orders. East delivered nine on time and West five. The two methods now agree. Why would testing only this example give you false reassurance? Then try a week with no orders.\nprint(delivery_note([9, 5], [10, 10]))print(delivery_note([0, 0], [0, 0]))assert delivery_note([9, 45], [10, 90]).endswith(\"(54%).\")\nYour management note&gt; We delivered 54 of 100 orders on time (54%). The previous draft reported 70%, the unweighted average of the two team rates. We used individual orders because that is what the client asked about.Take it to work. Replace “orders” with appointments, inspections or completed cases. Write down how you handle cancellations and duplicates before adding counts. If two teams recorded the same case, resolve the overlap first.Ask AI to challenge you. “Give me two teams for which the two averages agree and two for which they differ sharply. Hide your answers until I’ve calculated mine.”"
+  },
+  {
+    "objectID": "ai-at-work/notebooks/check-a-report.html#choose-another-workshop--test-an-automated-rule--challenge-a-forecastapply-the-checks-to-your-own-work",
+    "href": "ai-at-work/notebooks/check-a-report.html#choose-another-workshop--test-an-automated-rule--challenge-a-forecastapply-the-checks-to-your-own-work",
+    "title": "AI at Work · Check a headline figure",
+    "section": "Choose another workshop- Test an automated rule- Challenge a forecastApply the checks to your own work",
+    "text": "Choose another workshop- Test an automated rule- Challenge a forecastApply the checks to your own work"
+  },
+  {
+    "objectID": "ai-at-work/test-a-rule.html",
+    "href": "ai-at-work/test-a-rule.html",
+    "title": "Test an automated rule",
+    "section": "",
+    "text": "← Back to AI at Work\n20 minutes · For anyone who approves requests, handles exceptions or checks a process before it goes live.\nUse the fictional records here. Before you run each block, predict what it will show. In Colab, save a copy and press Shift + Enter to run each cell in order.\nRun the example in Colab\nAn internal team promises to follow up after three full working days. The system supplies the number of completed working days. A closed request must never trigger a reminder. At exactly three days the request is still within the agreed window."
+  },
+  {
+    "objectID": "ai-at-work/test-a-rule.html#decide-on-the-difficult-cases",
+    "href": "ai-at-work/test-a-rule.html#decide-on-the-difficult-cases",
+    "title": "Test an automated rule",
+    "section": "Decide on the difficult cases",
+    "text": "Decide on the difficult cases\nWrite down your expected action for an open request at two, three and four days. What if the four-day request was closed yesterday? Choose the case you think will expose a mistake.\ndef draft(days, closed):\n    return days &gt;= 3\n\nprint(draft(3, False))\nprint(draft(4, True))\nBoth answers are True, meaning the draft would send both reminders. In Python, the equals sign in &gt;= includes the boundary. Also notice that the draft takes a closed flag and then ignores it."
+  },
+  {
+    "objectID": "ai-at-work/test-a-rule.html#write-the-acceptance-tests",
+    "href": "ai-at-work/test-a-rule.html#write-the-acceptance-tests",
+    "title": "Test an automated rule",
+    "section": "Write the acceptance tests",
+    "text": "Write the acceptance tests\nEach row contains a day count, a closed flag and the answer you expect. Set the answers using the written rule. Ask a colleague to check the cases before changing the implementation.\ncases = [(2, False, False), (3, False, False),\n         (4, False, True), (4, True, False)]\n\ndef check(rule):\n    failed = 0\n    for days, closed, expected in cases:\n        actual = rule(days, closed)\n        if actual != expected:\n            failed += 1\n            print(\"Review\", days, \"days, closed =\", closed)\n    return failed\n\nprint(\"Failed cases\", check(draft))\nCheck by hand. The draft fails two of the four cases. A single test using an open four-day request would have passed."
+  },
+  {
+    "objectID": "ai-at-work/test-a-rule.html#make-one-change-and-test-again",
+    "href": "ai-at-work/test-a-rule.html#make-one-change-and-test-again",
+    "title": "Test an automated rule",
+    "section": "Make one change and test again",
+    "text": "Make one change and test again\nRequire both conditions. The request must be open and the completed day count must exceed three. Add a late closed request to guard against a fix that special-cases day four.\ndef reminder(days, closed):\n    return not closed and days &gt; 3\n\ncases.append((10, True, False))\nassert check(reminder) == 0\nprint(\"All five cases passed\")\nYour acceptance checklist\n\nTest one case just below the limit, one exactly at it, one above it and one where an exception overrides the rule. Record the expected action before running each test. Keep each example that exposed a mistake.\n\nTake it to work. Pick one process you know well. Change “after” to “on or after”. Which expected result changes? Agree the wording with the process owner. These tests assume the upstream system has already counted working days correctly.\nAsk AI to challenge you. “What assumption have we made about the day count? Give me an example involving a weekend or a reopened request and ask me what should happen.”"
+  },
+  {
+    "objectID": "ai-at-work/test-a-rule.html#choose-another-workshop",
+    "href": "ai-at-work/test-a-rule.html#choose-another-workshop",
+    "title": "Test an automated rule",
+    "section": "Choose another workshop",
+    "text": "Choose another workshop\n\nCheck a headline figure\nChallenge a forecast\n\nApply the checks to your own work"
   },
   {
     "objectID": "PECNO_SITE_CHANGES.html",
