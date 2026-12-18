@@ -1,0 +1,82 @@
+---
+title: "Test an automated rule"
+subtitle: "AI at Work · Standalone workshop"
+toc: false
+---
+
+[← Back to AI at Work](index.qmd)
+
+**20 minutes** · For anyone who approves requests, handles exceptions or checks a process before it goes live.
+
+Use the fictional records here. Before you run each block, predict what it will show. In Colab, save a copy and press **Shift + Enter** to run each cell in order.
+
+[Run the example in Colab](https://colab.research.google.com/github/CraigBower/craig-bower-research-portfolio/blob/main/ai-at-work/notebooks/test-a-rule.ipynb){.btn .btn-primary}
+
+An internal team promises to follow up **after three full working days**. The system supplies the number of completed working days. A closed request must never trigger a reminder. At exactly three days the request is still within the agreed window.
+
+> **Illustrative AI draft**  
+> I’ll send a reminder on day three or later to make sure nothing slips through.
+
+## Decide on the difficult cases
+
+Write down your expected action for an open request at two, three and four days. What if the four-day request was closed yesterday? Choose the case you think will expose a mistake.
+
+```python
+def draft(days, closed):
+    return days >= 3
+
+print(draft(3, False))
+print(draft(4, True))
+```
+
+Both answers are True, meaning the draft would send both reminders. In Python, the equals sign in `>=` includes the boundary. Also notice that the draft takes a closed flag and then ignores it.
+
+## Write the acceptance tests
+
+Each row contains a day count, a closed flag and the answer you expect. Set the answers using the written rule. Ask a colleague to check the cases before changing the implementation.
+
+```python
+cases = [(2, False, False), (3, False, False),
+         (4, False, True), (4, True, False)]
+
+def check(rule):
+    failed = 0
+    for days, closed, expected in cases:
+        actual = rule(days, closed)
+        if actual != expected:
+            failed += 1
+            print("Review", days, "days, closed =", closed)
+    return failed
+
+print("Failed cases", check(draft))
+```
+
+**Check by hand.** The draft fails two of the four cases. A single test using an open four-day request would have passed.
+
+## Make one change and test again
+
+Require both conditions. The request must be open and the completed day count must exceed three. Add a late closed request to guard against a fix that special-cases day four.
+
+```python
+def reminder(days, closed):
+    return not closed and days > 3
+
+cases.append((10, True, False))
+assert check(reminder) == 0
+print("All five cases passed")
+```
+
+**Your acceptance checklist**
+
+> Test one case just below the limit, one exactly at it, one above it and one where an exception overrides the rule. Record the expected action before running each test. Keep each example that exposed a mistake.
+
+**Take it to work.** Pick one process you know well. Change “after” to “on or after”. Which expected result changes? Agree the wording with the process owner. These tests assume the upstream system has already counted working days correctly.
+
+**Ask AI to challenge you.** “What assumption have we made about the day count? Give me an example involving a weekend or a reopened request and ask me what should happen.”
+
+## Choose another workshop
+
+- [Check a headline figure](check-a-report.qmd)
+- [Challenge a forecast](challenge-a-forecast.qmd)
+
+[Apply the checks to your own work](index.qmd#your-check)

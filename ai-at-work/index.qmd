@@ -1,0 +1,112 @@
+---
+pagetitle: "AI at Work"
+description: "Use your professional judgement and a little Python to check AI-generated reports, test business rules and challenge forecasts."
+body-classes: aw-landing
+page-layout: full
+toc: false
+---
+
+```{=html}
+<div class="aw-start">
+  <div class="aw-intro">
+    <p class="aw-kicker">AI at Work &nbsp; / &nbsp; Free practical workshops</p>
+    <h1>Would you sign off on this AI report?</h1>
+    <p>You know which figures look odd, which exceptions matter and what your colleagues will ask. That’s where we’ll start.</p>
+    <p>Learn to spot hidden assumptions, test an AI answer and explain your decision. The Python examples are ready to run. No coding experience needed.</p>
+    <a href="#workshops" class="aw-main">Choose a workshop ↓</a>
+    <a href="#your-check" class="aw-link">Try your own example</a>
+  </div>
+  <section class="aw-case" aria-labelledby="case-heading">
+    <p class="aw-kicker">Try it here &nbsp; / &nbsp; 2 minutes</p>
+    <h2 id="case-heading">The Monday report</h2>
+    <p>Two teams handled every order last week. An AI assistant drafted this line for the meeting.</p>
+    <blockquote>“We delivered 70% of all orders on time.”</blockquote>
+    <table><caption class="visually-hidden">Last week’s orders by team</caption>
+    <thead><tr><th scope="col">Team</th><th scope="col">On time</th><th scope="col">Rate</th></tr></thead>
+    <tbody><tr><th scope="row">East</th><td>9 of 10</td><td>90%</td></tr>
+    <tr><th scope="row">West</th><td>45 of 90</td><td>50%</td></tr></tbody></table>
+    <p><strong>What would you put in the report?</strong></p>
+    <div class="aw-choices" role="group" aria-label="Choose a response">
+      <button type="button" aria-pressed="false" data-reason="mean">Keep 70%</button>
+      <button type="button" aria-pressed="false" data-reason="total">Change to 54%</button>
+      <button type="button" aria-pressed="false" data-reason="ask">Ask for more data</button>
+    </div>
+    <div class="aw-reply" role="status" aria-live="polite" aria-atomic="true"></div>
+    <noscript>54 of the 100 orders were on time. The 70% figure gives the two teams equal weight.</noscript>
+  </section>
+</div>
+<script>
+(() => {
+  const panel = document.querySelector('.aw-case');
+  const messages = {
+    mean: '70% is the mean of the two team rates. That gives East the same weight as West, even though West handled nine times as many orders.',
+    total: 'Yes. You counted orders. East delivered 9 on time and West delivered 45, giving 54 of the 100 orders.',
+    ask: 'If you only had the rates, you’d need the order counts. Here you have both, and the two teams cover every order.'
+  };
+  panel.querySelectorAll('button').forEach(btn => btn.addEventListener('click', () => {
+    panel.querySelectorAll('button').forEach(other => other.setAttribute('aria-pressed', String(btn === other)));
+    const answer = panel.querySelector('.aw-reply');
+    answer.textContent = messages[btn.dataset.reason];
+    const p = document.createElement('p');
+    p.textContent = 'The figure to report is 54 of 100 orders on time (54%). Next time you see a percentage, ask “What exactly are we counting?”';
+    answer.append(p);
+  }));
+})();
+</script>
+```
+
+## What would help you at work this week? {#workshops}
+
+Start anywhere. The three workshops take about an hour in total. Each starts with a plausible AI draft and ends with something you can use again. The examples are fictional. You can do the checks on the page or run the supplied Python in Google Colab.
+
+:::: {.aw-grid}
+::: {.aw-option}
+**15 minutes · Reporting**
+
+### [Check a headline figure](check-a-report.qmd)
+
+Work out when a convincing percentage misrepresents your results. Take away a corrected management note and a calculation you can reuse across teams or sites.
+
+[Check the figures →](check-a-report.qmd)
+:::
+
+::: {.aw-option}
+**20 minutes · Operations**
+
+### [Test an automated rule](test-a-rule.qmd)
+
+An AI assistant has written a rule for handling late requests. Find the case it gets wrong and leave with a set of tests for your own procedure.
+
+[Test the rule →](test-a-rule.qmd)
+:::
+
+::: {.aw-option}
+**25 minutes · Planning**
+
+### [Challenge a forecast](challenge-a-forecast.qmd)
+
+A proposed forecast could change the staff rota. Compare it with last week’s numbers and write a recommendation you can defend.
+
+[Compare forecasts →](challenge-a-forecast.qmd)
+:::
+::::
+
+## Bring a problem you know well {#your-check}
+
+Think of a report you review, a request you approve or a rota you prepare. What would an experienced colleague notice that someone reading the written instructions might miss? Write down one example with an answer you know. That becomes your first test.
+
+Try this prompt with a fictional version of your problem. Keep confidential information out of the example.
+
+> Before you write any Python, tell me what decision you think I’m making. List your assumptions. Ask me about one exception that could change the answer. Then give me a calculation I can check by hand and a short Python version I can run. Wait for me to check both before recommending an action.
+
+## Your final task
+
+Choose one decision you make regularly. Prepare a short note for a colleague using these five questions.
+
+1. **Decision.** What are we being asked to approve?
+2. **Assumption.** What did the AI take for granted?
+3. **Test.** Which example from our experience might reveal a mistake?
+4. **Evidence.** What did we expect and what actually happened?
+5. **Recommendation.** Should we use the answer, change it or ask for more evidence?
+
+You’re finished when your colleague can repeat the check and understand why you reached your decision.

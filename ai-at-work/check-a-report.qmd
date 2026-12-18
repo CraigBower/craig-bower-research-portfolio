@@ -1,0 +1,78 @@
+---
+title: "Check a headline figure"
+subtitle: "AI at Work · Standalone workshop"
+toc: false
+---
+
+[← Back to AI at Work](index.qmd)
+
+**15 minutes** · For anyone who prepares a monthly report or reviews someone else’s figures.
+
+Use the fictional records here. Before you run each block, predict what it will show. In Colab, save a copy and press **Shift + Enter** to run each cell in order.
+
+[Run the example in Colab](https://colab.research.google.com/github/CraigBower/craig-bower-research-portfolio/blob/main/ai-at-work/notebooks/check-a-report.ipynb){.btn .btn-primary}
+
+You’re about to tell a client what proportion of orders arrived on time. East delivered 9 of 10 on time and West delivered 45 of 90. The teams handled separate orders and these are all the orders due that week.
+
+> **Illustrative AI draft**  
+> The on-time delivery rate was 70%. I averaged the two teams’ performance to give both teams equal weight.
+
+## Decide what counts
+
+What did the client ask about, an average team or an individual order? Before running the calculation, write down what belongs in the denominator. If West handles most of the work, which team's result should the overall figure be closer to?
+
+```python
+east = 9 / 10
+west = 45 / 90
+draft = (east + west) / 2
+print(f"Average of the two team rates: {draft:.0%}")
+```
+
+The draft's arithmetic works. The issue is what that arithmetic measures. Averaging team rates gives a ten-order team as much influence as a ninety-order team.
+
+## Reconstruct the figure
+
+Count the deliveries first. Then divide by the number due. The slash means division. The percentage format rounds the display to a whole percentage.
+
+```python
+def delivery_note(on_time, due):
+    if len(on_time) != len(due) or not due:
+        raise ValueError("Supply one pair of counts per team")
+    for ok, total in zip(on_time, due):
+        if not (0 <= ok <= total):
+            raise ValueError("Check the counts")
+    delivered = sum(on_time)
+    orders = sum(due)
+    if orders == 0:
+        return "No orders were due. No rate to report."
+    return f"We delivered {delivered} of {orders} orders on time ({delivered/orders:.0%})."
+
+print(delivery_note([9, 45], [10, 90]))
+```
+
+**Check by hand.** The total is 9 + 45 = 54 on-time deliveries out of 10 + 90 = 100 orders. The result lies much closer to West’s 50%.
+
+## Try to catch a mistake
+
+Imagine both teams handled ten orders. East delivered nine on time and West five. The two methods now agree. Why would testing only this example give you false reassurance? Then try a week with no orders.
+
+```python
+print(delivery_note([9, 5], [10, 10]))
+print(delivery_note([0, 0], [0, 0]))
+assert delivery_note([9, 45], [10, 90]).endswith("(54%).")
+```
+
+**Your management note**
+
+> We delivered 54 of 100 orders on time (54%). The previous draft reported 70%, the unweighted average of the two team rates. We used individual orders because that is what the client asked about.
+
+**Take it to work.** Replace “orders” with appointments, inspections or completed cases. Write down how you handle cancellations and duplicates before adding counts. If two teams recorded the same case, resolve the overlap first.
+
+**Ask AI to challenge you.** “Give me two teams for which the two averages agree and two for which they differ sharply. Hide your answers until I’ve calculated mine.”
+
+## Choose another workshop
+
+- [Test an automated rule](test-a-rule.qmd)
+- [Challenge a forecast](challenge-a-forecast.qmd)
+
+[Apply the checks to your own work](index.qmd#your-check)
